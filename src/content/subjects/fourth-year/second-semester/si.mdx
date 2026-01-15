@@ -7,50 +7,50 @@ credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40990"
 tags: ["security"]
 gradeCalculation:
-  ordinaria:
-    available: true
-    components:
-      - name: "Examen"
-        percentage: 50
-        minimum: 5
-      - name: "Trabajos"
-        percentage: 50
-        minimum: 5
-    passingGrade: 5
-    requirements:
-      - "Examen >= 5 y Trabajos >= 5"
-    formula: "NF = 0.5*E + 0.5*T"
-    specialConditions:
-      - condition: "Si E < 5 O T < 5"
-        formula: "NF = min(calculada, 4)"
-  extraordinaria:
-    available: true
-    components:
-      - name: "Examen"
-        percentage: 50
-        minimum: 5
-      - name: "Trabajos"
-        percentage: 50
-        minimum: 5
-    passingGrade: 5
-    formula: "NF = 0.5*E + 0.5*T"
-    specialConditions:
-      - condition: "Si E < 5 O T < 5"
-        formula: "NF = min(calculada, 4)"
-  especial:
-    available: true
-    components:
-      - name: "Examen"
-        percentage: 50
-        minimum: 5
-      - name: "Trabajos"
-        percentage: 50
-        minimum: 5
-    passingGrade: 5
-    formula: "NF = 0.5*E + 0.5*T"
-    specialConditions:
-      - condition: "Si E < 5 O T < 5"
-        formula: "NF = min(calculada, 4)"
+    ordinaria:
+        available: true
+        components:
+            - name: "Examen"
+              percentage: 50
+              minimum: 5
+            - name: "Trabajos"
+              percentage: 50
+              minimum: 5
+        passingGrade: 5
+        requirements:
+            - "Examen >= 5 y Trabajos >= 5"
+        formula: "NF = 0.5*E + 0.5*T"
+        specialConditions:
+            - condition: "Si E < 5 O T < 5"
+              formula: "NF = min(calculada, 4)"
+    extraordinaria:
+        available: true
+        components:
+            - name: "Examen"
+              percentage: 50
+              minimum: 5
+            - name: "Trabajos"
+              percentage: 50
+              minimum: 5
+        passingGrade: 5
+        formula: "NF = 0.5*E + 0.5*T"
+        specialConditions:
+            - condition: "Si E < 5 O T < 5"
+              formula: "NF = min(calculada, 4)"
+    especial:
+        available: true
+        components:
+            - name: "Examen"
+              percentage: 50
+              minimum: 5
+            - name: "Trabajos"
+              percentage: 50
+              minimum: 5
+        passingGrade: 5
+        formula: "NF = 0.5*E + 0.5*T"
+        specialConditions:
+            - condition: "Si E < 5 O T < 5"
+              formula: "NF = min(calculada, 4)"
 ---
 
 # Seguridad de la Información

@@ -1,81 +1,131 @@
 ---
-import { ClientRouter } from 'astro:transitions';
-import '@/styles/global.css';
+import { ClientRouter } from "astro:transitions";
+import "@/styles/global.css";
 
 interface Props {
-  title: string;
-  description?: string;
+    title: string;
+    description?: string;
 }
 
-const { title, description = "Calculadora de notas para el Grado en Ingeniería Informática de la ULPGC" } = Astro.props;
+const {
+    title,
+    description = "Calculadora de notas para el Grado en Ingeniería Informática de la ULPGC",
+} = Astro.props;
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <title>{title}</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <ClientRouter />
-  </head>
-  <body>
-    <header class="bg-background-dark text-text-inverse shadow-lg">
-      <nav class="container mx-auto px-4 py-4">
-        <div class="flex items-center justify-between">
-          <a href="/" class="flex items-center gap-3 text-2xl font-bold hover:text-cream-200 transition-colors">
-            <img src="/favicon.svg" alt="Calculadora de Notas Logo" class="w-8 h-8" />
-            <span>Calculadora de Notas</span>
-          </a>
-          <div class="flex items-center gap-6">
-            <a href="/" class="hover:text-cream-200 transition-colors font-medium">Inicio</a>
-            <a href="/subjects" class="hover:text-cream-200 transition-colors font-medium">Asignaturas</a>
-            <a 
-              href="https://github.com/Cocodrulo/grade-calculator-eii/issues/new" 
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm hover:text-cream-200 transition-colors flex items-center gap-1"
-              title="Reportar un error o sugerir una mejora"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-              </svg>
-              ¿Error?
-            </a>
-          </div>
-        </div>
-      </nav>
-    </header>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content={description} />
+        <meta name="generator" content={Astro.generator} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <title>{title}</title>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <ClientRouter />
+    </head>
+    <body>
+        <header class="bg-background-dark text-text-inverse shadow-lg">
+            <nav class="container mx-auto px-4 py-4">
+                <div class="flex items-center justify-between">
+                    <a
+                        href="/"
+                        class="flex items-center gap-3 text-2xl font-bold hover:text-cream-200 transition-colors"
+                    >
+                        <img
+                            src="/favicon.svg"
+                            alt="Calculadora de Notas Logo"
+                            class="w-8 h-8"
+                        />
+                        <span>Calculadora de Notas</span>
+                    </a>
+                    <div class="flex items-center gap-6">
+                        <a
+                            href="/"
+                            class="hover:text-cream-200 transition-colors font-medium"
+                            >Inicio</a
+                        >
+                        <a
+                            href="/subjects"
+                            class="hover:text-cream-200 transition-colors font-medium"
+                            >Asignaturas</a
+                        >
+                        <a
+                            href="https://github.com/Cocodrulo/grade-calculator-eii/issues/new"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-sm hover:text-cream-200 transition-colors flex items-center gap-1"
+                            title="Reportar un error o sugerir una mejora"
+                        >
+                            <svg
+                                class="w-4 h-4"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                                ></path>
+                            </svg>
+                            ¿Error?
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </header>
 
-    <main class="min-h-screen">
-      <slot />
-    </main>
+        <main class="min-h-screen">
+            <slot />
+        </main>
 
-    <footer class="bg-primary-dark text-text-inverse mt-16">
-      <div class="container mx-auto px-4 py-8">
-        <div class="border-t border-secondary pt-6 text-center">
-          <p class="text-sm mb-2 font-bold text-secondary-light">
-            ⚠️ RENUNCIA DE RESPONSABILIDAD
-          </p>
-          <p class="text-sm mb-4 max-w-3xl mx-auto text-cream-200">
-            Esta aplicación es una herramienta de ayuda no oficial desarrollada por estudiantes. 
-            <b>La información y los cálculos mostrados NO tienen carácter oficial ni vinculante.</b>
-            No nos hacemos responsables de posibles errores u omisiones. 
-            Por favor, verifica siempre la información con las <a href="https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia_docente" target="_blank" rel="noopener" class="underline hover:text-white">guías docentes oficiales de la ULPGC</a>.
-          </p>
-          <p class="text-sm mb-2">
-            No afiliado a la Universidad de Las Palmas de Gran Canaria (ULPGC) ni a la Escuela de Ingeniería Informática (EII).
-          </p>
-          <p class="text-xs text-cream-300 mt-4">
-            © {new Date().getFullYear()} - Calculadora de Notas ULPGC | <a href="https://github.com/Cocodrulo/grade-calculator-eii" target="_blank" rel="noopener" class="hover:text-white transition-colors">Código Open Source en GitHub</a>
-          </p>
-        </div>
-      </div>
-    </footer>
-  </body>
+        <footer class="bg-primary-dark text-text-inverse mt-16">
+            <div class="container mx-auto px-4 py-8">
+                <div class="border-t border-secondary pt-6 text-center">
+                    <p class="text-sm mb-2 font-bold text-secondary-light">
+                        ⚠️ RENUNCIA DE RESPONSABILIDAD
+                    </p>
+                    <p class="text-sm mb-4 max-w-3xl mx-auto text-cream-200">
+                        Esta aplicación es una herramienta de ayuda no oficial
+                        desarrollada por estudiantes.
+                        <b
+                            >La información y los cálculos mostrados NO tienen
+                            carácter oficial ni vinculante.</b
+                        >
+                        No nos hacemos responsables de posibles errores u omisiones.
+                        Por favor, verifica siempre la información con las <a
+                            href="https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia_docente"
+                            target="_blank"
+                            rel="noopener"
+                            class="underline hover:text-white"
+                            >guías docentes oficiales de la ULPGC</a
+                        >.
+                    </p>
+                    <p class="text-sm mb-2">
+                        No afiliado a la Universidad de Las Palmas de Gran
+                        Canaria (ULPGC) ni a la Escuela de Ingeniería
+                        Informática (EII).
+                    </p>
+                    <p class="text-xs text-cream-300 mt-4">
+                        © {new Date().getFullYear()} - Calculadora de Notas ULPGC
+                        | <a
+                            href="https://github.com/Cocodrulo/grade-calculator-eii"
+                            target="_blank"
+                            rel="noopener"
+                            class="hover:text-white transition-colors"
+                            >Código Open Source en GitHub</a
+                        >
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </body>
 </html>

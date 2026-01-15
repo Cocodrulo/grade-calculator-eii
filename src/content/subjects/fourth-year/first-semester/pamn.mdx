@@ -7,75 +7,75 @@ credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40983"
 tags: ["programming"]
 gradeCalculation:
-  ordinaria:
-    available: true
-    components:
-      - name: "Ejercicios Presenciales (EC)"
-        code: "SE1_EC"
-        percentage: 50
-        minimum: 5
-        description: "Cuestionarios y tareas en clase (solo evaluación continua)"
-      - name: "Trabajo Práctico (EC)"
-        code: "SE2_EC"
-        percentage: 50
-        minimum: 5
-        description: "Proyecto de aplicación móvil (evaluación continua)"
-      - name: "Examen (ENC)"
-        code: "SE1_ENC"
-        percentage: 70
-        minimum: 5
-        description: "Prueba teórica/práctica (evaluación no continua)"
-      - name: "Trabajo Final (ENC)"
-        code: "SE2_ENC"
-        percentage: 30
-        minimum: 5
-        description: "Documentación y defensa del proyecto (evaluación no continua)"
-    passingGrade: 5
-    requirements:
-      - "Evaluación Continua (EC) requiere asistencia >= 50%"
-      - "Elegir entre EC o ENC al inicio del semestre"
-    description: "Dos modalidades: Continua (50/50) o No Continua (70/30)"
-    specialConditions:
-      - condition: "Si alguna parte < 5"
-        formula: "NF = min(4, calculada)"
-  extraordinaria:
-    available: true
-    components:
-      - name: "Examen"
-        code: "SE1"
-        percentage: 70
-        minimum: 5
-        description: "Prueba teórica/práctica"
-      - name: "Trabajo Final"
-        code: "SE2"
-        percentage: 30
-        minimum: 5
-        description: "Documentación y defensa del proyecto"
-    passingGrade: 5
-    formula: "NF = 0.7 * SE1 + 0.3 * SE2"
-    description: "Sistema no continuo (70% Examen, 30% Trabajo)"
-    specialConditions:
-      - condition: "Si alguna parte < 5"
-        formula: "NF = min(4, calculada)"
-  especial:
-    available: true
-    components:
-      - name: "Examen"
-        code: "SE1"
-        percentage: 70
-        minimum: 5
-        description: "Prueba teórica/práctica"
-      - name: "Trabajo Final"
-        code: "SE2"
-        percentage: 30
-        minimum: 5
-        description: "Documentación y defensa del proyecto"
-    passingGrade: 5
-    formula: "NF = 0.7 * SE1 + 0.3 * SE2"
-    description: "Sistema no continuo (70% Examen, 30% Trabajo)"
-    specialConditions:
-      - condition: "Si alguna parte < 5"
-        formula: "NF = min(4, calculada)"
+    ordinaria:
+        available: true
+        components:
+            - name: "Ejercicios Presenciales (EC)"
+              code: "SE1_EC"
+              percentage: 50
+              minimum: 5
+              description: "Cuestionarios y tareas en clase (solo evaluación continua)"
+            - name: "Trabajo Práctico (EC)"
+              code: "SE2_EC"
+              percentage: 50
+              minimum: 5
+              description: "Proyecto de aplicación móvil (evaluación continua)"
+            - name: "Examen (ENC)"
+              code: "SE1_ENC"
+              percentage: 70
+              minimum: 5
+              description: "Prueba teórica/práctica (evaluación no continua)"
+            - name: "Trabajo Final (ENC)"
+              code: "SE2_ENC"
+              percentage: 30
+              minimum: 5
+              description: "Documentación y defensa del proyecto (evaluación no continua)"
+        passingGrade: 5
+        requirements:
+            - "Evaluación Continua (EC) requiere asistencia >= 50%"
+            - "Elegir entre EC o ENC al inicio del semestre"
+        description: "Dos modalidades: Continua (50/50) o No Continua (70/30)"
+        specialConditions:
+            - condition: "Si alguna parte < 5"
+              formula: "NF = min(4, calculada)"
+    extraordinaria:
+        available: true
+        components:
+            - name: "Examen"
+              code: "SE1"
+              percentage: 70
+              minimum: 5
+              description: "Prueba teórica/práctica"
+            - name: "Trabajo Final"
+              code: "SE2"
+              percentage: 30
+              minimum: 5
+              description: "Documentación y defensa del proyecto"
+        passingGrade: 5
+        formula: "NF = 0.7 * SE1 + 0.3 * SE2"
+        description: "Sistema no continuo (70% Examen, 30% Trabajo)"
+        specialConditions:
+            - condition: "Si alguna parte < 5"
+              formula: "NF = min(4, calculada)"
+    especial:
+        available: true
+        components:
+            - name: "Examen"
+              code: "SE1"
+              percentage: 70
+              minimum: 5
+              description: "Prueba teórica/práctica"
+            - name: "Trabajo Final"
+              code: "SE2"
+              percentage: 30
+              minimum: 5
+              description: "Documentación y defensa del proyecto"
+        passingGrade: 5
+        formula: "NF = 0.7 * SE1 + 0.3 * SE2"
+        description: "Sistema no continuo (70% Examen, 30% Trabajo)"
+        specialConditions:
+            - condition: "Si alguna parte < 5"
+              formula: "NF = min(4, calculada)"
 ---
 
 # Programación de Aplicaciones Móviles Nativas

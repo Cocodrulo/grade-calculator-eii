@@ -7,95 +7,95 @@ credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40967"
 tags: ["programming", "data-structures"]
 gradeCalculation:
-  ordinaria:
-    available: true
-    components:
-      - name: "Teoría (Nota_final_teoría)"
-        code: "NT"
-        percentage: 40
-        minimum: 5
-        meanType: "weighted"
-        subComponents:
-          - name: "Controles de seguimiento (FE5)"
-            weight: 0.3
-            description: "Evaluación continua teórica"
-          - name: "Examen teoría (FE1)"
-            weight: 0.7
-            description: "Examen final teórico"
-        description: "Parte teórica = 30% controles + 70% examen"
-      - name: "Laboratorio (Nota_final_laboratorio)"
-        code: "NL"
-        percentage: 40
-        minimum: 5
-        description: "Examen prácticas (FE1)"
-      - name: "Cuestionario FE3"
-        code: "FE3"
-        percentage: 10
-        minimum: 0
-      - name: "Cuestionario FE4"
-        code: "FE4"
-        percentage: 10
-        minimum: 0
-    passingGrade: 5
-    requirements:
-      - "Nota_final_teoría >= 5.0"
-      - "Nota_final_laboratorio >= 5.0"
-    formula: "NF = 0.4*NT + 0.4*NL + 0.1*FE3 + 0.1*FE4"
-    description: "Evaluación ordinaria con teoría (controles+examen), laboratorio y cuestionarios"
-    specialConditions:
-      - condition: "Si NT < 5 O NL < 5"
-        formula: "NF = min(calculada, 4)"
-  extraordinaria:
-    available: true
-    components:
-      - name: "Teoría (Nota_final_teoría)"
-        code: "NT"
-        percentage: 40
-        minimum: 5
-        meanType: "weighted"
-        subComponents:
-          - name: "Controles de seguimiento (FE5)"
-            weight: 0.3
-          - name: "Examen teoría (FE1)"
-            weight: 0.7
-      - name: "Laboratorio (Nota_final_laboratorio)"
-        code: "NL"
-        percentage: 40
-        minimum: 5
-      - name: "Cuestionario FE3"
-        code: "FE3"
-        percentage: 10
-      - name: "Cuestionario FE4"
-        code: "FE4"
-        percentage: 10
-    passingGrade: 5
-    formula: "NF = 0.4*NT + 0.4*NL + 0.1*FE3 + 0.1*FE4"
-    specialConditions:
-      - condition: "Si NT < 5 O NL < 5"
-        formula: "NF = min(calculada, 4)"
-  especial:
-    available: true
-    components:
-      - name: "Teoría (Examen)"
-        code: "NT"
-        percentage: 40
-        minimum: 5
-        description: "Solo examen teórico (sin controles)"
-      - name: "Laboratorio"
-        code: "NL"
-        percentage: 40
-        minimum: 5
-      - name: "Cuestionario FE3"
-        code: "FE3"
-        percentage: 10
-      - name: "Cuestionario FE4"
-        code: "FE4"
-        percentage: 10
-    passingGrade: 5
-    formula: "NF = 0.4*NT + 0.4*NL + 0.1*FE3 + 0.1*FE4"
-    specialConditions:
-      - condition: "Si NT < 5 O NL < 5"
-        formula: "NF = min(calculada, 4)"
+    ordinaria:
+        available: true
+        components:
+            - name: "Teoría (Nota_final_teoría)"
+              code: "NT"
+              percentage: 40
+              minimum: 5
+              meanType: "weighted"
+              subComponents:
+                  - name: "Controles de seguimiento (FE5)"
+                    weight: 0.3
+                    description: "Evaluación continua teórica"
+                  - name: "Examen teoría (FE1)"
+                    weight: 0.7
+                    description: "Examen final teórico"
+              description: "Parte teórica = 30% controles + 70% examen"
+            - name: "Laboratorio (Nota_final_laboratorio)"
+              code: "NL"
+              percentage: 40
+              minimum: 5
+              description: "Examen prácticas (FE1)"
+            - name: "Cuestionario FE3"
+              code: "FE3"
+              percentage: 10
+              minimum: 0
+            - name: "Cuestionario FE4"
+              code: "FE4"
+              percentage: 10
+              minimum: 0
+        passingGrade: 5
+        requirements:
+            - "Nota_final_teoría >= 5.0"
+            - "Nota_final_laboratorio >= 5.0"
+        formula: "NF = 0.4*NT + 0.4*NL + 0.1*FE3 + 0.1*FE4"
+        description: "Evaluación ordinaria con teoría (controles+examen), laboratorio y cuestionarios"
+        specialConditions:
+            - condition: "Si NT < 5 O NL < 5"
+              formula: "NF = min(calculada, 4)"
+    extraordinaria:
+        available: true
+        components:
+            - name: "Teoría (Nota_final_teoría)"
+              code: "NT"
+              percentage: 40
+              minimum: 5
+              meanType: "weighted"
+              subComponents:
+                  - name: "Controles de seguimiento (FE5)"
+                    weight: 0.3
+                  - name: "Examen teoría (FE1)"
+                    weight: 0.7
+            - name: "Laboratorio (Nota_final_laboratorio)"
+              code: "NL"
+              percentage: 40
+              minimum: 5
+            - name: "Cuestionario FE3"
+              code: "FE3"
+              percentage: 10
+            - name: "Cuestionario FE4"
+              code: "FE4"
+              percentage: 10
+        passingGrade: 5
+        formula: "NF = 0.4*NT + 0.4*NL + 0.1*FE3 + 0.1*FE4"
+        specialConditions:
+            - condition: "Si NT < 5 O NL < 5"
+              formula: "NF = min(calculada, 4)"
+    especial:
+        available: true
+        components:
+            - name: "Teoría (Examen)"
+              code: "NT"
+              percentage: 40
+              minimum: 5
+              description: "Solo examen teórico (sin controles)"
+            - name: "Laboratorio"
+              code: "NL"
+              percentage: 40
+              minimum: 5
+            - name: "Cuestionario FE3"
+              code: "FE3"
+              percentage: 10
+            - name: "Cuestionario FE4"
+              code: "FE4"
+              percentage: 10
+        passingGrade: 5
+        formula: "NF = 0.4*NT + 0.4*NL + 0.1*FE3 + 0.1*FE4"
+        specialConditions:
+            - condition: "Si NT < 5 O NL < 5"
+              formula: "NF = min(calculada, 4)"
 ---
 
 # Estructuras de Datos y Programación
@@ -132,12 +132,12 @@ gradeCalculation:
 **Componentes:**
 
 1. **Teoría (40%)** = 30% Controles + 70% Examen
-   - Controles de seguimiento (FE5): Evaluación continua
-   - Examen teoría (FE1): Prueba final
-   - **Mínimo**: 5.0 en la nota final de teoría
+    - Controles de seguimiento (FE5): Evaluación continua
+    - Examen teoría (FE1): Prueba final
+    - **Mínimo**: 5.0 en la nota final de teoría
 
 2. **Laboratorio (40%)**: Examen prácticas (FE1)
-   - **Mínimo**: 5.0
+    - **Mínimo**: 5.0
 
 3. **Cuestionario FE3 (10%)**
 

@@ -7,89 +7,89 @@ credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40989"
 tags: ["business", "software"]
 gradeCalculation:
-  ordinaria:
-    available: true
-    components:
-      - name: "Exámenes y Ejercicios (EXA)"
-        code: "EXA"
-        percentage: 40
-        minimum: 5
-        description: "Pruebas escritas y ejercicios de clase"
-      - name: "Trabajo Práctico (TRA)"
-        code: "TRA"
-        percentage: 25
-        minimum: 5
-        description: "Desarrollo del trabajo del proyecto"
-      - name: "Memorias (MEM)"
-        code: "MEM"
-        percentage: 25
-        minimum: 5
-        description: "Documentación y entregables del proyecto"
-      - name: "Presentación (PRE)"
-        code: "PRE"
-        percentage: 10
-        minimum: 0
-        description: "Defensa oral del trabajo"
-    passingGrade: 5
-    requirements:
-      - "EXA >= 5.0"
-      - "Todas las partes del trabajo práctico aprobadas (>= 5)"
-      - "Todas las memorias aprobadas (>= 5)"
-    formula: "NF = 0.40*EXA + 0.25*TRA + 0.25*MEM + 0.10*PRE"
-    description: "Sistema continuo con exámenes, trabajo, memorias y presentación"
-    specialConditions:
-      - condition: "Si no se aprueban todas las partes del trabajo O todas las memorias O EXA < 5"
-        formula: "NF = min(4.5, calculada)"
-  extraordinaria:
-    available: true
-    components:
-      - name: "Exámenes y Ejercicios (EXA)"
-        code: "EXA"
-        percentage: 40
-        minimum: 5
-      - name: "Trabajo Práctico (TRA)"
-        code: "TRA"
-        percentage: 25
-        minimum: 5
-      - name: "Memorias (MEM)"
-        code: "MEM"
-        percentage: 25
-        minimum: 5
-      - name: "Presentación (PRE)"
-        code: "PRE"
-        percentage: 10
-        minimum: 0
-    passingGrade: 5
-    requirements:
-      - "Posibilidad de presentar o corregir partes no superadas"
-    formula: "NF = 0.40*EXA + 0.25*TRA + 0.25*MEM + 0.10*PRE"
-    specialConditions:
-      - condition: "Si no se aprueban todas las partes"
-        formula: "NF = min(4.5, calculada)"
-  especial:
-    available: true
-    components:
-      - name: "Exámenes y Ejercicios (EXA)"
-        code: "EXA"
-        percentage: 40
-        minimum: 5
-      - name: "Trabajo Práctico (TRA)"
-        code: "TRA"
-        percentage: 25
-        minimum: 5
-      - name: "Memorias (MEM)"
-        code: "MEM"
-        percentage: 25
-        minimum: 5
-      - name: "Presentación (PRE)"
-        code: "PRE"
-        percentage: 10
-        minimum: 0
-    passingGrade: 5
-    formula: "NF = 0.40*EXA + 0.25*TRA + 0.25*MEM + 0.10*PRE"
-    specialConditions:
-      - condition: "Si no se aprueban todas las partes"
-        formula: "NF = min(4.5, calculada)"
+    ordinaria:
+        available: true
+        components:
+            - name: "Exámenes y Ejercicios (EXA)"
+              code: "EXA"
+              percentage: 40
+              minimum: 5
+              description: "Pruebas escritas y ejercicios de clase"
+            - name: "Trabajo Práctico (TRA)"
+              code: "TRA"
+              percentage: 25
+              minimum: 5
+              description: "Desarrollo del trabajo del proyecto"
+            - name: "Memorias (MEM)"
+              code: "MEM"
+              percentage: 25
+              minimum: 5
+              description: "Documentación y entregables del proyecto"
+            - name: "Presentación (PRE)"
+              code: "PRE"
+              percentage: 10
+              minimum: 0
+              description: "Defensa oral del trabajo"
+        passingGrade: 5
+        requirements:
+            - "EXA >= 5.0"
+            - "Todas las partes del trabajo práctico aprobadas (>= 5)"
+            - "Todas las memorias aprobadas (>= 5)"
+        formula: "NF = 0.40*EXA + 0.25*TRA + 0.25*MEM + 0.10*PRE"
+        description: "Sistema continuo con exámenes, trabajo, memorias y presentación"
+        specialConditions:
+            - condition: "Si no se aprueban todas las partes del trabajo O todas las memorias O EXA < 5"
+              formula: "NF = min(4.5, calculada)"
+    extraordinaria:
+        available: true
+        components:
+            - name: "Exámenes y Ejercicios (EXA)"
+              code: "EXA"
+              percentage: 40
+              minimum: 5
+            - name: "Trabajo Práctico (TRA)"
+              code: "TRA"
+              percentage: 25
+              minimum: 5
+            - name: "Memorias (MEM)"
+              code: "MEM"
+              percentage: 25
+              minimum: 5
+            - name: "Presentación (PRE)"
+              code: "PRE"
+              percentage: 10
+              minimum: 0
+        passingGrade: 5
+        requirements:
+            - "Posibilidad de presentar o corregir partes no superadas"
+        formula: "NF = 0.40*EXA + 0.25*TRA + 0.25*MEM + 0.10*PRE"
+        specialConditions:
+            - condition: "Si no se aprueban todas las partes"
+              formula: "NF = min(4.5, calculada)"
+    especial:
+        available: true
+        components:
+            - name: "Exámenes y Ejercicios (EXA)"
+              code: "EXA"
+              percentage: 40
+              minimum: 5
+            - name: "Trabajo Práctico (TRA)"
+              code: "TRA"
+              percentage: 25
+              minimum: 5
+            - name: "Memorias (MEM)"
+              code: "MEM"
+              percentage: 25
+              minimum: 5
+            - name: "Presentación (PRE)"
+              code: "PRE"
+              percentage: 10
+              minimum: 0
+        passingGrade: 5
+        formula: "NF = 0.40*EXA + 0.25*TRA + 0.25*MEM + 0.10*PRE"
+        specialConditions:
+            - condition: "Si no se aprueban todas las partes"
+              formula: "NF = min(4.5, calculada)"
 ---
 
 # Proyectos de Ingeniería y Gestión del Software

@@ -7,56 +7,56 @@ credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40974"
 tags: ["ai"]
 gradeCalculation:
-  ordinaria:
-    available: true
-    components:
-      - name: "Examen (E)"
-        code: "E"
-        percentage: 60
-        minimum: 5
-      - name: "Trabajos (T)"
-        code: "T"
-        percentage: 30
-        minimum: 0
-      - name: "Participación (P)"
-        code: "P"
-        percentage: 10
-        minimum: 0
-        description: "Asistencia y participación activa"
-    passingGrade: 5
-    requirements:
-      - "Examen >= 5.0"
-      - "Entrega obligatoria de trabajos"
-    formula: "NF = 0.6*E + 0.3*T + 0.1*P"
-    specialConditions:
-      - condition: "Si E < 5"
-        formula: "NF = E (sin contar T ni P)"
-  extraordinaria:
-    available: true
-    components:
-      - name: "Examen"
-        percentage: 70
-        minimum: 5
-      - name: "Trabajos"
-        percentage: 30
-    passingGrade: 5
-    formula: "NF = 0.7*E + 0.3*T"
-    specialConditions:
-      - condition: "Si E < 5"
-        formula: "NF = E"
-  especial:
-    available: true
-    components:
-      - name: "Examen"
-        percentage: 70
-        minimum: 5
-      - name: "Trabajos"
-        percentage: 30
-    passingGrade: 5
-    formula: "NF = 0.7*E + 0.3*T"
-    specialConditions:
-      - condition: "Si E < 5"
-        formula: "NF = E"
+    ordinaria:
+        available: true
+        components:
+            - name: "Examen (E)"
+              code: "E"
+              percentage: 60
+              minimum: 5
+            - name: "Trabajos (T)"
+              code: "T"
+              percentage: 30
+              minimum: 0
+            - name: "Participación (P)"
+              code: "P"
+              percentage: 10
+              minimum: 0
+              description: "Asistencia y participación activa"
+        passingGrade: 5
+        requirements:
+            - "Examen >= 5.0"
+            - "Entrega obligatoria de trabajos"
+        formula: "NF = 0.6*E + 0.3*T + 0.1*P"
+        specialConditions:
+            - condition: "Si E < 5"
+              formula: "NF = E (sin contar T ni P)"
+    extraordinaria:
+        available: true
+        components:
+            - name: "Examen"
+              percentage: 70
+              minimum: 5
+            - name: "Trabajos"
+              percentage: 30
+        passingGrade: 5
+        formula: "NF = 0.7*E + 0.3*T"
+        specialConditions:
+            - condition: "Si E < 5"
+              formula: "NF = E"
+    especial:
+        available: true
+        components:
+            - name: "Examen"
+              percentage: 70
+              minimum: 5
+            - name: "Trabajos"
+              percentage: 30
+        passingGrade: 5
+        formula: "NF = 0.7*E + 0.3*T"
+        specialConditions:
+            - condition: "Si E < 5"
+              formula: "NF = E"
 ---
 
 # Fundamentos de Sistemas Inteligentes

@@ -7,59 +7,59 @@ credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40970"
 tags: ["hardware"]
 gradeCalculation:
-  ordinaria:
-    available: true
-    components:
-      - name: "Teoría (T)"
-        code: "T"
-        percentage: 50
-        minimum: 5
-        description: "Evaluación continua teórica con parciales"
-      - name: "Práctica (P)"
-        code: "P"
-        percentage: 50
-        minimum: 5
-        description: "Trabajos prácticos y sesiones de laboratorio"
-    passingGrade: 5
-    requirements:
-      - "T >= 5.0 y P >= 5.0"
-    formula: "NF = 0.5*T + 0.5*P"
-    description: "Evaluación continua 50/50"
-    specialConditions:
-      - condition: "Si T < 5 O P < 5"
-        formula: "NF = min(calculada, 4)"
-  extraordinaria:
-    available: true
-    components:
-      - name: "Teoría"
-        code: "T"
-        percentage: 50
-        minimum: 5
-      - name: "Práctica"
-        code: "P"
-        percentage: 50
-        minimum: 5
-    passingGrade: 5
-    formula: "NF = 0.5*T + 0.5*P"
-    specialConditions:
-      - condition: "Si T < 5 O P < 5"
-        formula: "NF = min(calculada, 4)"
-  especial:
-    available: true
-    components:
-      - name: "Teoría"
-        code: "T"
-        percentage: 50
-        minimum: 5
-      - name: "Práctica"
-        code: "P"
-        percentage: 50
-        minimum: 5
-    passingGrade: 5
-    formula: "NF = 0.5*T + 0.5*P"
-    specialConditions:
-      - condition: "Si T < 5 O P < 5"
-        formula: "NF = min(calculada, 4)"
+    ordinaria:
+        available: true
+        components:
+            - name: "Teoría (T)"
+              code: "T"
+              percentage: 50
+              minimum: 5
+              description: "Evaluación continua teórica con parciales"
+            - name: "Práctica (P)"
+              code: "P"
+              percentage: 50
+              minimum: 5
+              description: "Trabajos prácticos y sesiones de laboratorio"
+        passingGrade: 5
+        requirements:
+            - "T >= 5.0 y P >= 5.0"
+        formula: "NF = 0.5*T + 0.5*P"
+        description: "Evaluación continua 50/50"
+        specialConditions:
+            - condition: "Si T < 5 O P < 5"
+              formula: "NF = min(calculada, 4)"
+    extraordinaria:
+        available: true
+        components:
+            - name: "Teoría"
+              code: "T"
+              percentage: 50
+              minimum: 5
+            - name: "Práctica"
+              code: "P"
+              percentage: 50
+              minimum: 5
+        passingGrade: 5
+        formula: "NF = 0.5*T + 0.5*P"
+        specialConditions:
+            - condition: "Si T < 5 O P < 5"
+              formula: "NF = min(calculada, 4)"
+    especial:
+        available: true
+        components:
+            - name: "Teoría"
+              code: "T"
+              percentage: 50
+              minimum: 5
+            - name: "Práctica"
+              code: "P"
+              percentage: 50
+              minimum: 5
+        passingGrade: 5
+        formula: "NF = 0.5*T + 0.5*P"
+        specialConditions:
+            - condition: "Si T < 5 O P < 5"
+              formula: "NF = min(calculada, 4)"
 ---
 
 # Arquitectura de Computadores

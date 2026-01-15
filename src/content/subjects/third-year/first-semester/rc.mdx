@@ -7,67 +7,67 @@ credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40977"
 tags: ["networks"]
 gradeCalculation:
-  ordinaria:
-    available: true
-    components:
-      - name: "Parte Teórica (NT)"
-        code: "NT"
-        percentage: 50
-        minimum: 5
-        description: "Nota de examen parte teórica"
-      - name: "Parte Prácticas (NP)"
-        code: "NP"
-        percentage: 30
-        minimum: 5
-        description: "Nota de examen parte práctica"
-      - name: "Trabajo Personal (PTP)"
-        code: "PTP"
-        percentage: 20
-        minimum: 0
-        description: "Pruebas de trabajo personal"
-    passingGrade: 5
-    requirements:
-      - "NT >= 5.0 y NP >= 5.0"
-      - "Si alguna < 5 y NF > 5, entonces NF = 4"
-    formula: "NF = 0.5*NT + 0.3*NP + 0.2*PTP"
-    description: "Evaluación continua ordinaria"
-    specialConditions:
-      - condition: "Si NT < 5 O NP < 5"
-        formula: "Si NF calculada > 5, entonces NF = 4"
-  extraordinaria:
-    available: true
-    components:
-      - name: "Parte Teórica (NT)"
-        code: "NT"
-        percentage: 70
-        minimum: 5
-      - name: "Parte Prácticas (NP)"
-        code: "NP"
-        percentage: 30
-        minimum: 5
-    passingGrade: 5
-    requirements:
-      - "NT >= 5.0 y NP >= 5.0"
-    formula: "NF = 0.7*NT + 0.3*NP"
-    specialConditions:
-      - condition: "Si NT < 5 O NP < 5"
-        formula: "NF = 4"
-  especial:
-    available: true
-    components:
-      - name: "Parte Teórica (NT)"
-        code: "NT"
-        percentage: 70
-        minimum: 5
-      - name: "Parte Prácticas (NP)"
-        code: "NP"
-        percentage: 30
-        minimum: 5
-    passingGrade: 5
-    formula: "NF = 0.7*NT + 0.3*NP"
-    specialConditions:
-      - condition: "Si NT < 5 O NP < 5"
-        formula: "NF = 4"
+    ordinaria:
+        available: true
+        components:
+            - name: "Parte Teórica (NT)"
+              code: "NT"
+              percentage: 50
+              minimum: 5
+              description: "Nota de examen parte teórica"
+            - name: "Parte Prácticas (NP)"
+              code: "NP"
+              percentage: 30
+              minimum: 5
+              description: "Nota de examen parte práctica"
+            - name: "Trabajo Personal (PTP)"
+              code: "PTP"
+              percentage: 20
+              minimum: 0
+              description: "Pruebas de trabajo personal"
+        passingGrade: 5
+        requirements:
+            - "NT >= 5.0 y NP >= 5.0"
+            - "Si alguna < 5 y NF > 5, entonces NF = 4"
+        formula: "NF = 0.5*NT + 0.3*NP + 0.2*PTP"
+        description: "Evaluación continua ordinaria"
+        specialConditions:
+            - condition: "Si NT < 5 O NP < 5"
+              formula: "Si NF calculada > 5, entonces NF = 4"
+    extraordinaria:
+        available: true
+        components:
+            - name: "Parte Teórica (NT)"
+              code: "NT"
+              percentage: 70
+              minimum: 5
+            - name: "Parte Prácticas (NP)"
+              code: "NP"
+              percentage: 30
+              minimum: 5
+        passingGrade: 5
+        requirements:
+            - "NT >= 5.0 y NP >= 5.0"
+        formula: "NF = 0.7*NT + 0.3*NP"
+        specialConditions:
+            - condition: "Si NT < 5 O NP < 5"
+              formula: "NF = 4"
+    especial:
+        available: true
+        components:
+            - name: "Parte Teórica (NT)"
+              code: "NT"
+              percentage: 70
+              minimum: 5
+            - name: "Parte Prácticas (NP)"
+              code: "NP"
+              percentage: 30
+              minimum: 5
+        passingGrade: 5
+        formula: "NF = 0.7*NT + 0.3*NP"
+        specialConditions:
+            - condition: "Si NT < 5 O NP < 5"
+              formula: "NF = 4"
 ---
 
 # Redes de Computadores

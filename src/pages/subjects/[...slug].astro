@@ -5,11 +5,11 @@ import { getCollection, render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 
 export const getStaticPaths = (async () => {
-  const subjects = await getCollection("subjects");
-  return subjects.map((subject) => ({
-    params: { slug: subject.id },
-    props: { subject },
-  }));
+    const subjects = await getCollection("subjects");
+    return subjects.map((subject) => ({
+        params: { slug: subject.id },
+        props: { subject },
+    }));
 }) satisfies GetStaticPaths;
 
 const { subject } = Astro.props;
@@ -23,306 +23,335 @@ const hasEspecial = gradeCalc.especial?.available;
 
 // Default to the first available convocatoria
 const defaultConvocatoria = hasOrdinaria
-  ? "ordinaria"
-  : hasExtraordinaria
-    ? "extraordinaria"
-    : "especial";
+    ? "ordinaria"
+    : hasExtraordinaria
+      ? "extraordinaria"
+      : "especial";
 ---
 
 <BaseLayout
-  title={`${subject.data.name} | Calculadora de Notas - ULPGC`}
-  description={`Calcula tu nota final de ${subject.data.name} (${subject.data.code})`}
+    title={`${subject.data.name} | Calculadora de Notas - ULPGC`}
+    description={`Calcula tu nota final de ${subject.data.name} (${subject.data.code})`}
 >
-  <div class="bg-background-dark text-text-inverse py-4">
-    <div class="container mx-auto px-4">
-      <nav class="mb-4">
-        <a href="/subjects" class="text-cream-200 hover:text-cream-50 text-sm">
-          ← Volver a asignaturas
-        </a>
-      </nav>
+    <div class="bg-background-dark text-text-inverse py-4">
+        <div class="container mx-auto px-4">
+            <nav class="mb-4">
+                <a
+                    href="/subjects"
+                    class="text-cream-200 hover:text-cream-50 text-sm"
+                >
+                    ← Volver a asignaturas
+                </a>
+            </nav>
 
-      <div class="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 class="text-4xl font-bold mb-2">{subject.data.name}</h1>
-          <div class="flex flex-wrap gap-4 text-cream-200 mb-3">
-            <span>📋 Código: {subject.data.code}</span>
-            <span>📚 {subject.data.credits} ECTS</span>
-            <span
-              >🎓 {subject.data.year}º Curso - Semestre {
-                subject.data.semester
-              }</span
-            >
-          </div>
-          {
-            subject.data.tags && subject.data.tags.length > 0 && (
-              <div class="flex flex-wrap gap-2">
-                {subject.data.tags.map((tag) => (
-                  <span class="bg-secondary px-2 py-1 rounded text-xs">
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            )
-          }
+            <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                    <h1 class="text-4xl font-bold mb-2">{subject.data.name}</h1>
+                    <div class="flex flex-wrap gap-4 text-cream-200 mb-3">
+                        <span>📋 Código: {subject.data.code}</span>
+                        <span>📚 {subject.data.credits} ECTS</span>
+                        <span
+                            >🎓 {subject.data.year}º Curso - Semestre {
+                                subject.data.semester
+                            }</span
+                        >
+                    </div>
+                    {
+                        subject.data.tags && subject.data.tags.length > 0 && (
+                            <div class="flex flex-wrap gap-2">
+                                {subject.data.tags.map((tag) => (
+                                    <span class="bg-secondary px-2 py-1 rounded text-xs">
+                                        #{tag}
+                                    </span>
+                                ))}
+                            </div>
+                        )
+                    }
+                </div>
+
+                {
+                    subject.data.teachingGuide && (
+                        <a
+                            href={subject.data.teachingGuide}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="bg-cream-50 hover:bg-cream-100 text-primary px-6 py-3 rounded-lg font-medium transition-colors inline-flex items-center gap-2"
+                        >
+                            📄 Guía Docente
+                        </a>
+                    )
+                }
+            </div>
         </div>
-
-        {
-          subject.data.teachingGuide && (
-            <a
-              href={subject.data.teachingGuide}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="bg-cream-50 hover:bg-cream-100 text-primary px-6 py-3 rounded-lg font-medium transition-colors inline-flex items-center gap-2"
-            >
-              📄 Guía Docente
-            </a>
-          )
-        }
-      </div>
     </div>
-  </div>
 
-  <div class="container mx-auto px-4 py-12">
-    <div class="max-w-4xl mx-auto">
-      <!-- Convocatoria Selector -->
-      <div class="mb-6">
-        <label
-          for="convocatoria-selector"
-          class="block text-sm font-medium text-text mb-2"
-        >
-          Selecciona la convocatoria:
-        </label>
-        <select
-          id="convocatoria-selector"
-          class="w-full md:w-auto px-4 py-2 border border-border rounded-lg bg-white text-text focus:outline-none focus:ring-2 focus:ring-secondary"
-        >
-          {hasOrdinaria && <option value="ordinaria">Ordinaria</option>}
-          {
-            hasExtraordinaria && (
-              <option value="extraordinaria">Extraordinaria</option>
-            )
-          }
-          {hasEspecial && <option value="especial">Especial</option>}
-        </select>
-      </div>
+    <div class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto">
+            <!-- Convocatoria Selector -->
+            <div class="mb-6">
+                <label
+                    for="convocatoria-selector"
+                    class="block text-sm font-medium text-text mb-2"
+                >
+                    Selecciona la convocatoria:
+                </label>
+                <select
+                    id="convocatoria-selector"
+                    class="w-full md:w-auto px-4 py-2 border border-border rounded-lg bg-white text-text focus:outline-none focus:ring-2 focus:ring-secondary"
+                >
+                    {
+                        hasOrdinaria && (
+                            <option value="ordinaria">Ordinaria</option>
+                        )
+                    }
+                    {
+                        hasExtraordinaria && (
+                            <option value="extraordinaria">
+                                Extraordinaria
+                            </option>
+                        )
+                    }
+                    {hasEspecial && <option value="especial">Especial</option>}
+                </select>
+            </div>
 
-      <!-- Calculadora de notas -->
-      <div id="calculator-container">
-        {
-          hasOrdinaria && (
-            <div class="convocatoria-calculator" data-convocatoria="ordinaria">
-              <GradeCalculator
-                components={gradeCalc.ordinaria.components}
-                passingGrade={gradeCalc.ordinaria.passingGrade}
-                description={gradeCalc.ordinaria.description}
-                convocatoriaName="ordinaria"
-              />
+            <!-- Calculadora de notas -->
+            <div id="calculator-container">
+                {
+                    hasOrdinaria && (
+                        <div
+                            class="convocatoria-calculator"
+                            data-convocatoria="ordinaria"
+                        >
+                            <GradeCalculator
+                                components={gradeCalc.ordinaria.components}
+                                passingGrade={gradeCalc.ordinaria.passingGrade}
+                                description={gradeCalc.ordinaria.description}
+                                convocatoriaName="ordinaria"
+                            />
+                        </div>
+                    )
+                }
+                {
+                    hasExtraordinaria && (
+                        <div
+                            class="convocatoria-calculator hidden"
+                            data-convocatoria="extraordinaria"
+                        >
+                            <GradeCalculator
+                                components={gradeCalc.extraordinaria.components}
+                                passingGrade={
+                                    gradeCalc.extraordinaria.passingGrade
+                                }
+                                description={
+                                    gradeCalc.extraordinaria.description
+                                }
+                                convocatoriaName="extraordinaria"
+                            />
+                        </div>
+                    )
+                }
+                {
+                    hasEspecial && (
+                        <div
+                            class="convocatoria-calculator hidden"
+                            data-convocatoria="especial"
+                        >
+                            <GradeCalculator
+                                components={gradeCalc.especial.components}
+                                passingGrade={gradeCalc.especial.passingGrade}
+                                description={gradeCalc.especial.description}
+                                convocatoriaName="especial"
+                            />
+                        </div>
+                    )
+                }
             </div>
-          )
-        }
-        {
-          hasExtraordinaria && (
-            <div
-              class="convocatoria-calculator hidden"
-              data-convocatoria="extraordinaria"
-            >
-              <GradeCalculator
-                components={gradeCalc.extraordinaria.components}
-                passingGrade={gradeCalc.extraordinaria.passingGrade}
-                description={gradeCalc.extraordinaria.description}
-                convocatoriaName="extraordinaria"
-              />
-            </div>
-          )
-        }
-        {
-          hasEspecial && (
-            <div
-              class="convocatoria-calculator hidden"
-              data-convocatoria="especial"
-            >
-              <GradeCalculator
-                components={gradeCalc.especial.components}
-                passingGrade={gradeCalc.especial.passingGrade}
-                description={gradeCalc.especial.description}
-                convocatoriaName="especial"
-              />
-            </div>
-          )
-        }
-      </div>
 
-      <!-- Información de la asignatura (MDX) -->
-      <div class="bg-white rounded-lg card-shadow p-8 mt-8">
-        <div
-          class="prose prose-lg max-w-none prose-headings:text-primary prose-p:text-text prose-a:text-secondary prose-strong:text-primary prose-li:text-text"
-        >
-          <Content />
+            <!-- Información de la asignatura (MDX) -->
+            <div class="bg-white rounded-lg card-shadow p-8 mt-8">
+                <div
+                    class="prose prose-lg max-w-none prose-headings:text-primary prose-p:text-text prose-a:text-secondary prose-strong:text-primary prose-li:text-text"
+                >
+                    <Content />
+                </div>
+            </div>
+
+            <!-- Información de evaluación por convocatoria -->
+            {
+                hasOrdinaria && (
+                    <div
+                        class="mt-8 bg-background-alt rounded-lg p-6 border-l-4 border-secondary convocatoria-info"
+                        data-convocatoria="ordinaria"
+                    >
+                        <h3 class="text-xl font-semibold text-primary mb-4">
+                            Componentes de Evaluación - Ordinaria
+                        </h3>
+                        <div class="space-y-3">
+                            {gradeCalc.ordinaria.components.map((component) => (
+                                <div class="flex justify-between items-center bg-white rounded p-3">
+                                    <span class="font-medium text-primary">
+                                        {component.name}
+                                    </span>
+                                    <div class="text-right">
+                                        <span class="text-text font-semibold">
+                                            {component.percentage}%
+                                        </span>
+                                        {component.minimum !== undefined &&
+                                            component.minimum > 0 && (
+                                                <span class="text-text-muted text-sm ml-3">
+                                                    (mín: {component.minimum})
+                                                </span>
+                                            )}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-border">
+                            <p class="text-sm text-text-light">
+                                <strong>Nota mínima para aprobar:</strong>{" "}
+                                {gradeCalc.ordinaria.passingGrade}
+                            </p>
+                            {gradeCalc.ordinaria.formula && (
+                                <p class="text-sm text-text-light mt-2">
+                                    <strong>Fórmula:</strong>{" "}
+                                    <code class="bg-gray-100 px-2 py-1 rounded">
+                                        {gradeCalc.ordinaria.formula}
+                                    </code>
+                                </p>
+                            )}
+                        </div>
+                    </div>
+                )
+            }
+
+            {
+                hasExtraordinaria && (
+                    <div
+                        class="mt-8 bg-background-alt rounded-lg p-6 border-l-4 border-secondary convocatoria-info hidden"
+                        data-convocatoria="extraordinaria"
+                    >
+                        <h3 class="text-xl font-semibold text-primary mb-4">
+                            Componentes de Evaluación - Extraordinaria
+                        </h3>
+                        <div class="space-y-3">
+                            {gradeCalc.extraordinaria.components.map(
+                                (component) => (
+                                    <div class="flex justify-between items-center bg-white rounded p-3">
+                                        <span class="font-medium text-primary">
+                                            {component.name}
+                                        </span>
+                                        <div class="text-right">
+                                            <span class="text-text font-semibold">
+                                                {component.percentage}%
+                                            </span>
+                                            {component.minimum !== undefined &&
+                                                component.minimum > 0 && (
+                                                    <span class="text-text-muted text-sm ml-3">
+                                                        (mín:{" "}
+                                                        {component.minimum})
+                                                    </span>
+                                                )}
+                                        </div>
+                                    </div>
+                                ),
+                            )}
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-border">
+                            <p class="text-sm text-text-light">
+                                <strong>Nota mínima para aprobar:</strong>{" "}
+                                {gradeCalc.extraordinaria.passingGrade}
+                            </p>
+                            {gradeCalc.extraordinaria.formula && (
+                                <p class="text-sm text-text-light mt-2">
+                                    <strong>Fórmula:</strong>{" "}
+                                    <code class="bg-gray-100 px-2 py-1 rounded">
+                                        {gradeCalc.extraordinaria.formula}
+                                    </code>
+                                </p>
+                            )}
+                        </div>
+                    </div>
+                )
+            }
+
+            {
+                hasEspecial && (
+                    <div
+                        class="mt-8 bg-background-alt rounded-lg p-6 border-l-4 border-secondary convocatoria-info hidden"
+                        data-convocatoria="especial"
+                    >
+                        <h3 class="text-xl font-semibold text-primary mb-4">
+                            Componentes de Evaluación - Especial
+                        </h3>
+                        <div class="space-y-3">
+                            {gradeCalc.especial.components.map((component) => (
+                                <div class="flex justify-between items-center bg-white rounded p-3">
+                                    <span class="font-medium text-primary">
+                                        {component.name}
+                                    </span>
+                                    <div class="text-right">
+                                        <span class="text-text font-semibold">
+                                            {component.percentage}%
+                                        </span>
+                                        {component.minimum !== undefined &&
+                                            component.minimum > 0 && (
+                                                <span class="text-text-muted text-sm ml-3">
+                                                    (mín: {component.minimum})
+                                                </span>
+                                            )}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-border">
+                            <p class="text-sm text-text-light">
+                                <strong>Nota mínima para aprobar:</strong>{" "}
+                                {gradeCalc.especial.passingGrade}
+                            </p>
+                            {gradeCalc.especial.formula && (
+                                <p class="text-sm text-text-light mt-2">
+                                    <strong>Fórmula:</strong>{" "}
+                                    <code class="bg-gray-100 px-2 py-1 rounded">
+                                        {gradeCalc.especial.formula}
+                                    </code>
+                                </p>
+                            )}
+                        </div>
+                    </div>
+                )
+            }
         </div>
-      </div>
-
-      <!-- Información de evaluación por convocatoria -->
-      {
-        hasOrdinaria && (
-          <div
-            class="mt-8 bg-background-alt rounded-lg p-6 border-l-4 border-secondary convocatoria-info"
-            data-convocatoria="ordinaria"
-          >
-            <h3 class="text-xl font-semibold text-primary mb-4">
-              Componentes de Evaluación - Ordinaria
-            </h3>
-            <div class="space-y-3">
-              {gradeCalc.ordinaria.components.map((component) => (
-                <div class="flex justify-between items-center bg-white rounded p-3">
-                  <span class="font-medium text-primary">{component.name}</span>
-                  <div class="text-right">
-                    <span class="text-text font-semibold">
-                      {component.percentage}%
-                    </span>
-                    {component.minimum !== undefined &&
-                      component.minimum > 0 && (
-                        <span class="text-text-muted text-sm ml-3">
-                          (mín: {component.minimum})
-                        </span>
-                      )}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div class="mt-4 pt-4 border-t border-border">
-              <p class="text-sm text-text-light">
-                <strong>Nota mínima para aprobar:</strong>{" "}
-                {gradeCalc.ordinaria.passingGrade}
-              </p>
-              {gradeCalc.ordinaria.formula && (
-                <p class="text-sm text-text-light mt-2">
-                  <strong>Fórmula:</strong>{" "}
-                  <code class="bg-gray-100 px-2 py-1 rounded">
-                    {gradeCalc.ordinaria.formula}
-                  </code>
-                </p>
-              )}
-            </div>
-          </div>
-        )
-      }
-
-      {
-        hasExtraordinaria && (
-          <div
-            class="mt-8 bg-background-alt rounded-lg p-6 border-l-4 border-secondary convocatoria-info hidden"
-            data-convocatoria="extraordinaria"
-          >
-            <h3 class="text-xl font-semibold text-primary mb-4">
-              Componentes de Evaluación - Extraordinaria
-            </h3>
-            <div class="space-y-3">
-              {gradeCalc.extraordinaria.components.map((component) => (
-                <div class="flex justify-between items-center bg-white rounded p-3">
-                  <span class="font-medium text-primary">{component.name}</span>
-                  <div class="text-right">
-                    <span class="text-text font-semibold">
-                      {component.percentage}%
-                    </span>
-                    {component.minimum !== undefined &&
-                      component.minimum > 0 && (
-                        <span class="text-text-muted text-sm ml-3">
-                          (mín: {component.minimum})
-                        </span>
-                      )}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div class="mt-4 pt-4 border-t border-border">
-              <p class="text-sm text-text-light">
-                <strong>Nota mínima para aprobar:</strong>{" "}
-                {gradeCalc.extraordinaria.passingGrade}
-              </p>
-              {gradeCalc.extraordinaria.formula && (
-                <p class="text-sm text-text-light mt-2">
-                  <strong>Fórmula:</strong>{" "}
-                  <code class="bg-gray-100 px-2 py-1 rounded">
-                    {gradeCalc.extraordinaria.formula}
-                  </code>
-                </p>
-              )}
-            </div>
-          </div>
-        )
-      }
-
-      {
-        hasEspecial && (
-          <div
-            class="mt-8 bg-background-alt rounded-lg p-6 border-l-4 border-secondary convocatoria-info hidden"
-            data-convocatoria="especial"
-          >
-            <h3 class="text-xl font-semibold text-primary mb-4">
-              Componentes de Evaluación - Especial
-            </h3>
-            <div class="space-y-3">
-              {gradeCalc.especial.components.map((component) => (
-                <div class="flex justify-between items-center bg-white rounded p-3">
-                  <span class="font-medium text-primary">{component.name}</span>
-                  <div class="text-right">
-                    <span class="text-text font-semibold">
-                      {component.percentage}%
-                    </span>
-                    {component.minimum !== undefined &&
-                      component.minimum > 0 && (
-                        <span class="text-text-muted text-sm ml-3">
-                          (mín: {component.minimum})
-                        </span>
-                      )}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div class="mt-4 pt-4 border-t border-border">
-              <p class="text-sm text-text-light">
-                <strong>Nota mínima para aprobar:</strong>{" "}
-                {gradeCalc.especial.passingGrade}
-              </p>
-              {gradeCalc.especial.formula && (
-                <p class="text-sm text-text-light mt-2">
-                  <strong>Fórmula:</strong>{" "}
-                  <code class="bg-gray-100 px-2 py-1 rounded">
-                    {gradeCalc.especial.formula}
-                  </code>
-                </p>
-              )}
-            </div>
-          </div>
-        )
-      }
     </div>
-  </div>
 
-  <script>
-    // Handle convocatoria switching
-    const selector = document.getElementById(
-      "convocatoria-selector",
-    ) as HTMLSelectElement;
-    const calculators = document.querySelectorAll(".convocatoria-calculator");
-    const infos = document.querySelectorAll(".convocatoria-info");
+    <script>
+        // Handle convocatoria switching
+        const selector = document.getElementById(
+            "convocatoria-selector",
+        ) as HTMLSelectElement;
+        const calculators = document.querySelectorAll(
+            ".convocatoria-calculator",
+        );
+        const infos = document.querySelectorAll(".convocatoria-info");
 
-    selector?.addEventListener("change", (e) => {
-      const selected = (e.target as HTMLSelectElement).value;
+        selector?.addEventListener("change", (e) => {
+            const selected = (e.target as HTMLSelectElement).value;
 
-      // Hide all calculators and infos
-      calculators.forEach((calc) => calc.classList.add("hidden"));
-      infos.forEach((info) => info.classList.add("hidden"));
+            // Hide all calculators and infos
+            calculators.forEach((calc) => calc.classList.add("hidden"));
+            infos.forEach((info) => info.classList.add("hidden"));
 
-      // Show selected ones
-      document
-        .querySelector(
-          `.convocatoria-calculator[data-convocatoria="${selected}"]`,
-        )
-        ?.classList.remove("hidden");
-      document
-        .querySelector(`.convocatoria-info[data-convocatoria="${selected}"]`)
-        ?.classList.remove("hidden");
-    });
-  </script>
+            // Show selected ones
+            document
+                .querySelector(
+                    `.convocatoria-calculator[data-convocatoria="${selected}"]`,
+                )
+                ?.classList.remove("hidden");
+            document
+                .querySelector(
+                    `.convocatoria-info[data-convocatoria="${selected}"]`,
+                )
+                ?.classList.remove("hidden");
+        });
+    </script>
 </BaseLayout>

@@ -3,45 +3,45 @@ description: Haz una pregunta sobre el proyecto
 title: "[Pregunta] "
 labels: ["question"]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        ¿Tienes una pregunta? ¡Estamos aquí para ayudar!
+    - type: markdown
+      attributes:
+          value: |
+              ¿Tienes una pregunta? ¡Estamos aquí para ayudar!
 
-  - type: textarea
-    id: question
-    attributes:
-      label: Tu pregunta
-      description: Haz tu pregunta de la forma más clara posible
-      placeholder: ¿Cómo puedo...?
-    validations:
-      required: true
+    - type: textarea
+      id: question
+      attributes:
+          label: Tu pregunta
+          description: Haz tu pregunta de la forma más clara posible
+          placeholder: ¿Cómo puedo...?
+      validations:
+          required: true
 
-  - type: dropdown
-    id: category
-    attributes:
-      label: Categoría
-      description: ¿Sobre qué es tu pregunta?
-      options:
-        - Uso de la aplicación
-        - Cálculo de notas
-        - Asignaturas
-        - Configuración
-        - Contribución al proyecto
-        - Otro
-    validations:
-      required: true
+    - type: dropdown
+      id: category
+      attributes:
+          label: Categoría
+          description: ¿Sobre qué es tu pregunta?
+          options:
+              - Uso de la aplicación
+              - Cálculo de notas
+              - Asignaturas
+              - Configuración
+              - Contribución al proyecto
+              - Otro
+      validations:
+          required: true
 
-  - type: textarea
-    id: attempted
-    attributes:
-      label: ¿Qué has intentado?
-      description: Si has intentado resolver esto por tu cuenta, cuéntanos qué has probado
-      placeholder: He intentado...
+    - type: textarea
+      id: attempted
+      attributes:
+          label: ¿Qué has intentado?
+          description: Si has intentado resolver esto por tu cuenta, cuéntanos qué has probado
+          placeholder: He intentado...
 
-  - type: textarea
-    id: context
-    attributes:
-      label: Contexto adicional
-      description: Cualquier otra información que pueda ser útil
-      placeholder: Información adicional...
+    - type: textarea
+      id: context
+      attributes:
+          label: Contexto adicional
+          description: Cualquier otra información que pueda ser útil
+          placeholder: Información adicional...

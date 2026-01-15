@@ -7,52 +7,52 @@ credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40975"
 tags: ["databases"]
 gradeCalculation:
-  ordinaria:
-    available: true
-    components:
-      - name: "Nota Teoría Práctica (NTP)"
-        percentage: 50
-        minimum: 5
-        description: "Evaluación continua teórico-práctica"
-      - name: "Nota Práctica (NP)"
-        percentage: 50
-        minimum: 5
-        description: "Prácticas de laboratorio"
-    passingGrade: 5
-    requirements:
-      - "NTP >= 5 y NP >= 5"
-    formula: "NF = 0.5*NTP + 0.5*NP"
-    specialConditions:
-      - condition: "Si NTP < 5 O NP < 5"
-        formula: "NF = min(calculada, 4)"
-  extraordinaria:
-    available: true
-    components:
-      - name: "Nota Teoría Práctica (NTP)"
-        percentage: 50
-        minimum: 5
-      - name: "Nota Práctica (NP)"
-        percentage: 50
-        minimum: 5
-    passingGrade: 5
-    formula: "NF = 0.5*NTP + 0.5*NP"
-    specialConditions:
-      - condition: "Si NTP < 5 O NP < 5"
-        formula: "NF = min(calculada, 4)"
-  especial:
-    available: true
-    components:
-      - name: "Nota Teoría Práctica"
-        percentage: 50
-        minimum: 5
-      - name: "Nota Práctica"
-        percentage: 50
-        minimum: 5
-    passingGrade: 5
-    formula: "NF = 0.5*NTP + 0.5*NP"
-    specialConditions:
-      - condition: "Si NTP < 5 O NP < 5"
-        formula: "NF = min(calculada, 4)"
+    ordinaria:
+        available: true
+        components:
+            - name: "Nota Teoría Práctica (NTP)"
+              percentage: 50
+              minimum: 5
+              description: "Evaluación continua teórico-práctica"
+            - name: "Nota Práctica (NP)"
+              percentage: 50
+              minimum: 5
+              description: "Prácticas de laboratorio"
+        passingGrade: 5
+        requirements:
+            - "NTP >= 5 y NP >= 5"
+        formula: "NF = 0.5*NTP + 0.5*NP"
+        specialConditions:
+            - condition: "Si NTP < 5 O NP < 5"
+              formula: "NF = min(calculada, 4)"
+    extraordinaria:
+        available: true
+        components:
+            - name: "Nota Teoría Práctica (NTP)"
+              percentage: 50
+              minimum: 5
+            - name: "Nota Práctica (NP)"
+              percentage: 50
+              minimum: 5
+        passingGrade: 5
+        formula: "NF = 0.5*NTP + 0.5*NP"
+        specialConditions:
+            - condition: "Si NTP < 5 O NP < 5"
+              formula: "NF = min(calculada, 4)"
+    especial:
+        available: true
+        components:
+            - name: "Nota Teoría Práctica"
+              percentage: 50
+              minimum: 5
+            - name: "Nota Práctica"
+              percentage: 50
+              minimum: 5
+        passingGrade: 5
+        formula: "NF = 0.5*NTP + 0.5*NP"
+        specialConditions:
+            - condition: "Si NTP < 5 O NP < 5"
+              formula: "NF = min(calculada, 4)"
 ---
 
 # Bases de Datos II

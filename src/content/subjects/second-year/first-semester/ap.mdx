@@ -7,130 +7,130 @@ credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40964"
 tags: ["programming", "algorithms"]
 gradeCalculation:
-  ordinaria:
-    available: true
-    components:
-      - name: "Teoría"
-        code: "T"
-        percentage: 75
-        minimum: 4
-        ifFailed: "min(4, grade)"
-        meanType: "arithmetic"
-        subComponents:
-          - name: "Cuestionario (FE1)"
-            weight: 0.5
-            minimum: 4
-            description: "Examen de teoría mediante cuestionario"
-          - name: "Problemas (FE2)"
-            weight: 0.5
-            minimum: 4
-            description: "Resolución de problemas (media geométrica)"
-            meanType: "geometric"
-            subComponents:
-              - name: "Problema Python"
-              - name: "Problema Minizinc"
-        description: "Parte teórica con cuestionario y problemas, mínimo 4.0 en ambos"
-      - name: "Práctica"
-        code: "P"
-        percentage: 25
-        meanType: "arithmetic"
-        subComponents:
-          - name: "Trabajo Práctico 1"
-            minimum: 5
-          - name: "Trabajo Práctico 2"
-            minimum: 5
-          - name: "Trabajo Práctico 3"
-            minimum: 5
-        description: "Trabajos prácticos de evaluación continua (FE3)"
-      - name: "Competición"
-        code: "COMP"
-        percentage: 10
-        optional: true
-        minimum: 0
-        description: "Puntos extra de competición (0-1 punto adicional, FE4)"
-    passingGrade: 5
-    requirements:
-      - "Teoría: mínimo 4.0 en cuestionario Y problemas"
-      - "Práctica: mínimo 5.0"
-      - "Competición: solo suma si se superan los mínimos"
-    formula: "NF = 0.75*T + 0.25*P + COMP"
-    description: "Evaluación continua: 75% Teoría (cuestionario+problemas), 25% Práctica, + Competición extra"
-  extraordinaria:
-    available: true
-    components:
-      - name: "Teoría"
-        code: "T"
-        percentage: 75
-        minimum: 4
-        ifFailed: "min(4, grade)"
-        meanType: "arithmetic"
-        subComponents:
-          - name: "Cuestionario (FE1)"
-            weight: 0.5
-            minimum: 4
-            description: "Examen de teoría mediante cuestionario"
-          - name: "Problemas (FE2)"
-            weight: 0.5
-            minimum: 4
-            description: "Resolución de problemas (media geométrica)"
-            subComponents:
-              - name: "Problema Python"
-                weight: 0.5
-              - name: "Problema Minizinc"
-                weight: 0.5
-        description: "Parte teórica con cuestionario y problemas, mínimo 4.0 en ambos"
-      - name: "Práctica"
-        code: "P"
-        percentage: 25
-        meanType: "arithmetic"
-        subComponents:
-          - name: "Trabajo Práctico 1"
-            minimum: 5
-          - name: "Trabajo Práctico 2"
-            minimum: 5
-          - name: "Trabajo Práctico 3"
-            minimum: 5
-        description: "Trabajos prácticos de evaluación continua (FE3)"
-    passingGrade: 5
-    formula: "NF = 0.75*T + 0.25*P"
-  especial:
-    available: true
-    components:
-      - name: "Teoría"
-        code: "T"
-        percentage: 75
-        minimum: 4
-        ifFailed: "min(4, grade)"
-        meanType: "arithmetic"
-        subComponents:
-          - name: "Cuestionario (FE1)"
-            weight: 0.5
-            minimum: 4
-            description: "Examen de teoría mediante cuestionario"
-          - name: "Problemas (FE2)"
-            weight: 0.5
-            minimum: 4
-            description: "Resolución de problemas (media geométrica)"
-            subComponents:
-              - name: "Problema Python"
-                weight: 0.5
-              - name: "Problema Minizinc"
-                weight: 0.5
-        description: "Parte teórica con cuestionario y problemas, mínimo 4.0 en ambos"
-      - name: "Práctica"
-        code: "P"
-        percentage: 25
-        meanType: "arithmetic"
-        subComponents:
-          - name: "Trabajo Práctico 1"
-            minimum: 5
-          - name: "Trabajo Práctico 2"
-            minimum: 5
-          - name: "Trabajo Práctico 3"
-            minimum: 5
-        description: "Trabajos prácticos de evaluación continua (FE3)"
-    passingGrade: 5
-    formula: "NF = 0.75*T + 0.25*P"
+    ordinaria:
+        available: true
+        components:
+            - name: "Teoría"
+              code: "T"
+              percentage: 75
+              minimum: 4
+              ifFailed: "min(4, grade)"
+              meanType: "arithmetic"
+              subComponents:
+                  - name: "Cuestionario (FE1)"
+                    weight: 0.5
+                    minimum: 4
+                    description: "Examen de teoría mediante cuestionario"
+                  - name: "Problemas (FE2)"
+                    weight: 0.5
+                    minimum: 4
+                    description: "Resolución de problemas (media geométrica)"
+                    meanType: "geometric"
+                    subComponents:
+                        - name: "Problema Python"
+                        - name: "Problema Minizinc"
+              description: "Parte teórica con cuestionario y problemas, mínimo 4.0 en ambos"
+            - name: "Práctica"
+              code: "P"
+              percentage: 25
+              meanType: "arithmetic"
+              subComponents:
+                  - name: "Trabajo Práctico 1"
+                    minimum: 5
+                  - name: "Trabajo Práctico 2"
+                    minimum: 5
+                  - name: "Trabajo Práctico 3"
+                    minimum: 5
+              description: "Trabajos prácticos de evaluación continua (FE3)"
+            - name: "Competición"
+              code: "COMP"
+              percentage: 10
+              optional: true
+              minimum: 0
+              description: "Puntos extra de competición (0-1 punto adicional, FE4)"
+        passingGrade: 5
+        requirements:
+            - "Teoría: mínimo 4.0 en cuestionario Y problemas"
+            - "Práctica: mínimo 5.0"
+            - "Competición: solo suma si se superan los mínimos"
+        formula: "NF = 0.75*T + 0.25*P + COMP"
+        description: "Evaluación continua: 75% Teoría (cuestionario+problemas), 25% Práctica, + Competición extra"
+    extraordinaria:
+        available: true
+        components:
+            - name: "Teoría"
+              code: "T"
+              percentage: 75
+              minimum: 4
+              ifFailed: "min(4, grade)"
+              meanType: "arithmetic"
+              subComponents:
+                  - name: "Cuestionario (FE1)"
+                    weight: 0.5
+                    minimum: 4
+                    description: "Examen de teoría mediante cuestionario"
+                  - name: "Problemas (FE2)"
+                    weight: 0.5
+                    minimum: 4
+                    description: "Resolución de problemas (media geométrica)"
+                    subComponents:
+                        - name: "Problema Python"
+                          weight: 0.5
+                        - name: "Problema Minizinc"
+                          weight: 0.5
+              description: "Parte teórica con cuestionario y problemas, mínimo 4.0 en ambos"
+            - name: "Práctica"
+              code: "P"
+              percentage: 25
+              meanType: "arithmetic"
+              subComponents:
+                  - name: "Trabajo Práctico 1"
+                    minimum: 5
+                  - name: "Trabajo Práctico 2"
+                    minimum: 5
+                  - name: "Trabajo Práctico 3"
+                    minimum: 5
+              description: "Trabajos prácticos de evaluación continua (FE3)"
+        passingGrade: 5
+        formula: "NF = 0.75*T + 0.25*P"
+    especial:
+        available: true
+        components:
+            - name: "Teoría"
+              code: "T"
+              percentage: 75
+              minimum: 4
+              ifFailed: "min(4, grade)"
+              meanType: "arithmetic"
+              subComponents:
+                  - name: "Cuestionario (FE1)"
+                    weight: 0.5
+                    minimum: 4
+                    description: "Examen de teoría mediante cuestionario"
+                  - name: "Problemas (FE2)"
+                    weight: 0.5
+                    minimum: 4
+                    description: "Resolución de problemas (media geométrica)"
+                    subComponents:
+                        - name: "Problema Python"
+                          weight: 0.5
+                        - name: "Problema Minizinc"
+                          weight: 0.5
+              description: "Parte teórica con cuestionario y problemas, mínimo 4.0 en ambos"
+            - name: "Práctica"
+              code: "P"
+              percentage: 25
+              meanType: "arithmetic"
+              subComponents:
+                  - name: "Trabajo Práctico 1"
+                    minimum: 5
+                  - name: "Trabajo Práctico 2"
+                    minimum: 5
+                  - name: "Trabajo Práctico 3"
+                    minimum: 5
+              description: "Trabajos prácticos de evaluación continua (FE3)"
+        passingGrade: 5
+        formula: "NF = 0.75*T + 0.25*P"
 ---
 
 # Algoritmos y Programación
@@ -165,19 +165,19 @@ Asignatura de algoritmos y técnicas de programación avanzadas.
 **Componentes:**
 
 1. **Teoría (T) - 75%**
-   - **Cuestionario (FE1) - 50%**: Examen teórico, escala 0-10
-   - **Problemas (FE2) - 50%**: Resolución de problemas usando **media geométrica**, escala 0-10
-   - **Requisito**: Mínimo 4.0 en AMBAS partes (cuestionario Y problemas)
-   - Si no se cumple: Nota máxima 4.0
+    - **Cuestionario (FE1) - 50%**: Examen teórico, escala 0-10
+    - **Problemas (FE2) - 50%**: Resolución de problemas usando **media geométrica**, escala 0-10
+    - **Requisito**: Mínimo 4.0 en AMBAS partes (cuestionario Y problemas)
+    - Si no se cumple: Nota máxima 4.0
 
 2. **Práctica (P) - 25%**
-   - **Trabajos Prácticos (FE3)**: Evaluación continua durante el curso (3 VPL)
-   - Escala: 0-10 puntos
+    - **Trabajos Prácticos (FE3)**: Evaluación continua durante el curso (3 VPL)
+    - Escala: 0-10 puntos
 
 3. **Competición (COMP) - Extra**
-   - Problema NP-Completo con distintos tamaños
-   - **Puntos adicionales**: 0-1 punto
-   - Solo suma si se superan los mínimos de teoría y práctica
+    - Problema NP-Completo con distintos tamaños
+    - **Puntos adicionales**: 0-1 punto
+    - Solo suma si se superan los mínimos de teoría y práctica
 
 Problemas = geometrica(problema_1, problema_2)
 

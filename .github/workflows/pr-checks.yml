@@ -1,74 +1,74 @@
 name: PR Checks
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
+    pull_request:
+        types: [opened, synchronize, reopened]
 
 jobs:
-  pr-validation:
-    name: PR Validation
-    runs-on: ubuntu-latest
+    pr-validation:
+        name: PR Validation
+        runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v6
+              with:
+                  fetch-depth: 0
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: "20"
+            - name: Setup Node.js
+              uses: actions/setup-node@v6
+              with:
+                  node-version: "20"
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
+            - name: Install pnpm
+              uses: pnpm/action-setup@v4
+              with:
+                  version: 9
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
 
-      - name: Type check
-        run: pnpm astro check
+            - name: Type check
+              run: pnpm astro check
 
-      - name: Format check
-        run: pnpm prettier --check .
+            - name: Format check
+              run: pnpm prettier --check .
 
-      - name: Build preview
-        run: pnpm build
+            - name: Build preview
+              run: pnpm build
 
-      - name: Check for large files
-        run: |
-          find . -type f -size +5M -not -path "./node_modules/*" -not -path "./.git/*" -exec ls -lh {} \; | awk '{ print $9 ": " $5 }' > large-files.txt
-          if [ -s large-files.txt ]; then
-            echo "⚠️ Large files detected:"
-            cat large-files.txt
-            echo "Consider using Git LFS for files larger than 5MB"
-          else
-            echo "✅ No large files detected"
-          fi
+            - name: Check for large files
+              run: |
+                  find . -type f -size +5M -not -path "./node_modules/*" -not -path "./.git/*" -exec ls -lh {} \; | awk '{ print $9 ": " $5 }' > large-files.txt
+                  if [ -s large-files.txt ]; then
+                    echo "⚠️ Large files detected:"
+                    cat large-files.txt
+                    echo "Consider using Git LFS for files larger than 5MB"
+                  else
+                    echo "✅ No large files detected"
+                  fi
 
-      - name: Comment PR
-        if: github.event_name == 'pull_request'
-        uses: actions/github-script@v8
-        with:
-          script: |
-            const fs = require('fs');
-            let comment = '## ✅ PR Checks Passed\n\n';
-            comment += 'All automated checks have completed successfully:\n\n';
-            comment += '- ✅ Type checking\n';
-            comment += '- ✅ Code formatting\n';
-            comment += '- ✅ Build validation\n';
+            - name: Comment PR
+              if: github.event_name == 'pull_request'
+              uses: actions/github-script@v8
+              with:
+                  script: |
+                      const fs = require('fs');
+                      let comment = '## ✅ PR Checks Passed\n\n';
+                      comment += 'All automated checks have completed successfully:\n\n';
+                      comment += '- ✅ Type checking\n';
+                      comment += '- ✅ Code formatting\n';
+                      comment += '- ✅ Build validation\n';
 
-            if (fs.existsSync('large-files.txt') && fs.statSync('large-files.txt').size > 0) {
-              const largeFiles = fs.readFileSync('large-files.txt', 'utf8');
-              comment += '\n⚠️ **Large files detected:**\n\n```\n' + largeFiles + '\n```\n';
-              comment += '\nConsider using Git LFS for files larger than 5MB.\n';
-            }
+                      if (fs.existsSync('large-files.txt') && fs.statSync('large-files.txt').size > 0) {
+                        const largeFiles = fs.readFileSync('large-files.txt', 'utf8');
+                        comment += '\n⚠️ **Large files detected:**\n\n```\n' + largeFiles + '\n```\n';
+                        comment += '\nConsider using Git LFS for files larger than 5MB.\n';
+                      }
 
-            github.rest.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: comment
-            });
+                      github.rest.issues.createComment({
+                        issue_number: context.issue.number,
+                        owner: context.repo.owner,
+                        repo: context.repo.repo,
+                        body: comment
+                      });
