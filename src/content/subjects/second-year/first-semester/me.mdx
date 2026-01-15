@@ -5,7 +5,7 @@ year: 2
 semester: 1
 credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40966"
-tags: ["mathematics"]
+tags: ["matemáticas", "estadística"]
 gradeCalculation:
   ordinaria:
     available: true
@@ -14,42 +14,71 @@ gradeCalculation:
         code: "EP1"
         percentage: 40
         minimum: 0
-        description: "Primer examen parcial de teoría y problemas"
+        meanType: "weighted"
+        subComponents:
+          - name: "Teoría y Problemas"
+            weight: 0.5
+            description: "Parte teórica y problemas del parcial 1"
+          - name: "R/RStudio (Lab 1-6)"
+            weight: 0.5
+            description: "Parte práctica con R correspondiente a sesiones 1-6"
+        description: "Primer examen parcial (50% teoría, 50% práctica)"
       - name: "Examen Parcial 2"
         code: "EP2"
         percentage: 40
         minimum: 0
-        description: "Segundo examen parcial de teoría y problemas"
+        meanType: "weighted"
+        subComponents:
+          - name: "Teoría y Problemas"
+            weight: 0.5
+            description: "Parte teórica y problemas del parcial 2"
+          - name: "R/RStudio (Lab 8-12)"
+            weight: 0.5
+            description: "Parte práctica con R correspondiente a sesiones 8-12"
+        description: "Segundo examen parcial (50% teoría, 50% práctica)"
       - name: "Proyecto"
         code: "PROY"
         percentage: 20
         minimum: 0
-        description: "Proyecto de aplicación práctica"
+        description: "Proyecto de aplicación práctica con R"
     passingGrade: 5
+    requirements:
+      - "Participación mínima del 80% en actividades teóricas y prácticas"
+      - "Control de asistencia obligatorio"
     formula: "NF = 0.4 * EP1 + 0.4 * EP2 + 0.2 * PROY"
-    description: "Evaluación continua con dos parciales y un proyecto"
+    description: "Evaluación continua con dos parciales (cada uno con teoría 50% y práctica R 50%) y un proyecto"
   extraordinaria:
     available: true
     components:
-      - name: "Examen Final"
-        code: "EF"
-        percentage: 100
-        minimum: 5
-        description: "Examen final teórico-práctico"
+      - name: "Examen Final - Módulos 1-2"
+        code: "EF1"
+        percentage: 50
+        minimum: 0
+        description: "Parte del examen correspondiente a los dos primeros módulos"
+      - name: "Examen Final - Módulos 3-4"
+        code: "EF2"
+        percentage: 50
+        minimum: 0
+        description: "Parte del examen correspondiente a los módulos 3 y 4"
     passingGrade: 5
-    formula: "NF = EF"
-    description: "Examen único final"
+    formula: "NF = 0.5 * EF1 + 0.5 * EF2"
+    description: "Examen final con dos partes diferenciadas (50% cada módulo)"
   especial:
     available: true
     components:
-      - name: "Examen Final"
-        code: "EF"
-        percentage: 100
-        minimum: 5
-        description: "Examen final teórico-práctico"
+      - name: "Examen Final - Módulos 1-2"
+        code: "EF1"
+        percentage: 50
+        minimum: 0
+        description: "Parte del examen correspondiente a los dos primeros módulos"
+      - name: "Examen Final - Módulos 3-4"
+        code: "EF2"
+        percentage: 50
+        minimum: 0
+        description: "Parte del examen correspondiente a los módulos 3 y 4"
     passingGrade: 5
-    formula: "NF = EF"
-    description: "Examen único final"
+    formula: "NF = 0.5 * EF1 + 0.5 * EF2"
+    description: "Examen final con dos partes diferenciadas (50% cada módulo)"
 ---
 
 # Métodos Estadísticos
@@ -78,24 +107,63 @@ Información de la asignatura Métodos Estadísticos.
 
 ## Evaluación
 
-### Convocatoria Ordinaria
+### Convocatoria Ordinaria - Evaluación Continua
 
-- **Examen Parcial 1 (40%)**: Primer parcial de teoría y problemas
-- **Examen Parcial 2 (40%)**: Segundo parcial de teoría y problemas
-- **Proyecto (20%)**: Proyecto de aplicación práctica
+**Requisitos:**
 
-**Fórmula**: `NF = 0.4 * EP1 + 0.4 * EP2 + 0.2 * PROY`
+- Participación mínima del 80% en actividades teóricas y prácticas
+- Control de asistencia obligatorio
+
+**Componentes:**
+
+1. **Examen Parcial 1 (EP1) - 40%**
+   - **Teoría y Problemas (50%)**: Parte teórica y resolución de problemas
+   - **R/RStudio Lab 1-6 (50%)**: Ejercicios prácticos con R (sesiones 1-6)
+   - Puntuación: 0-10 puntos
+
+2. **Examen Parcial 2 (EP2) - 40%**
+   - **Teoría y Problemas (50%)**: Parte teórica y resolución de problemas
+   - **R/RStudio Lab 8-12 (50%)**: Ejercicios prácticos con R (sesiones 8-12)
+   - Puntuación: 0-10 puntos
+
+3. **Proyecto (PROY) - 20%**
+   - Proyecto de aplicación práctica con R
+   - Puntuación: 0-10 puntos
+
+**Fórmula**:
+
+```
+EP1 = 0.5 * Teoría + 0.5 * Práctica
+EP2 = 0.5 * Teoría + 0.5 * Práctica
+NF = 0.4 * EP1 + 0.4 * EP2 + 0.2 * PROY
+```
+
+**Nota**: En los exámenes NO se permite el uso de material adicional.
 
 ### Convocatoria Extraordinaria
 
-- **Examen Final (100%)**: Examen único teórico-práctico
+**Componentes:**
 
-**Fórmula**: `NF = EF`
+1. **Examen Final - Módulos 1-2 (50%)**
+   - Parte del examen correspondiente a:
+     - Módulo 1: Estadística Descriptiva
+     - Módulo 2: Cálculo de Probabilidades
+   - Puntuación: 0-10 puntos
+
+2. **Examen Final - Módulos 3-4 (50%)**
+   - Parte del examen correspondiente a:
+     - Módulo 3: Muestreo e Inferencia Estadística
+     - Módulo 4: Regresión y ANOVA
+   - Puntuación: 0-10 puntos
+
+**Fórmula**: `NF = 0.5 * EF1 + 0.5 * EF2`
+
+**Nota**: Examen escrito con dos partes bien diferenciadas. NO se permite el uso de material adicional.
 
 ### Convocatoria Especial
 
-- **Examen Final (100%)**: Examen único teórico-práctico
+Igual que la convocatoria extraordinaria:
 
-**Fórmula**: `NF = EF`
+**Fórmula**: `NF = 0.5 * EF1 + 0.5 * EF2`
 
 Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40966).

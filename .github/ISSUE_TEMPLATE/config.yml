@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📚 Documentación
+    url: https://github.com/Cocodrulo/grade-calculator-eii#readme
+    about: Consulta la documentación del proyecto antes de abrir un issue
+  - name: 💬 Discusiones
+    url: https://github.com/Cocodrulo/grade-calculator-eii/discussions
+    about: Para conversaciones generales, usa las discusiones de GitHub

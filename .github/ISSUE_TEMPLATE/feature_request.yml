@@ -1,0 +1,90 @@
+name: ✨ Solicitud de Funcionalidad
+description: Sugiere una nueva funcionalidad o mejora
+title: "[Feature] "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por sugerir una nueva funcionalidad! Tu feedback es muy valioso.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema a resolver
+      description: ¿Qué problema resolvería esta funcionalidad?
+      placeholder: Me frustra que...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solución propuesta
+      description: Describe la solución que te gustaría ver
+      placeholder: Me gustaría poder...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: ¿Has considerado alguna alternativa? ¿Cómo resuelves esto actualmente?
+      placeholder: También podría...
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioridad
+      description: ¿Qué tan importante es esta funcionalidad para ti?
+      options:
+        - Alta - La necesito urgentemente
+        - Media - Sería muy útil
+        - Baja - Nice to have
+      default: 1
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área afectada
+      description: ¿Qué parte de la aplicación afecta esta funcionalidad?
+      multiple: true
+      options:
+        - Calculadora de notas
+        - Visualización de asignaturas
+        - Interfaz de usuario
+        - Rendimiento
+        - Documentación
+        - Otro
+    validations:
+      required: true
+
+  - type: textarea
+    id: mockup
+    attributes:
+      label: Mockups o ejemplos
+      description: Si tienes mockups, capturas de pantalla o ejemplos, compártelos aquí
+      placeholder: Arrastra y suelta imágenes aquí...
+
+  - type: checkboxes
+    id: willingness
+    attributes:
+      label: Contribución
+      description: ¿Estarías dispuesto a contribuir con esta funcionalidad?
+      options:
+        - label: Puedo implementar esta funcionalidad
+          required: false
+        - label: Puedo ayudar con el diseño/mockups
+          required: false
+        - label: Puedo ayudar con testing
+          required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto adicional
+      description: Cualquier otra información relevante
+      placeholder: Información adicional...
