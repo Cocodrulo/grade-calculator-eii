@@ -1,62 +1,77 @@
 ---
 name: "Seguridad de la Información"
-code: "40988"
+code: "40990"
 year: 4
-semester: 2
+semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40986"
-tags: ["systems"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40990"
+tags: ["security"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Examen"
+        percentage: 50
+        minimum: 5
+      - name: "Trabajos"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    requirements:
+      - "Examen >= 5 y Trabajos >= 5"
+    formula: "NF = 0.5*E + 0.5*T"
+    specialConditions:
+      - condition: "Si E < 5 O T < 5"
+        formula: "NF = min(calculada, 4)"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Examen"
+        percentage: 50
+        minimum: 5
+      - name: "Trabajos"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.5*E + 0.5*T"
+    specialConditions:
+      - condition: "Si E < 5 O T < 5"
+        formula: "NF = min(calculada, 4)"
+  especial:
+    available: true
+    components:
+      - name: "Examen"
+        percentage: 50
+        minimum: 5
+      - name: "Trabajos"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.5*E + 0.5*T"
+    specialConditions:
+      - condition: "Si E < 5 O T < 5"
+        formula: "NF = min(calculada, 4)"
 ---
 
-# Seguridad Informática
-
-Información de la asignatura Seguridad Informática.
+# Seguridad de la Información
 
 ## Contenidos
 
-### Tema 1: Fundamentos de Seguridad
-
-- Visión integral de la seguridad
-- Definiciones y conceptos básicos
-
-### Tema 2: Herramientas en Seguridad Digital
-
-- Criptografía (Simétrica, Asimétrica, Resúmenes)
-- Certificados Digitales y PKI
-- Biometría y Esteganografía
-
-### Tema 3: Seguridad en Sistemas y Redes
-
-- Seguridad en S.O. y entorno local
-- Seguridad en redes LAN/WAN
+- Criptografía
+- Seguridad en redes
+- Hacking ético
+- Normativas y compliance
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Todas las Convocatorias
 
-- **Evaluación Continua**:
-  - **Examen (50%)**: Pruebas de control y aprendizaje de teoría/práctica.
-  - **Trabajos Prácticos (50%)**: Trabajos colaborativos, exposiciones y defensa.
-  - **Participación**: Asistencia y participación activa en foros y clases.
+- **Examen (50%)**: Mínimo 5.0
+- **Trabajos (50%)**: Mínimo 5.0
 
-### Requisitos
+**Requisitos**: E >= 5 Y T >= 5
+**Condición especial**: Si no se cumplen, NF = min(calculada, 4)
 
-- Asistencia mínima del 50% para evaluación continua.
-- Se debe obtener una puntuación mínima en cada parte (generalmente 5.0) para hacer media.
-- Si se suspende una parte, la nota final será la de la parte suspensa.
+**Fórmula**: `NF = 0.5*E + 0.5*T`
 
-### Calificación Final
-
-`NF = 0.5 * Examen + 0.5 * Trabajos`
-
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40988).
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40990).

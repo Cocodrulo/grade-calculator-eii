@@ -1,67 +1,79 @@
 ---
 name: "Métodos Numéricos"
-code: "40971"
+code: "40973"
 year: 2
 semester: 2
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40971"
-tags: ["math"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40973"
+tags: ["mathematics"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Teoría (T)"
+        code: "T"
+        percentage: 50
+        minimum: 5
+      - name: "Práctica (P)"
+        code: "P"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    requirements:
+      - "T >= 5.0 y P >= 5.0"
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Teoría"
+        percentage: 50
+        minimum: 5
+      - name: "Práctica"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
+  especial:
+    available: true
+    components:
+      - name: "Teoría"
+        percentage: 50
+        minimum: 5
+      - name: "Práctica"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
 ---
 
 # Métodos Numéricos
 
-Información de la asignatura Métodos Numéricos.
-
 ## Contenidos
 
-### Tema 1: Aritmética del Computador
-
-- Representación de números y errores
-- Aritmética en coma flotante
-
-### Tema 2: Resolución de Ecuaciones No Lineales
-
-- Método de Bisección
-- Método de Newton-Raphson
-- Secante y Regula Falsi
-
-### Tema 3: Sistemas de Ecuaciones Lineales
-
-- Métodos directos (Gauss, LU)
-- Métodos iterativos (Jacobi, Gauss-Seidel)
-
-### Tema 4: Interpolación y Aproximación
-
-- Interpolación de Lagrange y Newton
-- Aproximación por mínimos cuadrados
-
-### Tema 5: Integración y Derivación Numérica
-
-- Fórmulas de Newton-Cotes
-- Regla del Trapecio y Simpson
-- Extrapolación de Richardson
+- Resolución de ecuaciones
+- Interpolación y aproximación
+- Integración numérica
+- EDOs
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Todas las Convocatorias
 
-- **Teoría (T) (50%)**: Examen final de teoría y problemas.
-- **Práctica (P) (50%)**: Evaluación continua de laboratorios y examen práctico.
-- **Requisito**: Nota mínima de 5.0 en el promedio global, pero sujeto a mínimos en partes (ver guía). La fórmula indica mínimo \{0.5*T + 0.5*P, 4\} si no se superan mínimos.
+- **Teoría (50%)**: Mínimo 5.0
+- **Práctica (50%)**: Mínimo 5.0
 
-### Calificación Final
+**Requisitos**: T >= 5 Y P >= 5
+**Condición especial**: Si no se cumplen, NF = min(calculada, 4)
 
-`NF = 0.5 * T + 0.5 * P`
-Si no se cumplen requisitos de mínimos en T o P, la nota será el mínimo entre la calculada y 4.0.
+**Fórmula**: `NF = 0.5*T + 0.5*P`
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40971).
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40973).

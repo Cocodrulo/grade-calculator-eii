@@ -1,61 +1,76 @@
 ---
 name: "Fundamentos de Computadores"
-code: "40954"
+code: "40952"
 year: 1
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40954"
-tags: ["hardware", "computer-architecture"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40952"
+tags: ["hardware"]
 gradeCalculation:
+  ordinaria:
+    available: true
     components:
-        - name: "Evaluación Continua"
-          percentage: 40
-          minimum: 5
-        - name: "Examen Final"
-          percentage: 60
-          minimum: 5
+      - name: "Teoría"
+        percentage: 50
+        minimum: 5
+      - name: "Práctica"
+        percentage: 50
+        minimum: 5
     passingGrade: 5
-    description: "Sistema de evaluación combinando evaluación continua (40%) y examen final (60%), con nota mínima de 5.0 en ambos componentes."
+    requirements:
+      - "Teoría >= 5 y Práctica >= 5"
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Teoría"
+        percentage: 50
+        minimum: 5
+      - name: "Práctica"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
+  especial:
+    available: true
+    components:
+      - name: "Teoría"
+        percentage: 50
+        minimum: 5
+      - name: "Práctica"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
 ---
 
 # Fundamentos de Computadores
 
-Asignatura básica que introduce los fundamentos de la arquitectura y organización de computadores, sistemas digitales y representación de la información.
-
 ## Contenidos
 
-### Módulo I: Introducción a los Computadores
-- Introducción a los computadores
-
-### Módulo II: Sistemas de Representación de la Información
-- Representación, sistemas y códigos de la información
-- Aritmética binaria
-
-### Módulo III: Álgebra de Boole y Funciones Lógicas
-- Álgebra de Boole y funciones lógicas
-- Simplificación de funciones booleanas: Método de Karnaugh
-
-### Módulo IV: Sistemas Combinacionales
-- Sistemas combinacionales básicos
-- Análisis y diseño de sistemas combinacionales
-
-### Módulo V: Sistemas Secuenciales
-- Sistemas secuenciales básicos
-- Análisis y diseño de sistemas secuenciales
-
-### Módulo VI: Componentes del Computador
-- Arquitectura y organización del computador
-- Sistemas de memoria
-- Sistemas de entrada/salida
+- Arquitectura de computadores
+- Sistemas digitales
+- Representación de información
 
 ## Evaluación
 
-### Sistema de Evaluación Continua
-- **Evaluación Continua (40%)**: Realización de prácticas de laboratorio y actividades a lo largo del semestre. Nota mínima requerida: 5.0
-- **Examen Final (60%)**: Prueba teórico-práctica sobre todos los módulos. Nota mínima requerida: 5.0
+### Todas las Convocatorias
 
-### Requisitos
-- Nota mínima de 5.0 en ambos componentes para aprobar la asignatura
-- Nota final mínima: 5.0 sobre 10
+- **Teoría (50%)**: Mínimo 5.0
+- **Práctica (50%)**: Mínimo 5.0
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40954).
+**Requisitos**: T >= 5 Y P >= 5
+**Condición especial**: Si no se cumplen, NF = min(calculada, 4)
+
+**Fórmula**: `NF = 0.5*T + 0.5*P`
+
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40952).

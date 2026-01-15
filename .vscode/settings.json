@@ -1,9 +1,10 @@
 {
-    "files.associations": {
-        "global.css": "tailwindcss"
-    },
-    "prettier.documentSelectors": ["**/*.astro"],
-    "[astro]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
-    }
+  "files.associations": {
+    "global.css": "tailwindcss"
+  },
+  "prettier.documentSelectors": ["**/*.astro"],
+  "[astro]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "cSpell.words": ["Minizinc"]
 }

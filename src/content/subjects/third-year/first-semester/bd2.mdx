@@ -1,64 +1,79 @@
 ---
 name: "Bases de Datos II"
-code: "40973"
+code: "40975"
 year: 3
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40973"
-tags: ["data"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40975"
+tags: ["databases"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Nota Teoría Práctica (NTP)"
+        percentage: 50
+        minimum: 5
+        description: "Evaluación continua teórico-práctica"
+      - name: "Nota Práctica (NP)"
+        percentage: 50
+        minimum: 5
+        description: "Prácticas de laboratorio"
+    passingGrade: 5
+    requirements:
+      - "NTP >= 5 y NP >= 5"
+    formula: "NF = 0.5*NTP + 0.5*NP"
+    specialConditions:
+      - condition: "Si NTP < 5 O NP < 5"
+        formula: "NF = min(calculada, 4)"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Nota Teoría Práctica (NTP)"
+        percentage: 50
+        minimum: 5
+      - name: "Nota Práctica (NP)"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.5*NTP + 0.5*NP"
+    specialConditions:
+      - condition: "Si NTP < 5 O NP < 5"
+        formula: "NF = min(calculada, 4)"
+  especial:
+    available: true
+    components:
+      - name: "Nota Teoría Práctica"
+        percentage: 50
+        minimum: 5
+      - name: "Nota Práctica"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.5*NTP + 0.5*NP"
+    specialConditions:
+      - condition: "Si NTP < 5 O NP < 5"
+        formula: "NF = min(calculada, 4)"
 ---
 
 # Bases de Datos II
 
-Información de la asignatura Bases de Datos II.
-
 ## Contenidos
 
-### Tema 1: Administración de Bases de Datos
-
-- Instalación y configuración de SGBD
-- Gestión de usuarios y seguridad
-- Copias de seguridad y recuperación
-
-### Tema 2: Arquitecturas de SGBD
-
-- Almacenamiento y estructuras de archivos
-- Procesamiento de consultas y optimización
-- Gestión de transacciones y concurrencia
-
-### Tema 3: Bases de Datos Distribuidas
-
-- Arquitectura cliente-servidor y distribuida
-- Fragmentación y replicación
-
-### Tema 4: Programación en Bases de Datos
-
-- Procedimientos almacenados y disparadores (triggers)
-- Integración con lenguajes de programación
+- BD avanzadas
+- PL/SQL
+- Optimización de consultas
+- Administración BD
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Todas las Convocatorias
 
-- **Ordinaria (FE1)**: Promedio de puntuaciones en actividades de evaluación continua (actividades retroactivas y trabajo práctico).
-- **Extraordinaria/Especial (FE2)**: Examen de conjunto con dos apartados:
-  - **Teórico-Práctico (NTP) (50%)**: Examen escrito. Mínimo 5.0.
-  - **Práctico (NP) (50%)**: Examen práctico. Mínimo 5.0.
+- **Teoría-Práctica (NTP) (50%)**: Mínimo 5.0
+- **Práctica (NP) (50%)**: Mínimo 5.0
 
-### Calificación Final (Extraordinaria)
+**Requisitos**: NTP >= 5 Y NP >= 5
+**Condición especial**: Si no se cumplen, NF = min(calculada, 4)
 
-`NF = 0.5 * NTP + 0.5 * NP`
-Se requiere aprobar ambas partes (>= 5.0).
-Máximo 3.0 si no se superan los mínimos.
+**Fórmula**: `NF = 0.5*NTP + 0.5*NP`
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40973).
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40975).

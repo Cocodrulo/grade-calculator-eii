@@ -1,46 +1,77 @@
 ---
 name: "Virtualización y Procesamiento Distribuido"
-code: "40977"
+code: "40983"
 year: 3
 semester: 2
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40977"
-tags: ["systems"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40983"
+tags: ["systems", "cloud"]
 gradeCalculation:
-  components:
-    - name: "Teoría (NT)"
-      percentage: 40
-      minimum: 5
-    - name: "Práctica (NP)"
-      percentage: 40
-      minimum: 5
-    - name: "Trabajo (PTP)"
-      percentage: 20
-      minimum: 5
-  passingGrade: 5
-  description: "Teoría 40%, Práctica 40%, Trabajo 20%. Min 5 en todo. (Revisar detalles)"
+  ordinaria:
+    available: true
+    components:
+      - name: "Teoría"
+        percentage: 50
+        minimum: 5
+      - name: "Práctica"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    requirements:
+      - "Teoría >= 5 y Práctica >= 5"
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Teoría"
+        percentage: 50
+        minimum: 5
+      - name: "Práctica"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
+  especial:
+    available: true
+    components:
+      - name: "Teoría"
+        percentage: 50
+        minimum: 5
+      - name: "Práctica"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
 ---
 
 # Virtualización y Procesamiento Distribuido
 
-Información de la asignatura Virtualización y Procesamiento Distribuido.
-
 ## Contenidos
 
-- Fundamentos y tecnologías de Virtualización
-- Infraestructuras de procesamiento distribuido (Clustering, Grid, Cloud)
+- Virtualización
+- Contenedores (Docker, Kubernetes)
+- Computación distribuida
+- Cloud computing
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Todas las Convocatorias
 
-- **Teoría (NT)**: Examen de contenidos teóricos.
-- **Práctica (NP)**: Examen de prácticas.
-- **Trabajo (PTP)**: Pruebas de trabajo personal.
+- **Teoría (50%)**: Mínimo 5.0
+- **Práctica (50%)**: Mínimo 5.0
 
-### Calificación Final
+**Requisitos**: T >= 5 Y P >= 5
+**Condición especial**: Si no se cumplen, NF = min(calculada, 4)
 
-`NF = 0.4 * NT + 0.4 * NP + 0.2 * PTP`
-Requisito: Superar cada parte.
+**Fórmula**: `NF = 0.5*T + 0.5*P`
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40977).
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40983).

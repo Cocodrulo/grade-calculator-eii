@@ -1,60 +1,85 @@
 ---
 name: "Ingeniería del Software II"
-code: "40975"
+code: "40978"
 year: 3
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40975"
-tags: ["data", "software"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40978"
+tags: ["software"]
 gradeCalculation:
-  components:
-    - name: "Examen (E)"
-      percentage: 60
-      minimum: 5
-    - name: "Trabajos (T)"
-      percentage: 30
-      minimum: 0
-    - name: "Participación (P)"
-      percentage: 10
-      minimum: 0
-  passingGrade: 5
-  description: "Examen 60% (Min 5), Trabajos 30%, Part. 10%."
+  ordinaria:
+    available: true
+    components:
+      - name: "Examen (E/FE1)"
+        percentage: 60
+        minimum: 5
+      - name: "Trabajos (T/FE2)"
+        percentage: 30
+        minimum: 0
+      - name: "Participación (P/FE3+FE4)"
+        percentage: 10
+        minimum: 0
+    passingGrade: 5
+    requirements:
+      - "Examen >= 5.0"
+    formula: "NF = 0.6*E + 0.3*T + 0.1*P"
+    specialConditions:
+      - condition: "Si E < 5"
+        formula: "NF = E"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Examen"
+        percentage: 70
+        minimum: 5
+      - name: "Trabajos"
+        percentage: 30
+    passingGrade: 5
+    formula: "NF = 0.7*E + 0.3*T"
+    specialConditions:
+      - condition: "Si E < 5"
+        formula: "NF = E"
+  especial:
+    available: true
+    components:
+      - name: "Examen"
+        percentage: 70
+        minimum: 5
+      - name: "Trabajos"
+        percentage: 30
+    passingGrade: 5
+    formula: "NF = 0.7*E + 0.3*T"
+    specialConditions:
+      - condition: "Si E < 5"
+        formula: "NF = E"
 ---
 
 # Ingeniería del Software II
 
-Información de la asignatura Ingeniería del Software II.
-
 ## Contenidos
 
-### Tema 1: Desarrollo del Modelo
-
-- Análisis y diseño orientado a objetos
-- Descomposición modular y dependencias
-
-### Tema 2: Pruebas de Software
-
-- Pruebas unitarias y de integración
-- Desarrollo dirigido por pruebas (TDD)
-
-### Tema 3: Patrones de Diseño
-
-- Principios de diseño
-- Patrones de creación, estructurales y de comportamiento
-- Estilos arquitectónicos (MVC, MVP)
+- Metodologías ágiles
+- Gestión de proyectos
+- Testing avanzado
+- DevOps
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Convocatoria Ordinaria
 
-- **Examen (E/FE1) (60%)**: Prueba escrita. Requisito: Mínimo 5.0.
-- **Trabajos (T/FE2) (30%)**: Entregas de actividades y proyectos. Requisito: Entrega obligatoria.
-- **Participación (P/FE3+FE4) (10%)**: Asistencia y participación activa.
+- **Examen (60%)**: Mínimo 5.0
+- **Trabajos (30%)**
+- **Participación (10%)**
 
-### Calificación Final
+**Requisito**: Si examen < 5, NF = nota examen
 
-`NF = 0.6 * E + 0.3 * T + 0.1 * P`
-Es obligatorio obtener E >= 5.0.
-Si E < 5.0, la nota final será la del examen.
+**Fórmula**: `NF = 0.6*E + 0.3*T + 0.1*P`
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40975).
+### Convocatorias Extraordinaria/Especial
+
+- **Examen (70%)**
+- **Trabajos (30%)**
+
+**Fórmula**: `NF = 0.7*E + 0.3*T`
+
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40978).

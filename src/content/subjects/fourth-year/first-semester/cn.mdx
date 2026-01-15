@@ -1,61 +1,86 @@
 ---
-name: "Computación en Nube"
+name: "Computación en la Nube"
 code: "40984"
 year: 4
 semester: 1
 credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40984"
-tags: ["systems"]
+tags: ["cloud"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Actividades Prácticas (AP)"
+        percentage: 90
+        minimum: 0
+        meanType: "arithmetic"
+        subComponents:
+          - name: "AP1"
+            weight: 0.5
+            minimum: 5
+          - name: "AP2"
+            weight: 0.5
+            minimum: 5
+        description: "Proyectos prácticos en la nube"
+      - name: "Entrevista Oral (FE1)"
+        percentage: 10
+        minimum: 0
+    passingGrade: 5
+    requirements:
+      - "AP1 >= 5 y AP2 >= 5"
+    formula: "NF = 0.9*AP + 0.1*FE1"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Actividades Prácticas"
+        percentage: 90
+        meanType: "arithmetic"
+        subComponents:
+          - name: "AP1"
+            weight: 0.5
+            minimum: 5
+          - name: "AP2"
+            weight: 0.5
+            minimum: 5
+      - name: "Entrevista Oral"
+        percentage: 10
+    passingGrade: 5
+  especial:
+    available: true
+    components:
+      - name: "Actividades Prácticas"
+        percentage: 90
+        meanType: "arithmetic"
+        subComponents:
+          - name: "AP1"
+            weight: 0.5
+            minimum: 5
+          - name: "AP2"
+            weight: 0.5
+            minimum: 5
+      - name: "Entrevista Oral"
+        percentage: 10
+    passingGrade: 5
 ---
 
-# Computación en Nube
-
-Información de la asignatura Computación en Nube.
+# Computación en la Nube
 
 ## Contenidos
 
-### Tema 1: Arquitectura y Tecnología de la Nube
-
-- Modelos de servicio: IaaS, PaaS, SaaS
-- Virtualización y contenedores
-
-### Tema 2: Plataformas Comerciales (AWS)
-
-- Servicios de computación (EC2) y almacenamiento (S3)
-- Bases de datos en la nube (RDS, DynamoDB)
-- Balanceo de carga y autoescalado
-
-### Tema 3: Desarrollo en la Nube
-
-- Arquitecturas serverless (Lambda)
-- Infraestructura como código (Terraform/CloudFormation)
-- Despliegue y monitorización
+- Cloud providers (AWS, Azure, GCP)
+- Servicios cloud
+- Arquitecturas cloud-native
+- Serverless
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Todas las Convocatorias
 
-- **Prácticas (AP) (Peso Principal)**:
-  - **AP1 (Diseño Básico)**: Base de datos, balanceo, computación. (Media de 3 partes).
-  - **AP2 (Procesamiento)**: Almacenamiento, subida, procesamiento. (Media de 3 partes).
-  - Requisito: Mínimo 5.0 en CADA subapartado.
-- **Entrevista (FE1)**: Examen oral sobre las prácticas y teoría.
-- **Actividad Extra**: Optativa (+2 puntos) sobre optimización.
+- **Actividades Prácticas (90%)**:
+  - AP1 (50%): Mínimo 5.0
+  - AP2 (50%): Mínimo 5.0
+- **Entrevista Oral (10%)**
 
-### Calificación Final
-
-`NF = Calificación Base (AP + FE1) + Extra`
-Requisito fundamental: Aprobar todas las prácticas.
-Si no se aprueban todas las prácticas, la nota máxima es 4.0.
+**Fórmula**: `NF = 0.9*AP + 0.1*FE1`
 
 Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40984).

@@ -1,58 +1,91 @@
 ---
 name: "Informática Gráfica"
-code: "40982"
+code: "40986"
 year: 4
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40982"
-tags: []
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40986"
+tags: ["graphics", "3d"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Bloque 1: Fundamentos"
+        percentage: 33.33
+        meanType: "arithmetic"
+        subComponents:
+          - name: "Examen"
+            weight: 0.8
+          - name: "Participación"
+            weight: 0.2
+      - name: "Bloque 2: Realismo"
+        percentage: 33.33
+        meanType: "arithmetic"
+        subComponents:
+          - name: "Práctica"
+            weight: 0.6
+          - name: "Examen"
+            weight: 0.4
+      - name: "Bloque 3: Realidad Mixta"
+        percentage: 33.34
+        meanType: "arithmetic"
+        subComponents:
+          - name: "Práctica 1"
+            weight: 0.3
+          - name: "Práctica 2"
+            weight: 0.3
+          - name: "Examen"
+            weight: 0.4
+    passingGrade: 5
+    formula: "NF = (Bloque1 + Bloque2 + Bloque3) / 3"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Examen Final"
+        percentage: 100
+        minimum: 5
+    passingGrade: 5
+  especial:
+    available: true
+    components:
+      - name: "Examen Final"
+        percentage: 100
+        minimum: 5
+    passingGrade: 5
 ---
 
 # Informática Gráfica
 
-Información de la asignatura Informática Gráfica.
-
 ## Contenidos
 
-### Tema 1: Modelos Gráficos
-
-- Pipeline de renderizado
-- Transformaciones geométricas
-
-### Tema 2: WebGL y Three.js
-
-- Introducción a WebGL
-- Escenas, cámaras y geometrías en Three.js
-
-### Tema 3: Realidad Mixta (XR)
-
-- Realidad Virtual (VR) y Aumentada (AR)
-- Desarrollo con WebXR
+- Gráficos 2D y 3D
+- Rendering y shaders
+- WebGL y Three.js
+- Realidad virtual y aumentada
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Convocatoria Ordinaria
 
-- **Exámenes (FE1)**: Resolución de cuestiones teóricas y ejercicios.
-- **Participación (FE2)**: Participación activa en clases prácticas.
-- **Trabajos Prácticos (FE3)**: Desarrollo y presentación de prácticas obligatorias (WebGL, Three.js, WebXR).
+**Tres bloques evaluados independientemente:**
 
-### Requisitos
+1. **Bloque 1: Fundamentos (33.33%)**
+   - Examen (80%)
+   - Participación (20%)
 
-- Para "No presentado" en ordinaria: No acudir a examen y nota continua < 2.0.
+2. **Bloque 2: Realismo (33.33%)**
+   - Práctica (60%)
+   - Examen (40%)
 
-### Calificación Final
+3. **Bloque 3: Realidad Mixta (33.34%)**
+   - Práctica 1 (30%)
+   - Práctica 2 (30%)
+   - Examen (40%)
 
-La fórmula exacta no está disponible en el extracto, pero se basa en Evaluación Continua (FE1 + FE2 + FE3).
+**Fórmula**: `NF = (B1 + B2 + B3) / 3`
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40987).
+### Convocatorias Extraordinaria/Especial
+
+- **Examen Final (100%)**
+
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40986).

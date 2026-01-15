@@ -1,64 +1,86 @@
 ---
 name: "Arquitectura de Computadores"
-code: "40969"
+code: "40970"
 year: 2
 semester: 2
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40969"
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40970"
 tags: ["hardware"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Teoría (T)"
+        code: "T"
+        percentage: 50
+        minimum: 5
+        description: "Evaluación continua teórica con parciales"
+      - name: "Práctica (P)"
+        code: "P"
+        percentage: 50
+        minimum: 5
+        description: "Trabajos prácticos y sesiones de laboratorio"
+    passingGrade: 5
+    requirements:
+      - "T >= 5.0 y P >= 5.0"
+    formula: "NF = 0.5*T + 0.5*P"
+    description: "Evaluación continua 50/50"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Teoría"
+        code: "T"
+        percentage: 50
+        minimum: 5
+      - name: "Práctica"
+        code: "P"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
+  especial:
+    available: true
+    components:
+      - name: "Teoría"
+        code: "T"
+        percentage: 50
+        minimum: 5
+      - name: "Práctica"
+        code: "P"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
 ---
 
 # Arquitectura de Computadores
 
-Información de la asignatura Arquitectura de Computadores.
-
 ## Contenidos
 
-### Tema 1: Fundamentación
-
-- Introducción a la arquitectura de computadores
-- Rendimiento de computadores
-- Conjunto de instrucciones
-
-### Tema 2: Procesador
-
-- Diseño del camino de datos
-- Control del procesador
-- Pipelining (segmentación)
-
-### Tema 3: Jerarquía de Memoria
-
-- Tecnologías de memoria
-- Memoria caché
-- Memoria virtual
-
-### Tema 4: Paralelismo
-
+- Diseño de procesadores
+- Jerarquía de memoria
 - Paralelismo a nivel de instrucción
-- Paralelismo de datos
 - Multiprocesadores
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Todas las Convocatorias
 
-- **Examen de Prácticas (FE1)**: Media geométrica de 4 exámenes de prácticas. Se valoran de 0 a 10.
-- **Trabajo Práctico (FE2)**: Presentación y defensa de trabajo práctico.
-- **Examen Teórico**: Prueba escrita sobre contenidos de fundamentación (peso estimado 50-60%).
+- **Teoría (50%)**: Evaluación teórica, mínimo 5.0
+- **Práctica (50%)**: Laboratorio y trabajos, mínimo 5.0
 
-### Calificación Final
+**Requisitos**: T >= 5 Y P >= 5
+**Condición especial**: Si no se cumplen mínimos, NF = min(calculada, 4)
 
-La nota de prácticas se calcula mediante media geométrica de los 4 exámenes.
-La nota final combina teoría y prácticas.
+**Fórmula**: `NF = 0.5*T + 0.5*P`
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40969).
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40970).

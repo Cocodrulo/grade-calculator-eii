@@ -1,17 +1,14 @@
 ---
-interface GradeComponent {
-  name: string;
-  percentage: number;
-  minimum?: number;
-}
+import type { EvaluationComponent } from "../types/grading";
 
 interface Props {
-  components: GradeComponent[];
+  components: EvaluationComponent[];
   passingGrade: number;
   description?: string;
+  convocatoriaName: string;
 }
 
-const { components, passingGrade, description } = Astro.props;
+const { components, passingGrade, description, convocatoriaName } = Astro.props;
 const uniqueId = Math.random().toString(36).substring(7);
 ---
 
@@ -26,30 +23,78 @@ const uniqueId = Math.random().toString(36).substring(7);
     )
   }
 
-  <form id={`calculator-${uniqueId}`} class="space-y-4">
+  <form id={`calculator-${uniqueId}`} class="space-y-6">
     {
-      components.map((component, index) => (
-        <div>
-          <label class="block text-sm font-medium text-text-light mb-2">
+      components.map((component, compIndex) => (
+        <div class="border border-border rounded-lg p-4">
+          <div class="font-semibold text-lg text-primary mb-3">
             {component.name} ({component.percentage}%)
             {component.minimum && (
-              <span class="text-text-muted text-xs">
+              <span class="text-text-muted text-sm font-normal">
                 {" "}
                 - Mínimo: {component.minimum}
               </span>
             )}
-          </label>
-          <input
-            type="number"
-            name={`component-${index}`}
-            min="0"
-            max="10"
-            step="0.1"
-            placeholder="Introduce tu nota (0-10)"
-            class="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
-            data-percentage={component.percentage}
-            data-min={component.minimum || 0}
-          />
+            {component.ifFailed && (
+              <span class="text-blue-600 text-xs font-normal block mt-1">
+                ℹ️ Si falla algún subcomponente: {component.ifFailed}
+              </span>
+            )}
+          </div>
+
+          {component.subComponents && component.subComponents.length > 0 ? (
+            <div class="space-y-3">
+              {component.subComponents.map((subComp, subIndex) => (
+                <div>
+                  <label class="block text-sm font-medium text-text-light mb-2">
+                    {subComp.name}
+                    {subComp.weight && (
+                      <span class="text-text-muted text-xs">
+                        {" "}
+                        - Peso: {(subComp.weight * 100).toFixed(0)}%
+                      </span>
+                    )}
+                    {subComp.minimum && (
+                      <span class="text-text-muted text-xs">
+                        {" "}
+                        - Mínimo: {subComp.minimum}
+                      </span>
+                    )}
+                  </label>
+                  <input
+                    type="number"
+                    name={`component-${compIndex}-sub-${subIndex}`}
+                    min="0"
+                    max="10"
+                    step="0.1"
+                    placeholder="Introduce tu nota (0-10)"
+                    class="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+                    data-component-index={compIndex}
+                    data-sub-index={subIndex}
+                    data-weight={subComp.weight || 0}
+                    data-minimum={subComp.minimum || 0}
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div>
+              <label class="block text-sm font-medium text-text-light mb-2">
+                Nota del componente
+              </label>
+              <input
+                type="number"
+                name={`component-${compIndex}`}
+                min="0"
+                max="10"
+                step="0.1"
+                placeholder="Introduce tu nota (0-10)"
+                class="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+                data-component-index={compIndex}
+                data-minimum={component.minimum || 0}
+              />
+            </div>
+          )}
         </div>
       ))
     }
@@ -63,18 +108,86 @@ const uniqueId = Math.random().toString(36).substring(7);
           >
         </div>
         <div id={`status-${uniqueId}`} class="text-center mt-2"></div>
+        <div id={`details-${uniqueId}`} class="text-left mt-4 text-sm"></div>
       </div>
     </div>
   </form>
 </div>
 
-<script define:vars={{ uniqueId, passingGrade }} is:inline>
+<script
+  define:vars={{
+    uniqueId,
+    passingGrade,
+    components: components.map((c) => ({
+      name: c.name,
+      percentage: c.percentage,
+      minimum: c.minimum,
+      ifFailed: c.ifFailed,
+      meanType: c.meanType,
+      subComponents: c.subComponents,
+    })),
+  }}
+  is:inline
+>
   document.addEventListener("astro:page-load", () => {
     const form = document.getElementById(`calculator-${uniqueId}`);
     const result = document.getElementById(`result-${uniqueId}`);
     const status = document.getElementById(`status-${uniqueId}`);
+    const details = document.getElementById(`details-${uniqueId}`);
 
-    if (!form || !result || !status) return;
+    if (!form || !result || !status || !details) return;
+
+    // Formula evaluator for ifFailed expressions
+    function evaluateFormula(formula, grade) {
+      // Support min(x, grade) and max(x, grade)
+      const minMatch = formula.match(/min\((\d+\.?\d*),\s*grade\)/);
+      if (minMatch) {
+        const value = parseFloat(minMatch[1]);
+        return Math.min(value, grade);
+      }
+
+      const maxMatch = formula.match(/max\((\d+\.?\d*),\s*grade\)/);
+      if (maxMatch) {
+        const value = parseFloat(maxMatch[1]);
+        return Math.max(value, grade);
+      }
+
+      // If no match, return the grade unchanged
+      console.warn(`Unknown formula: ${formula}`);
+      return grade;
+    }
+
+    function calculateMean(values, weights, meanType) {
+      if (values.length === 0) return 0;
+
+      meanType = meanType || "arithmetic";
+
+      if (meanType === "arithmetic") {
+        if (weights && weights.length === values.length) {
+          // Weighted arithmetic mean
+          let sum = 0;
+          let weightSum = 0;
+          for (let i = 0; i < values.length; i++) {
+            sum += values[i] * weights[i];
+            weightSum += weights[i];
+          }
+          return weightSum > 0 ? sum / weightSum : 0;
+        } else {
+          // Simple arithmetic mean
+          return values.reduce((a, b) => a + b, 0) / values.length;
+        }
+      } else if (meanType === "geometric") {
+        const product = values.reduce((a, b) => a * b, 1);
+        return Math.pow(product, 1 / values.length);
+      } else if (meanType === "minimum") {
+        return Math.min(...values);
+      } else if (meanType === "maximum") {
+        return Math.max(...values);
+      } else {
+        // Default to arithmetic
+        return values.reduce((a, b) => a + b, 0) / values.length;
+      }
+    }
 
     function calculateGrade() {
       const inputs = form.querySelectorAll('input[type="number"]');
@@ -82,53 +195,151 @@ const uniqueId = Math.random().toString(36).substring(7);
       let hasAllGrades = true;
       let meetsMinimums = true;
       let failedComponents = [];
+      let componentDetails = [];
 
-      inputs.forEach((input) => {
-        const value = parseFloat(input.value);
-        const percentage = parseFloat(input.dataset.percentage);
-        const minimum = parseFloat(input.dataset.min);
+      // Process each component
+      components.forEach((component, compIndex) => {
+        if (component.subComponents && component.subComponents.length > 0) {
+          // Component with subcomponents
+          const subValues = [];
+          const subWeights = [];
+          let anySubFailed = false;
 
-        if (isNaN(value) || value === "") {
-          hasAllGrades = false;
-        } else {
-          totalGrade += (value * percentage) / 100;
+          component.subComponents.forEach((subComp, subIndex) => {
+            const input = form.querySelector(
+              `input[name="component-${compIndex}-sub-${subIndex}"]`,
+            );
+            if (!input) return;
 
-          if (minimum && value < minimum) {
+            const value = parseFloat(input.value);
+            if (isNaN(value) || value === "") {
+              hasAllGrades = false;
+              return;
+            }
+
+            subValues.push(value);
+            if (subComp.weight) {
+              subWeights.push(subComp.weight);
+            }
+
+            // Check if this subcomponent failed its minimum
+            if (subComp.minimum && value < subComp.minimum) {
+              anySubFailed = true;
+            }
+          });
+
+          if (!hasAllGrades) return;
+
+          // Calculate mean of subcomponents
+          let componentGrade = calculateMean(
+            subValues,
+            subWeights.length === subValues.length ? subWeights : null,
+            component.meanType,
+          );
+
+          // Apply ifFailed formula if any subcomponent failed
+          if (anySubFailed && component.ifFailed) {
+            const originalGrade = componentGrade;
+            componentGrade = evaluateFormula(
+              component.ifFailed,
+              componentGrade,
+            );
+            componentDetails.push({
+              name: component.name,
+              originalGrade: originalGrade,
+              finalGrade: componentGrade,
+              ifFailedApplied: true,
+              formula: component.ifFailed,
+            });
+          } else {
+            componentDetails.push({
+              name: component.name,
+              finalGrade: componentGrade,
+              ifFailedApplied: false,
+            });
+          }
+
+          // Check if component meets its minimum (after ifFailed)
+          if (component.minimum && componentGrade < component.minimum) {
             meetsMinimums = false;
             failedComponents.push({
-              name: input.previousElementSibling.textContent
-                .split("(")[0]
-                .trim(),
-              minimum: minimum,
+              name: component.name,
+              minimum: component.minimum,
+              value: componentGrade,
+            });
+          }
+
+          totalGrade += (componentGrade * component.percentage) / 100;
+        } else {
+          // Simple component without subcomponents
+          const input = form.querySelector(
+            `input[name="component-${compIndex}"]`,
+          );
+          if (!input) return;
+
+          const value = parseFloat(input.value);
+          if (isNaN(value) || value === "") {
+            hasAllGrades = false;
+            return;
+          }
+
+          componentDetails.push({
+            name: component.name,
+            finalGrade: value,
+            ifFailedApplied: false,
+          });
+
+          if (component.minimum && value < component.minimum) {
+            meetsMinimums = false;
+            failedComponents.push({
+              name: component.name,
+              minimum: component.minimum,
               value: value,
             });
           }
+
+          totalGrade += (value * component.percentage) / 100;
         }
       });
 
       if (!hasAllGrades) {
         result.textContent = "-";
         status.innerHTML = "";
+        details.innerHTML = "";
         return;
       }
 
       result.textContent = totalGrade.toFixed(2);
 
+      // Display component details
+      let detailsHTML =
+        "<div class='text-text-light'><strong>Desglose por componente:</strong></div>";
+      componentDetails.forEach((comp) => {
+        detailsHTML += `<div class="text-xs mt-1 text-text-muted">`;
+        detailsHTML += `• ${comp.name}: ${comp.finalGrade.toFixed(2)}`;
+        if (comp.ifFailedApplied) {
+          detailsHTML += ` <span class="text-blue-600">(${comp.formula} aplicado: ${comp.originalGrade.toFixed(2)} → ${comp.finalGrade.toFixed(2)})</span>`;
+        }
+        detailsHTML += `</div>`;
+      });
+      details.innerHTML = detailsHTML;
+
+      // Status
       let statusHTML = "";
       const passed = totalGrade >= passingGrade && meetsMinimums;
 
       if (passed) {
         statusHTML = `<div class="bg-green-100 text-green-800 px-4 py-2 rounded-lg font-semibold">
-        ✅ APROBADO
-      </div>`;
+          ✅ APROBADO
+        </div>`;
       } else {
         statusHTML = `<div class="bg-red-100 text-red-800 px-4 py-2 rounded-lg">
-        <div class="font-semibold">❌ SUSPENSO</div>`;
+          <div class="font-semibold">❌ SUSPENSO</div>`;
 
         if (!meetsMinimums) {
           statusHTML += `<div class="text-sm mt-2">No alcanzas la nota mínima en:</div>`;
           failedComponents.forEach((comp) => {
-            statusHTML += `<div class="text-xs mt-1">• ${comp.name}: ${comp.value} (mínimo: ${comp.minimum})</div>`;
+            statusHTML += `<div class="text-xs mt-1">• ${comp.name}: ${comp.value.toFixed(2)} (mínimo: ${comp.minimum})</div>`;
           });
         } else if (totalGrade < passingGrade) {
           statusHTML += `<div class="text-sm mt-1">Nota mínima requerida: ${passingGrade}</div>`;

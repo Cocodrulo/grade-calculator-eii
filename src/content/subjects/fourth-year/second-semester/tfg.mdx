@@ -1,54 +1,84 @@
 ---
 name: "Trabajo Fin de Grado"
-code: "40992"
+code: "40994"
 year: 4
 semester: 2
 credits: 12
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40992"
-tags: []
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40994"
+tags: ["project"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Seguimiento (FE1)"
+        percentage: 15
+        minimum: 0
+        description: "Informe tutor y profesor"
+      - name: "Trabajo (FE2)"
+        percentage: 45
+        minimum: 0
+        description: "Calidad técnica y desarrollo"
+      - name: "Memoria (FE3)"
+        percentage: 20
+        minimum: 0
+        description: "Documento escrito"
+      - name: "Defensa (FE4)"
+        percentage: 20
+        minimum: 0
+        description: "Presentación oral"
+    passingGrade: 5
+    requirements:
+      - "Mínimo 5.0 global"
+      - "Obligatorio superar resto de materias para presentar"
+    formula: "NF = 0.15*FE1 + 0.45*FE2 + 0.2*FE3 + 0.2*FE4"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Seguimiento"
+        percentage: 15
+      - name: "Trabajo"
+        percentage: 45
+      - name: "Memoria"
+        percentage: 20
+      - name: "Defensa"
+        percentage: 20
+    passingGrade: 5
+    requirements:
+      - "Obligatorio superar resto de materias"
+  especial:
+    available: true
+    components:
+      - name: "Seguimiento"
+        percentage: 15
+      - name: "Trabajo"
+        percentage: 45
+      - name: "Memoria"
+        percentage: 20
+      - name: "Defensa"
+        percentage: 20
+    passingGrade: 5
 ---
 
 # Trabajo Fin de Grado
 
-Información de la asignatura Trabajo Fin de Grado.
-
 ## Contenidos
 
-### Fases del Trabajo Fin de Grado
-
-- Introducción y aspectos normativos
-- Propuesta de trabajo
-- Planificación y gestión
-- Desarrollo del proyecto informático
-- Documentación
-- Defensa y presentación
+- Proyecto fin de carrera
+- Investigación o desarrollo
+- Documentación técnica
+- Defensa pública
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Todas las Convocatorias
 
-- **Seguimiento (FE1) (15%)**: Informe del tutor y profesor responsable.
-- **Trabajo (FE2) (45%)**: Calidad técnica y desarrollo del trabajo.
-- **Memoria (FE3) (20%)**: Documento escrito (estructura, contenido, formato).
-- **Defensa (FE4) (20%)**: Presentación oral ante el tribunal.
+- **Seguimiento (15%)**: Informes tutor
+- **Trabajo (45%)**: Calidad técnica
+- **Memoria (20%)**: Documentación
+- **Defensa (20%)**: Presentación oral
 
-### Requisitos
+**Requisito CRÍTICO**: Superar resto de materias del título para presentar
 
-- Es obligatorio superar el resto de materias del título para presentar.
-- Obtener una nota mínima de 5.0 para superar la asignatura.
+**Fórmula**: `NF = 0.15*FE1 + 0.45*FE2 + 0.2*FE3 + 0.2*FE4`
 
-### Calificación Final
-
-`NF = 0.15 * FE1 + 0.45 * FE2 + 0.20 * FE3 + 0.20 * FE4`
-
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40991).
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40994).

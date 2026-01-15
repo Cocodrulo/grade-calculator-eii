@@ -5,66 +5,84 @@ year: 1
 semester: 1
 credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40953"
-tags: ["programming", "python"]
+tags: ["programming"]
 gradeCalculation:
+  ordinaria:
+    available: true
     components:
-        - name: "Evaluación Continua"
-          percentage: 40
-          minimum: 5
-        - name: "Examen Final"
-          percentage: 60
-          minimum: 5
+      - name: "Examen Teórico (ET)"
+        percentage: 30
+        minimum: 0
+      - name: "Trabajos Prácticos Obligatorios (TPOB)"
+        percentage: 35
+        minimum: 0
+        description: "Aprobar todos los trabajos (si todos aprobados: 10 pts)"
+      - name: "Examen Práctico (EP)"
+        percentage: 20
+        minimum: 5
+      - name: "Trabajo Práctico Optativo (TPOP)"
+        percentage: 15
+        minimum: 5
+        description: "Optativo, requiere defensa"
     passingGrade: 5
-    description: "Sistema de evaluación combinando evaluación continua (40%) y examen final (60%), con nota mínima de 5.0 en ambos componentes."
+    formula: "NF = 0.3*ET + 0.35*TPOB + 0.2*EP + 0.15*TPOP"
+    requirements:
+      - "TPOB: Aprobar todos los trabajos obligatorios"
+      - "EP >= 5, TPOP >= 5 (si se presenta)"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Examen Teórico"
+        percentage: 30
+      - name: "Trabajos Obligatorios"
+        percentage: 35
+      - name: "Examen Práctico"
+        percentage: 20
+        minimum: 5
+      - name: "Trabajo Optativo"
+        percentage: 15
+        minimum: 5
+    passingGrade: 5
+  especial:
+    available: true
+    components:
+      - name: "Examen Teórico"
+        percentage: 30
+      - name: "Trabajos Obligatorios"
+        percentage: 35
+      - name: "Examen Práctico"
+        percentage: 20
+        minimum: 5
+      - name: "Trabajo Optativo"
+        percentage: 15
+        minimum: 5
+    passingGrade: 5
 ---
 
 # Fundamentos de Programación I
 
-Asignatura básica que introduce los fundamentos de la programación utilizando Python como lenguaje de referencia.
-
 ## Contenidos
 
-### Tema 1: Introducción a la Programación
-- Conceptos básicos de programación
-- Algoritmos y resolución de problemas
-- Introducción a Python
-
-### Tema 2: Tipos de Datos y Variables
-- Tipos de datos básicos
-- Variables y constantes
-- Operadores y expresiones
-- Entrada y salida de datos
-
-### Tema 3: Estructuras de Control
-- Estructuras condicionales
-- Estructuras repetitivas (bucles)
-- Control de flujo
-
-### Tema 4: Funciones
-- Definición de funciones
-- Parámetros y argumentos
-- Ámbito de variables
-- Funciones predefinidas
-
-### Tema 5: Estructuras de Datos
-- Listas
-- Tuplas
-- Diccionarios
-- Conjuntos
-
-### Tema 6: Archivos
-- Lectura y escritura de archivos
-- Procesamiento de archivos de texto
-- Manejo de errores y excepciones
+- Introducción a programación
+- Python básico
+- Estructuras de control
+- Funciones y módulos
+- Recursividad
+- Contenedores
 
 ## Evaluación
 
-### Sistema de Evaluación Continua
-- **Evaluación Continua (40%)**: Realización de prácticas de programación y ejercicios. Nota mínima requerida: 5.0
-- **Examen Final (60%)**: Prueba teórico-práctica de programación. Nota mínima requerida: 5.0
+### Convocatoria Ordinaria
 
-### Requisitos
-- Nota mínima de 5.0 en ambos componentes para aprobar la asignatura
-- Nota final mínima: 5.0 sobre 10
+- **Examen Teórico (30%)**
+- **Trabajos Prácticos Obligatorios (35%)**: Aprobar todos
+- **Examen Práctico (20%)**: Mínimo 5.0
+- **Trabajo Optativo (15%)**: Mínimo 5.0 si se presenta
+
+**Fórmula**: `NF = 0.3*ET + 0.35*TPOB + 0.2*EP + 0.15*TPOP`
+
+### Convocatorias Extraordinaria/Especial
+
+Misma estructura.
 
 Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40953).

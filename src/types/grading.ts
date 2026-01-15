@@ -27,6 +27,7 @@ export interface SubComponent {
   weight?: number; // For weighted mean (0-1), sum should be 1
   percentage?: number; // For percentage-based sub-components
   minimum?: number; // Minimum grade required (0-10)
+  ifFailed?: string; // Formula to apply if any subcomponent fails, e.g. "min(4, grade)"
   description?: string;
 }
 
@@ -39,6 +40,7 @@ export interface EvaluationComponent {
   code?: string; // Short code like "FE1", "T", "P"
   percentage: number; // Weight in final grade (0-100)
   minimum?: number; // Minimum grade required to pass (0-10)
+  ifFailed?: string; // Formula to apply if any subcomponent fails, e.g. "min(4, grade)"
   meanType?: MeanType; // How to combine sub-components
   subComponents?: SubComponent[];
   description?: string;

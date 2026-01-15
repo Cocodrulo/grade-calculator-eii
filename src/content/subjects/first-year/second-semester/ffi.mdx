@@ -1,67 +1,74 @@
 ---
 name: "Fundamentos Físicos de la Informática"
-code: "40957"
+code: "40958"
 year: 1
 semester: 2
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40957"
-tags: ["physics", "electronics"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40958"
+tags: ["physics"]
 gradeCalculation:
+  ordinaria:
+    available: true
     components:
-        - name: "Evaluación Continua"
-          percentage: 40
-          minimum: 5
-        - name: "Examen Final"
-          percentage: 60
-          minimum: 5
+      - name: "Teoría"
+        percentage: 60
+        minimum: 5
+      - name: "Práctica"
+        percentage: 40
+        minimum: 5
     passingGrade: 5
-    description: "Sistema de evaluación combinando evaluación continua (40%) y examen final (60%), con nota mínima de 5.0 en ambos componentes."
+    formula: "NF = 0.6*T + 0.4*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Teoría"
+        percentage: 60
+        minimum: 5
+      - name: "Práctica"
+        percentage: 40
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.6*T + 0.4*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
+  especial:
+    available: true
+    components:
+      - name: "Teoría"
+        percentage: 60
+        minimum: 5
+      - name: "Práctica"
+        percentage: 40
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.6*T + 0.4*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
 ---
 
 # Fundamentos Físicos de la Informática
 
-Asignatura básica que introduce los fundamentos de física y electrónica necesarios para comprender el funcionamiento de los sistemas informáticos.
-
 ## Contenidos
 
-### Tema 1: Electrostática
-- Carga eléctrica y campo eléctrico
-- Potencial eléctrico
-- Capacidad y condensadores
-
-### Tema 2: Corriente Eléctrica
-- Intensidad de corriente
-- Resistencia y ley de Ohm
-- Circuitos de corriente continua
-
-### Tema 3: Magnetismo
-- Campo magnético
-- Inducción electromagnética
-- Aplicaciones del electromagnetismo
-
-### Tema 4: Corriente Alterna
-- Circuitos de corriente alterna
-- Impedancia
-- Resonancia
-
-### Tema 5: Semiconductores
-- Física de semiconductores
-- Diodos y transistores
-- Circuitos básicos con semiconductores
-
-### Tema 6: Electrónica Digital
-- Puertas lógicas
-- Circuitos digitales básicos
-- Fundamentos físicos de la computación
+- Física aplicada
+- Electrónica básica
+- Señales y sistemas
 
 ## Evaluación
 
-### Sistema de Evaluación Continua
-- **Evaluación Continua (40%)**: Prácticas de laboratorio y actividades. Nota mínima requerida: 5.0
-- **Examen Final (60%)**: Prueba teórico-práctica. Nota mínima requerida: 5.0
+### Todas las Convocatorias
 
-### Requisitos
-- Nota mínima de 5.0 en ambos componentes
-- Nota final mínima: 5.0 sobre 10
+- **Teoría (60%)**: Mínimo 5.0
+- **Práctica (40%)**: Mínimo 5.0
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40957).
+**Requisitos**: T >= 5 Y P >= 5
+**Condición especial**: Si no se cumplen, NF = min(calculada, 4)
+
+**Fórmula**: `NF = 0.6*T + 0.4*P`
+
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40958).

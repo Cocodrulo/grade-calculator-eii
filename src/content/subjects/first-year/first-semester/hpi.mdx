@@ -1,68 +1,74 @@
 ---
 name: "Habilidades Profesionales para Ingenieros"
-code: "40955"
+code: "40954"
 year: 1
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40955"
-tags: ["professional-skills", "soft-skills"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40954"
+tags: ["professional-skills"]
 gradeCalculation:
+  ordinaria:
+    available: true
     components:
-        - name: "Evaluación Continua"
-          percentage: 40
-          minimum: 5
-        - name: "Examen Final"
-          percentage: 60
-          minimum: 5
+      - name: "Componente Lingüístico"
+        percentage: 30
+        minimum: 5
+        description: "Inglés técnico"
+      - name: "Componente Informático"
+        percentage: 70
+        minimum: 5
+        description: "Habilidades profesionales"
     passingGrade: 5
-    description: "Sistema de evaluación combinando evaluación continua (40%) y examen final (60%), con nota mínima de 5.0 en ambos componentes."
+    requirements:
+      - "Aprobar ambos componentes >= 5"
+    formula: "NF = 0.3*Lingüístico + 0.7*Informático"
+    specialConditions:
+      - condition: "Si algún componente < 5"
+        formula: "No se aprueba la asignatura"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Componente Lingüístico"
+        percentage: 30
+        minimum: 5
+      - name: "Componente Informático"
+        percentage: 70
+        minimum: 5
+    passingGrade: 5
+    requirements:
+      - "Se guardan componentes aprobados de ordinaria"
+  especial:
+    available: true
+    components:
+      - name: "Componente Lingüístico"
+        percentage: 30
+        minimum: 5
+      - name: "Componente Informático"
+        percentage: 70
+        minimum: 5
+    passingGrade: 5
 ---
 
 # Habilidades Profesionales para Ingenieros
 
-Asignatura básica que desarrolla las habilidades profesionales y competencias transversales necesarias para el ejercicio de la Ingeniería Informática.
-
 ## Contenidos
 
-### Tema 1: Comunicación Efectiva
-- Comunicación oral y escrita
-- Presentaciones efectivas
-- Redacción de documentos técnicos
-
-### Tema 2: Trabajo en Equipo
-- Dinámica de grupos
-- Roles y responsabilidades
-- Resolución de conflictos
-- Colaboración eficaz
-
-### Tema 3: Gestión del Tiempo y Proyectos
-- Planificación y organización
-- Gestión de proyectos básica
-- Herramientas de productividad
-
-### Tema 4: Pensamiento Crítico y Resolución de Problemas
-- Análisis de problemas
-- Toma de decisiones
-- Creatividad e innovación
-
-### Tema 5: Ética Profesional
-- Código deontológico del ingeniero
-- Responsabilidad social
-- Propiedad intelectual
-
-### Tema 6: Desarrollo Profesional
-- Empleabilidad
-- Networking profesional
-- Aprendizaje continuo
+- Inglés técnico
+- Comunicación profesional
+- Trabajo en equipo
+- Presentaciones
 
 ## Evaluación
 
-### Sistema de Evaluación Continua
-- **Evaluación Continua (40%)**: Participación en actividades, trabajos en equipo y presentaciones. Nota mínima requerida: 5.0
-- **Examen Final (60%)**: Prueba teórica sobre los contenidos de la asignatura. Nota mínima requerida: 5.0
+### Todas las Convocatorias
 
-### Requisitos
-- Nota mínima de 5.0 en ambos componentes para aprobar la asignatura
-- Nota final mínima: 5.0 sobre 10
+- **Componente Lingüístico (30%)**: Mínimo 5.0
+- **Componente Informático (70%)**: Mínimo 5.0
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40955).
+**Requisito CRÍTICO**: Aprobar AMBOS componentes
+
+**Fórmula**: `NF = 0.3*L + 0.7*I`
+
+**Nota**: Componentes aprobados se guardan entre convocatorias del mismo curso.
+
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40954).

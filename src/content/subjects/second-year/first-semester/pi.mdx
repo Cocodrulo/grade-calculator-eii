@@ -1,76 +1,103 @@
 ---
-name: "Periféricos e Interfaces"
-code: "40965"
+name: "Programación de Interfaces"
+code: "40968"
 year: 2
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40965"
-tags: ["hardware"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40968"
+tags: ["programming"]
 gradeCalculation:
-  components:
-    - name: "Ejercicios Autoevaluación"
-      percentage: 10
-      minimum: 0
-    - name: "Examen Teórico"
-      percentage: 40
-      minimum: 4
-    - name: "Examen Práctico"
-      percentage: 30
-      minimum: 5
-    - name: "Trabajos Prácticos"
-      percentage: 20
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema complejo: 10% EA, 40% ET (min 4), 30% EP (min 5), 20% TP (min 5)."
+  ordinaria:
+    available: true
+    components:
+      - name: "Evaluación Atenea"
+        code: "EA"
+        percentage: 10
+        minimum: 0
+        description: "Evaluación continua mediante plataforma Atenea"
+      - name: "Examen Teórico"
+        code: "ET"
+        percentage: 40
+        minimum: 0
+        description: "Evaluación de conocimientos teóricos"
+      - name: "Examen Práctico"
+        code: "EP"
+        percentage: 30
+        minimum: 0
+        description: "Evaluación práctica de laboratorio"
+      - name: "Trabajos Prácticos"
+        code: "TP"
+        percentage: 20
+        minimum: 0
+        description: "Proyectos y trabajos del curso"
+    passingGrade: 5
+    formula: "NF = 0.1*EA + 0.4*ET + 0.3*EP + 0.2*TP"
+    description: "Evaluación continua multi-componente"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Examen Teórico"
+        code: "ET"
+        percentage: 50
+        minimum: 0
+      - name: "Examen Práctico"
+        code: "EP"
+        percentage: 30
+        minimum: 0
+      - name: "Trabajos Prácticos"
+        code: "TP"
+        percentage: 20
+        minimum: 0
+    passingGrade: 5
+    formula: "NF = 0.5*ET + 0.3*EP + 0.2*TP"
+  especial:
+    available: true
+    components:
+      - name: "Examen Teórico"
+        code: "ET"
+        percentage: 50
+        minimum: 0
+      - name: "Examen Práctico"
+        code: "EP"
+        percentage: 30
+        minimum: 0
+      - name: "Trabajos Prácticos"
+        code: "TP"
+        percentage: 20
+        minimum: 0
+    passingGrade: 5
+    formula: "NF = 0.5*ET + 0.3*EP + 0.2*TP"
 ---
 
-# Periféricos e Interfaces
-
-Información de la asignatura Periféricos e Interfaces.
+# Programación de Interfaces
 
 ## Contenidos
 
-### Tema 1: Arquitectura del sistema de E/S
-
-- Componentes básicos
-- Interfaz de dispositivos
-- Operaciones de E/S
-
-### Tema 2: Mecanismos de Sincronización
-
-- Sincronización por consulta de estado
-- Sincronización por interrupciones
-
-### Tema 3: Métodos de Transferencia
-
-- Transferencias por programa
-- DMA (Acceso Directo a Memoria)
-- Procesadores de E/S
-
-### Tema 4: Subsistema de E/S y SO
-
-- Controladores de dispositivos
-- Gestión de interrupciones
-- Buffering y caching
+- Diseño de interfaces gráficas de usuario (GUI)
+- Programación orientada a eventos
+- Frameworks modernos de UI
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Convocatoria Ordinaria
 
-- **Ejercicios Autoevaluación (10%)**: Cuestionarios semanales.
-- **Examen Teórico (40%)**: Prueba escrita de contenidos teóricos. Mínimo 4.0.
-- **Examen Práctico (30%)**: Prueba presencial de contenidos prácticos. Mínimo 5.0.
-- **Trabajos Prácticos (20%)**: Entregas de laboratorio. Mínimo 5.0.
+- **Evaluación Atenea (10%)**: Evaluación continua en plataforma
+- **Examen Teórico (40%)**: Conocimientos teóricos
+- **Examen Práctico (30%)**: Evaluación de laboratorio
+- **Trabajos Prácticos (20%)**: Proyectos del curso
 
-### Requisitos
+**Fórmula**: `NF = 0.1*EA + 0.4*ET + 0.3*EP + 0.2*TP`
 
-- Nota mínima de 4.0 en Examen Teórico (ET).
-- Nota mínima de 5.0 en Examen Práctico (EP).
-- Nota mínima de 5.0 en Trabajos Prácticos (TP).
-- Nota Final >= 5.0.
+### Convocatoria Extraordinaria
 
-### Calificación Final
+- **Examen Teórico (50%)**
+- **Examen Práctico (30%)**
+- **Trabajos Prácticos (20%)**
 
-`NF = 0.10*EA + 0.40*ET + 0.30*EP + 0.20*TP`
+**Fórmula**: `NF = 0.5*ET + 0.3*EP + 0.2*TP`
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40964).
+### Convocatoria Especial
+
+Igual que extraordinaria.
+
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40968).

@@ -1,59 +1,61 @@
 ---
 name: "Internet of Things"
-code: "40985"
+code: "40987"
 year: 4
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40985"
-tags: ["hardware"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40987"
+tags: ["iot"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Proyectos (CE1)"
+        percentage: 60
+        minimum: 0
+      - name: "Trabajos (CE2)"
+        percentage: 40
+        minimum: 0
+    passingGrade: 5
+    requirements:
+      - "Aprobar cada componente independientemente"
+    formula: "NF = 0.6*CE1 + 0.4*CE2"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Proyectos"
+        percentage: 60
+      - name: "Trabajos"
+        percentage: 40
+    passingGrade: 5
+  especial:
+    available: true
+    components:
+      - name: "Proyectos"
+        percentage: 60
+      - name: "Trabajos"
+        percentage: 40
+    passingGrade: 5
 ---
 
 # Internet of Things
 
-Información de la asignatura Internet of Things.
-
 ## Contenidos
 
-### Tema 1: Introducción a IoT
-
-- Conceptos básicos y arquitectura
-- Industria 4.0
-
-### Tema 2: Dispositivos y Comunicaciones
-
-- Sensores y actuadores
-- Protocolos de comunicación (MQTT, CoAP)
-- Redes LPWAN (LoRaWAN, Sigfox)
-
-### Tema 3: Plataformas IoT
-
-- Gestión de dispositivos
-- Procesamiento de datos en la niebla (Fog/Edge Computing)
+- Dispositivos IoT
+- Protocolos (MQTT, CoAP)
+- Arquitecturas IoT
+- Edge computing
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Todas las Convocatorias
 
-- **Proyectos Prácticos (CE1/FE1) (60%)**: Ejercicios presenciales, defensa y entrega de proyectos. Requisito: Aprobar todos los proyectos (Min 5.0).
-- **Trabajos Prácticos (CE2/FE2) (40%)**: Defensa y entrega de trabajos prácticos. Requisito: Aprobar todos los trabajos (Min 5.0).
+- **Proyectos (CE1) (60%)**
+- **Trabajos (CE2) (40%)**
 
-### Requisitos
+**Requisito**: Aprobar cada componente independientemente
 
-- Es indispensable superar (>= 5.0) INDEPENDIENTEMENTE todos los trabajos y proyectos.
-- Si no se supera alguno, la nota será la del suspenso más alto (o No Presentado si no se defiende).
+**Fórmula**: `NF = 0.6*CE1 + 0.4*CE2`
 
-### Calificación Final
-
-`NF = 0.6 * CE1 + 0.4 * CE2`
-
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40989).
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40987).

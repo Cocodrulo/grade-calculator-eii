@@ -1,65 +1,74 @@
 ---
-name: "Estructura de Computadores"
-code: "40959"
+name: "Estructuras de Computadores"
+code: "40956"
 year: 1
 semester: 2
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40959"
-tags: ["hardware", "computer-architecture", "assembly"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40956"
+tags: ["hardware"]
 gradeCalculation:
+  ordinaria:
+    available: true
     components:
-        - name: "Evaluación Continua"
-          percentage: 40
-          minimum: 5
-        - name: "Examen Final"
-          percentage: 60
-          minimum: 5
+      - name: "Teoría"
+        percentage: 50
+        minimum: 5
+      - name: "Práctica"
+        percentage: 50
+        minimum: 5
     passingGrade: 5
-    description: "Sistema de evaluación combinando evaluación continua (40%) y examen final (60%), con nota mínima de 5.0 en ambos componentes."
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Teoría"
+        percentage: 50
+        minimum: 5
+      - name: "Práctica"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
+  especial:
+    available: true
+    components:
+      - name: "Teoría"
+        percentage: 50
+        minimum: 5
+      - name: "Práctica"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 5 O P < 5"
+        formula: "NF = min(calculada, 4)"
 ---
 
-# Estructura de Computadores
-
-Asignatura básica que profundiza en el diseño y funcionamiento interno de los computadores, incluyendo el lenguaje ensamblador y la arquitectura del procesador.
+# Estructuras de Computadores
 
 ## Contenidos
 
-### Módulo I: Arquitectura del Repertorio de Instrucciones y Lenguaje Ensamblador
-- Arquitectura del repertorio de instrucciones
-- Lenguaje ensamblador. Programación
-
-### Módulo II: Diseño del Procesador
-- Metodología de sincronización
-- Diseño de un procesador MIPS R3000 reducido
-- Rutas de datos individuales
-- Diseño monociclo. Ruta de datos y unidad de control
-- Diseño multiciclo. Ruta de datos y unidad de control
-- Excepciones e interrupciones
-
-### Módulo III: Rendimiento del Computador
-- Definición y evaluación del rendimiento de un computador
-
-### Módulo IV: Subsistema de Memoria
-- Jerarquía de memoria del sistema computador
-- Niveles de memoria
-- Influencia en el rendimiento del sistema
-
-### Módulo V: Subsistema de Entrada/Salida
-- Subsistema de entrada/salida
-- Tipos de dispositivos y técnicas de E/S
-- Interconexión de dispositivos
+- Organización de computadores
+- Ensamblador
+- Arquitectura de memoria
 
 ## Evaluación
 
-### Sistema de Evaluación Continua
-- **Evaluación Continua (40%)**: Prácticas de laboratorio con lenguaje ensamblador. Nota mínima requerida: 5.0
-- **Examen Final (60%)**: Prueba teórico-práctica sobre arquitectura y diseño de computadores. Nota mínima requerida: 5.0
+### Todas las Convocatorias
 
-### Requisitos Previos
-- Fundamentos de Computadores
+- **Teoría (50%)**: Mínimo 5.0
+- **Práctica (50%)**: Mínimo 5.0
 
-### Requisitos para Aprobar
-- Nota mínima de 5.0 en ambos componentes para aprobar la asignatura
-- Nota final mínima: 5.0 sobre 10
+**Requisitos**: T >= 5 Y P >= 5
+**Condición especial**: Si no se cumplen, NF = min(calculada, 4)
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40959).
+**Fórmula**: `NF = 0.5*T + 0.5*P`
+
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40956).

@@ -1,54 +1,95 @@
 ---
-name: "Tecnologías de Programación"
-code: "40963"
+name: "Tecnología de la Programación"
+code: "40969"
 year: 2
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40963"
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40969"
 tags: ["programming"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Examen Final 1"
+        code: "FE1"
+        percentage: 50
+        minimum: 5
+        description: "Primer examen final"
+      - name: "Examen Final 2"
+        code: "FE2"
+        percentage: 50
+        minimum: 5
+        description: "Segundo examen final"
+    passingGrade: 5
+    requirements:
+      - "Ambos exámenes deben tener nota >= 5.0"
+    formula: "NF = 0.5*FE1 + 0.5*FE2 (si ambos >= 5)"
+    description: "Dos exámenes finales, obligatorio aprobar ambos"
+    specialConditions:
+      - condition: "Si algún examen < 5"
+        formula: "No se aprueba la asignatura"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Examen Final 1"
+        code: "FE1"
+        percentage: 50
+        minimum: 5
+      - name: "Examen Final 2"
+        code: "FE2"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    requirements:
+      - "Ambos exámenes deben tener nota >= 5.0"
+    formula: "NF = 0.5*FE1 + 0.5*FE2"
+    specialConditions:
+      - condition: "Si algún examen < 5"
+        formula: "No se aprueba"
+  especial:
+    available: true
+    components:
+      - name: "Examen Final 1"
+        code: "FE1"
+        percentage: 50
+        minimum: 5
+      - name: "Examen Final 2"
+        code: "FE2"
+        percentage: 50
+        minimum: 5
+    passingGrade: 5
+    requirements:
+      - "Ambos exámenes deben tener nota >= 5.0"
+    formula: "NF = 0.5*FE1 + 0.5*FE2"
+    specialConditions:
+      - condition: "Si algún examen < 5"
+        formula: "No se aprueba"
 ---
 
-# Tecnologías de Programación
-
-Información de la asignatura Tecnologías de Programación.
+# Tecnología de la Programación
 
 ## Contenidos
 
-### Tema 1: Conceptos avanzados de POO
-
-- Modularidad, herencia y reusabilidad
-- Genericidad y contenedores
-
-### Tema 2: GUI y Eventos
-
-- Gestores de eventos y clases anidadas
-- Interfaz gráfica de usuarios
-
-### Tema 3: Programación Concurrente y Distribuida
-
-- Paradigma de programación concurrente
-- Introducción a la programación distribuida
+- Paradigmas de programación
+- Diseño de software
+- Pruebas y calidad del código
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Todas las Convocatorias (Ordinaria, Extraordinaria, Especial)
 
-- **Pruebas (FE1)**: Conjunto de pruebas (Pi) y ejercicios. Se requiere nota mínima de 5.0 en cada prueba para computar.
-- **Trabajos Prácticos (FE2)**: Desarrollo de trabajos prácticos. Se requiere nota mínima de 5.0 en cada uno.
-- **Requisito**: Superar todas las pruebas FE1 y FE2 individualmente (nota >= 5.0).
+**Componentes:**
 
-### Calificación Final
+- **Examen Final 1 (FE1) - 50%**: Primera prueba final
+- **Examen Final 2 (FE2) - 50%**: Segunda prueba final
 
-La calificación se obtiene mediante una fórmula ponderada (ver guía docente) combinando las notas de FE1 y FE2, aplicable solo si se superan los mínimos.
+**Requisitos CRÍTICOS:**
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40963).
+- **Mínimo 5.0** en AMBOS exámenes
+- Si alguno < 5.0, la asignatura NO se aprueba
+
+**Fórmula**: `NF = 0.5 * FE1 + 0.5 * FE2`
+
+**Nota**: No hay evaluación continua. Sistema idéntico en todas las convocatorias.
+
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40969).

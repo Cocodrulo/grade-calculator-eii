@@ -22,6 +22,7 @@ const subjectsCollection = defineCollection({
             code: z.string().optional(),
             percentage: z.number().min(0).max(100),
             minimum: z.number().min(0).max(10).optional(),
+            ifFailed: z.string().optional(),
             meanType: z
               .enum([
                 "arithmetic",
@@ -38,6 +39,7 @@ const subjectsCollection = defineCollection({
                   weight: z.number().min(0).max(1).optional(),
                   percentage: z.number().min(0).max(100).optional(),
                   minimum: z.number().min(0).max(10).optional(),
+                  ifFailed: z.string().optional(),
                   description: z.string().optional(),
                 }),
               )
@@ -67,6 +69,7 @@ const subjectsCollection = defineCollection({
             code: z.string().optional(),
             percentage: z.number().min(0).max(100),
             minimum: z.number().min(0).max(10).optional(),
+            ifFailed: z.string().optional(),
             meanType: z
               .enum([
                 "arithmetic",
@@ -83,6 +86,7 @@ const subjectsCollection = defineCollection({
                   weight: z.number().min(0).max(1).optional(),
                   percentage: z.number().min(0).max(100).optional(),
                   minimum: z.number().min(0).max(10).optional(),
+                  ifFailed: z.string().optional(),
                   description: z.string().optional(),
                 }),
               )
@@ -112,6 +116,7 @@ const subjectsCollection = defineCollection({
             code: z.string().optional(),
             percentage: z.number().min(0).max(100),
             minimum: z.number().min(0).max(10).optional(),
+            ifFailed: z.string().optional(),
             meanType: z
               .enum([
                 "arithmetic",
@@ -128,6 +133,7 @@ const subjectsCollection = defineCollection({
                   weight: z.number().min(0).max(1).optional(),
                   percentage: z.number().min(0).max(100).optional(),
                   minimum: z.number().min(0).max(10).optional(),
+                  ifFailed: z.string().optional(),
                   description: z.string().optional(),
                 }),
               )

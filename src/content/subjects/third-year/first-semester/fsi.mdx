@@ -5,58 +5,87 @@ year: 3
 semester: 1
 credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40974"
-tags: []
+tags: ["ai"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Examen (E)"
+        code: "E"
+        percentage: 60
+        minimum: 5
+      - name: "Trabajos (T)"
+        code: "T"
+        percentage: 30
+        minimum: 0
+      - name: "Participación (P)"
+        code: "P"
+        percentage: 10
+        minimum: 0
+        description: "Asistencia y participación activa"
+    passingGrade: 5
+    requirements:
+      - "Examen >= 5.0"
+      - "Entrega obligatoria de trabajos"
+    formula: "NF = 0.6*E + 0.3*T + 0.1*P"
+    specialConditions:
+      - condition: "Si E < 5"
+        formula: "NF = E (sin contar T ni P)"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Examen"
+        percentage: 70
+        minimum: 5
+      - name: "Trabajos"
+        percentage: 30
+    passingGrade: 5
+    formula: "NF = 0.7*E + 0.3*T"
+    specialConditions:
+      - condition: "Si E < 5"
+        formula: "NF = E"
+  especial:
+    available: true
+    components:
+      - name: "Examen"
+        percentage: 70
+        minimum: 5
+      - name: "Trabajos"
+        percentage: 30
+    passingGrade: 5
+    formula: "NF = 0.7*E + 0.3*T"
+    specialConditions:
+      - condition: "Si E < 5"
+        formula: "NF = E"
 ---
 
 # Fundamentos de Sistemas Inteligentes
 
-Información de la asignatura Fundamentos de Sistemas Inteligentes.
-
 ## Contenidos
 
-### Tema 1: Introducción a la Inteligencia Artificial
-
-- Historia y estado del arte
+- Introducción a IA
+- Resolución de problemas
 - Agentes inteligentes
-
-### Tema 2: Resolución de Problemas y Búsqueda
-
-- Búsqueda no informada (BFS, DFS)
-- Búsqueda heurística (A\*)
-- Búsqueda con adversarios (Minimax)
-
-### Tema 3: Representación del Conocimiento
-
-- Lógica proposicional y de primer orden
-- Sistemas basados en reglas
-
-### Tema 4: Aprendizaje Automático
-
-- Aprendizaje supervisado (Árboles de decisión, Redes Neuronales)
-- Aprendizaje no supervisado (Clustering)
+- Búsqueda y planificación
+- Sistemas expertos
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Convocatoria Ordinaria
 
-- **Examen (E) (60%)**: Prueba escrita de teoría y problemas. Requisito: Mínimo 5.0.
-- **Trabajos (T) (30%)**: Prácticas de programación y proyectos. Requisito: Entrega obligatoria.
-- **Participación (P) (10%)**: Asistencia y participación activa en clase.
+- **Examen (60%)**: Mínimo 5.0
+- **Trabajos (30%)**: Entrega obligatoria
+- **Participación (10%)**: Asistencia y participación
 
-### Calificación Final
+**Requisito**: Si examen < 5, NF = nota examen (no se cuenta resto)
 
-`NF = 0.6 * E + 0.3 * T + 0.1 * P`
-Es obligatorio obtener E >= 5.0 para hacer media.
-Si E < 5.0, la nota final será la del examen.
+**Fórmula**: `NF = 0.6*E + 0.3*T + 0.1*P`
+
+### Convocatoria Extraordinaria/Especial
+
+- **Examen (70%)**
+- **Trabajos (30%)**
+
+**Fórmula**: `NF = 0.7*E + 0.3*T`
 
 Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40974).

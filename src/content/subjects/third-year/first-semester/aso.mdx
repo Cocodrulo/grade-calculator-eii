@@ -1,69 +1,65 @@
 ---
 name: "Administración de Sistemas Operativos"
-code: "40972"
+code: "40980"
 year: 3
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40972"
-tags: ["systems"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40980"
+tags: ["operating-systems"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Examen (FE1)"
+        percentage: 70
+        minimum: 0
+      - name: "Ejercicios (FE2)"
+        percentage: 15
+        minimum: 0
+      - name: "Participación (FE3)"
+        percentage: 15
+        minimum: 0
+    passingGrade: 5
+    formula: "NF = 0.7*FE1 + 0.15*FE2 + 0.15*FE3"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Examen"
+        percentage: 70
+      - name: "Ejercicios"
+        percentage: 15
+      - name: "Participación"
+        percentage: 15
+    passingGrade: 5
+  especial:
+    available: true
+    components:
+      - name: "Examen"
+        percentage: 70
+      - name: "Ejercicios"
+        percentage: 15
+      - name: "Participación"
+        percentage: 15
+    passingGrade: 5
 ---
 
 # Administración de Sistemas Operativos
 
-Información de la asignatura Administración de Sistemas Operativos.
-
 ## Contenidos
 
-### Tema 1: Introducción a la administración del sistema
-
-- El administrador y la organización de directorios (FHS)
-- Intérprete de comandos (shell), usuarios y permisos
-
-### Tema 2: Programación de scripts
-
-- Fundamentos de lenguajes de script
-- Automatización de tareas
-
-### Tema 3: Gestión de Procesos y Servicios
-
-- Arranque y parada del sistema
-- Monitorización y planificación de procesos
-
-### Tema 4: Seguridad del sistema
-
-- Seguridad en ficheros y usuarios
-- Auditoría y logs
-
-### Tema 5: Administración del almacenamiento
-
-- Gestión de discos y particiones
-- Sistemas de archivos y copias de seguridad
+- Linux avanzado
+- Windows Server
+- Scripting
+- Automatización
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Todas las Convocatorias
 
-- **Examen (FE1) (70%)**: Basado en Examen Final (EF) y Prueba de Nivel (PN). Se calcula como Máximo(EF, 0.7*EF + 0.3*PN).
-- **Ejercicios (FE2) (15%)**: Actividades no presenciales y entregas.
-- **Participación (FE3) (15%)**: Actividades participativas en clase.
+- **Examen (70%)**
+- **Ejercicios (15%)**
+- **Participación (15%)**
 
-### Requisitos
+**Fórmula**: `NF = 0.7*FE1 + 0.15*FE2 + 0.15*FE3`
 
-- Es obligatorio obtener una calificación mínima de 5.0 en el Examen Final (EF) de la convocatoria.
-
-### Calificación Final
-
-`NF = 0.7 * FE1 + 0.15 * FE2 + 0.15 * FE3`
-Si EF < 5.0, la nota final será el mínimo entre la calculada y 4.0.
-
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40972).
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40980).

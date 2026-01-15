@@ -1,56 +1,77 @@
 ---
-name: "Administración de Sistemas y Redes"
-code: "40976"
+name: "Administración de Redes"
+code: "40981"
 year: 3
 semester: 2
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40976"
-tags: ["systems"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40981"
+tags: ["networks"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Teoría (NT)"
+        percentage: 40
+        minimum: 5
+      - name: "Práctica (NP)"
+        percentage: 40
+        minimum: 5
+      - name: "Trabajo Personal (PTP)"
+        percentage: 20
+        minimum: 5
+    passingGrade: 5
+    requirements:
+      - "NT >= 5, NP >= 5, PTP >= 5"
+    formula: "NF = 0.4*NT + 0.4*NP + 0.2*PTP"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Teoría"
+        percentage: 40
+        minimum: 5
+      - name: "Práctica"
+        percentage: 40
+        minimum: 5
+      - name: "Trabajo Personal"
+        percentage: 20
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.4*NT + 0.4*NP + 0.2*PTP"
+  especial:
+    available: true
+    components:
+      - name: "Teoría"
+        percentage: 40
+        minimum: 5
+      - name: "Práctica"
+        percentage: 40
+        minimum: 5
+      - name: "Trabajo Personal"
+        percentage: 20
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.4*NT + 0.4*NP + 0.2*PTP"
 ---
 
-# Administración de Sistemas y Redes
-
-Información de la asignatura Administración de Sistemas y Redes.
+# Administración de Redes
 
 ## Contenidos
 
-### Tema 1: Gestión de Servicios en Red
-
-- Configuración de servicios básicos (DNS, DHCP)
-- Servicios de directorio (LDAP)
-
-### Tema 2: Servicios de Aplicación
-
-- Servidores Web y de Aplicaciones
-- Correo electrónico y transferencia de ficheros
-
-### Tema 3: Introducción a la Computación en la Nube
-
-- Modelos de servicio (IaaS, PaaS, SaaS)
-- Virtualización de servicios
+- Servicios de red
+- DNS, DHCP
+- Correo electrónico
+- Seguridad en redes
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Todas las Convocatorias
 
-- **Teoría (NT/FE1) (40%)**: Examen teórico. Mínimo 5.0.
-- **Práctica (NP/FE2) (40%)**: Examen práctico en laboratorio. Mínimo 5.0.
-- **Trabajo Personal (PTP/FE3) (20%)**: Pruebas de trabajo personal y tutoriales. Mínimo 5.0.
+- **Teoría (40%)**: Mínimo 5.0
+- **Práctica (40%)**: Mínimo 5.0
+- **Trabajo Personal (20%)**: Mínimo 5.0
 
-### Calificación Final
+**Requisitos**: NT >= 5 Y NP >= 5 Y PTP >= 5
 
-`NF = 0.4 * NT + 0.4 * NP + 0.2 * PTP`
-Se requiere aprobar todas las partes (>= 5.0).
-Si alguna parte está suspensa, la nota final será el valor del criterio de menor puntuación (o tope 4.0).
+**Fórmula**: `NF = 0.4*NT + 0.4*NP + 0.2*PTP`
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40978).
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40981).

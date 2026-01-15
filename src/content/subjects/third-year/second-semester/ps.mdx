@@ -3,57 +3,105 @@ name: "Producción de Software"
 code: "40979"
 year: 3
 semester: 2
-credits: 9
+credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40979"
 tags: ["software"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Teoría (T)"
+        code: "T"
+        percentage: 50
+        minimum: 2.5
+        description: "Prueba escrita teórica (FE1)"
+      - name: "Proyecto (P)"
+        code: "P"
+        percentage: 50
+        minimum: 2.5
+        description: "Desarrollo de proyecto software (FE2)"
+    passingGrade: 5
+    requirements:
+      - "T >= 2.5 y P >= 2.5"
+      - "Desarrollo con metodología Scrum"
+    formula: "NF = 0.5*T + 0.5*P"
+    description: "Evaluación continua con teoría y proyecto"
+    specialConditions:
+      - condition: "Si T < 2.5 O P < 2.5"
+        formula: "No se aprueba"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Teoría"
+        code: "T"
+        percentage: 50
+        minimum: 2.5
+      - name: "Proyecto"
+        code: "P"
+        percentage: 50
+        minimum: 2.5
+    passingGrade: 5
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 2.5 O P < 2.5"
+        formula: "No se aprueba"
+  especial:
+    available: true
+    components:
+      - name: "Teoría"
+        code: "T"
+        percentage: 50
+        minimum: 2.5
+      - name: "Proyecto"
+        code: "P"
+        percentage: 50
+        minimum: 2.5
+    passingGrade: 5
+    formula: "NF = 0.5*T + 0.5*P"
+    specialConditions:
+      - condition: "Si T < 2.5 O P < 2.5"
+        formula: "No se aprueba"
 ---
 
-# Proyectos Software
-
-Información de la asignatura Proyectos Software.
+# Producción de Software
 
 ## Contenidos
 
-### Tema 1: Técnicas de Producción de Software
+### Tema 1: Gestión de Proyectos Software
 
-- Modelos de trabajo y estrategia empresarial
-- Frameworks y arquitecturas de software
+- Metodologías ágiles (Scrum, Kanban)
+- Planificación y estimación
+- Gestión de equipos
 
-### Tema 2: Metodologías Ágiles
+### Tema 2: Desarrollo Ágil
 
-- Scrum y Kanban
-- Integración Continua y DevOps
+- Sprints y backlog
+- Daily standups
+- Retrospectivas
 
-### Tema 3: Código Limpio
+### Tema 3: DevOps y CI/CD
 
-- Refactorización y calidad de código
-- Gestión de errores y pruebas unitarias
+- Integración continua
+- Despliegue continuo
+- Automatización
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Todas las Convocatorias
 
-- **Teoría (T) (50%)**: Prueba escrita de conceptos teóricos. (0-5 puntos).
-- **Proyecto (P) (50%)**: Desarrollo de proyecto con entregas parciales. (0-5 puntos).
+**Componentes:**
 
-### Requisitos
+- **Teoría (T) - 50%**: Prueba escrita, mínimo 2.5
+- **Proyecto (P) - 50%**: Desarrollo con Scrum, mínimo 2.5
 
-- Se debe obtener una puntuación mínima en cada parte (generalmente 2.5 sobre 5.0) para sumar.
+**Requisitos CRÍTICOS:**
 
-### Calificación Final
+- Mínimo 2.5 en AMBAS partes
+- Proyecto desarrollado con metodología Scrum
+- Evaluaciones Sprint y planificación
 
-`NF = T + P`
-Donde T es la nota de teoría (sobre 5) y P es la nota del proyecto (sobre 5).
-Resultado final sobre 10.
+**Fórmula**: `NF = 0.5*T + 0.5*P`
+
+**Nota**: Si no se superan los mínimos (2.5 en cada parte), no se aprueba.
 
 Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40979).

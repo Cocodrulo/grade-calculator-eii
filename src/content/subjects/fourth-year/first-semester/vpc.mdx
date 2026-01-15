@@ -1,61 +1,87 @@
 ---
 name: "Visión por Computador"
-code: "40990"
+code: "40993"
 year: 4
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40990"
-tags: []
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40993"
+tags: ["vision", "ai"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Exámenes Teóricos (FE1)"
+        percentage: 20
+        minimum: 0
+        description: "Cuestionarios evaluación continua"
+      - name: "Exámenes Prácticos (FE2)"
+        percentage: 30
+        minimum: 0
+        description: "Ejercicios laboratorio"
+      - name: "Asistencia (FE4)"
+        percentage: 10
+        minimum: 0
+      - name: "Trabajo de Curso (FE5)"
+        percentage: 40
+        minimum: 5
+        description: "Memoria y defensa, mínimo 5.0"
+    passingGrade: 5
+    requirements:
+      - "Trabajo de curso >= 5.0"
+      - "Entrega trabajo obligatoria"
+    formula: "NF = 0.2*FE1 + 0.3*FE2 + 0.1*FE4 + 0.4*FE5"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Examen Teórico-Práctico (FE3)"
+        percentage: 60
+        minimum: 5
+        description: "Examen único"
+      - name: "Trabajo de Curso (FE5)"
+        percentage: 40
+        minimum: 5
+    passingGrade: 5
+    requirements:
+      - "Examen >= 5 y Trabajo >= 5"
+    formula: "NF = 0.6*FE3 + 0.4*FE5"
+  especial:
+    available: true
+    components:
+      - name: "Examen Teórico-Práctico"
+        percentage: 60
+        minimum: 5
+      - name: "Trabajo de Curso"
+        percentage: 40
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.6*FE3 + 0.4*FE5"
 ---
 
 # Visión por Computador
 
-Información de la asignatura Visión por Computador.
-
 ## Contenidos
 
-### Tema 1: Fundamentos de Visión
-
-- Adquisición y formación de imagen
-- Filtrado y restauración
-
-### Tema 2: Detección y Reconocimiento
-
-- Características y segmentación
+- Procesamiento de imágenes
+- Detección de características
 - Reconocimiento de patrones
-- Visión estéreo y movimiento
+- Deep learning para visión
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Convocatoria Ordinaria (Evaluación Continua)
 
-- **Evaluación Continua**:
-  - **Exámenes Teóricos (FE1) (20%)**: Cuestionarios.
-  - **Exámenes Prácticos (FE2) (30%)**: Ejercicios en laboratorio.
-  - **Asistencia (FE4) (10%)**: Control de asistencia y participación.
-  - **Trabajo de Curso (FE5) (40%)**: Memoria y defensa del trabajo.
-- **Evaluación No Continua**:
-  - **Examen Teórico-Práctico (FE3) (60%)**: Prueba única.
-  - **Trabajo de Curso (FE5) (40%)**: Memoria y defensa.
+- **Exámenes Teóricos (20%)**: C uestionarios
+- **Exámenes Prácticos (30%)**: Ejercicios laboratorio
+- **Asistencia (10%)**
+- **Trabajo de Curso (40%)**: Mínimo 5.0, entrega obligatoria
 
-### Requisitos
+**Fórmula**: `NF = 0.2*FE1 + 0.3*FE2 + 0.1*FE4 + 0.4*FE5`
 
-- Obtener calificación >= 5.0 en las fuentes de aplicación.
-- Entrega del trabajo de curso obligatoria.
+### Convocatorias Extraordinaria/Especial (No Continua)
 
-### Calificación Final
+- **Examen Teórico-Práctico (60%)**: Mínimo 5.0
+- **Trabajo de Curso (40%)**: Mínimo 5.0
 
-`NF_Cont = 0.2 * FE1 + 0.3 * FE2 + 0.1 * FE4 + 0.4 * FE5`
-`NF_NoCont = 0.6 * FE3 + 0.4 * FE5`
+**Fórmula**: `NF = 0.6*FE3 + 0.4*FE5`
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40982).
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40993).

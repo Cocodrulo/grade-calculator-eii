@@ -5,66 +5,159 @@ year: 2
 semester: 2
 credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40967"
-tags: ["programming"]
+tags: ["programming", "data-structures"]
 gradeCalculation:
-  components:
-    - name: "Examen (FE01)"
-      percentage: 65
-      minimum: 5
-    - name: "Práctica 1 (FE02)"
-      percentage: 25
-      minimum: 0
-    - name: "Práctica 2 (FE03)"
-      percentage: 10
-      minimum: 0
-  passingGrade: 5
-  description: "Examen (65%), Prácticas (25% + 10%). Mínimo 5.0 en examen."
+  ordinaria:
+    available: true
+    components:
+      - name: "Teoría (Nota_final_teoría)"
+        code: "NT"
+        percentage: 40
+        minimum: 5
+        meanType: "weighted"
+        subComponents:
+          - name: "Controles de seguimiento (FE5)"
+            weight: 0.3
+            description: "Evaluación continua teórica"
+          - name: "Examen teoría (FE1)"
+            weight: 0.7
+            description: "Examen final teórico"
+        description: "Parte teórica = 30% controles + 70% examen"
+      - name: "Laboratorio (Nota_final_laboratorio)"
+        code: "NL"
+        percentage: 40
+        minimum: 5
+        description: "Examen prácticas (FE1)"
+      - name: "Cuestionario FE3"
+        code: "FE3"
+        percentage: 10
+        minimum: 0
+      - name: "Cuestionario FE4"
+        code: "FE4"
+        percentage: 10
+        minimum: 0
+    passingGrade: 5
+    requirements:
+      - "Nota_final_teoría >= 5.0"
+      - "Nota_final_laboratorio >= 5.0"
+    formula: "NF = 0.4*NT + 0.4*NL + 0.1*FE3 + 0.1*FE4"
+    description: "Evaluación ordinaria con teoría (controles+examen), laboratorio y cuestionarios"
+    specialConditions:
+      - condition: "Si NT < 5 O NL < 5"
+        formula: "NF = min(calculada, 4)"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Teoría (Nota_final_teoría)"
+        code: "NT"
+        percentage: 40
+        minimum: 5
+        meanType: "weighted"
+        subComponents:
+          - name: "Controles de seguimiento (FE5)"
+            weight: 0.3
+          - name: "Examen teoría (FE1)"
+            weight: 0.7
+      - name: "Laboratorio (Nota_final_laboratorio)"
+        code: "NL"
+        percentage: 40
+        minimum: 5
+      - name: "Cuestionario FE3"
+        code: "FE3"
+        percentage: 10
+      - name: "Cuestionario FE4"
+        code: "FE4"
+        percentage: 10
+    passingGrade: 5
+    formula: "NF = 0.4*NT + 0.4*NL + 0.1*FE3 + 0.1*FE4"
+    specialConditions:
+      - condition: "Si NT < 5 O NL < 5"
+        formula: "NF = min(calculada, 4)"
+  especial:
+    available: true
+    components:
+      - name: "Teoría (Examen)"
+        code: "NT"
+        percentage: 40
+        minimum: 5
+        description: "Solo examen teórico (sin controles)"
+      - name: "Laboratorio"
+        code: "NL"
+        percentage: 40
+        minimum: 5
+      - name: "Cuestionario FE3"
+        code: "FE3"
+        percentage: 10
+      - name: "Cuestionario FE4"
+        code: "FE4"
+        percentage: 10
+    passingGrade: 5
+    formula: "NF = 0.4*NT + 0.4*NL + 0.1*FE3 + 0.1*FE4"
+    specialConditions:
+      - condition: "Si NT < 5 O NL < 5"
+        formula: "NF = min(calculada, 4)"
 ---
 
 # Estructuras de Datos y Programación
 
-Información de la asignatura Estructuras de Datos y Programación.
-
 ## Contenidos
 
-### Tema 1: Conceptos Básicos y Estructuras Lineales
+### Unidad I: Estructuras Lineales y Hash
 
-- Estructuras de datos lineales
-- Contenedores asociativos y Hash
-- Técnicas de dispersión de claves
+- Estructuras de datos básicas
+- Contenedores asociativos
+- Técnicas de dispersión (Hash)
 
-### Tema 2: Índices basados en Árboles Binarios
+### Unidad II: Árboles Binarios
 
-- Árboles binarios de búsqueda autoajustables
+- Árboles binarios de búsqueda
 - Árbol AVL
 - Árbol Rojo-Negro
 
-### Tema 3: Índices basados en Árboles Multirrama
+### Unidad III: Árboles Multirrama
 
-- Árboles multirrama de búsqueda
-- Árbol B y Árbol B+
+- Árboles B y B+
+- Estructuras autoajustables
 
-### Tema 4: Estructuras Complementarias
+### Unidad IV: Estructuras Complementarias
 
-- Árboles Trie y árbol ternario
-- Árbol de sufijos
-- Colas de prioridad avanzadas
+- Árboles Trie y ternarios
+- Colas de prioridad
+- Búsquedas por proximidad
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Convocatoria Ordinaria
 
-- **Examen (FE01) (65%)**: Prueba escrita de teoría y problemas. Requisito: Mínimo 5.0.
-- **Trabajo Práctico 1 (FE02) (25%)**: Desarrollo de práctica de programación.
-- **Trabajo Práctico 2 (FE03) (10%)**: Tareas complementarias o seguimiento.
+**Componentes:**
 
-### Requisitos Adicionales
+1. **Teoría (40%)** = 30% Controles + 70% Examen
+   - Controles de seguimiento (FE5): Evaluación continua
+   - Examen teoría (FE1): Prueba final
+   - **Mínimo**: 5.0 en la nota final de teoría
 
-- Si la nota en FE01 es inferior a 5.0, la calificación final será como máximo 4.0.
-- Si la nota en FE01 es superior a 6.5, la calificación final será como mínimo 5.0.
+2. **Laboratorio (40%)**: Examen prácticas (FE1)
+   - **Mínimo**: 5.0
 
-### Calificación Final
+3. **Cuestionario FE3 (10%)**
 
-`NF = 0.65 * FE01 + 0.25 * FE02 + 0.10 * FE03`
+4. **Cuestionario FE4 (10%)**
+
+**Fórmula**:
+
+```
+Nota_final_teoría = 0.3 * FE5 + 0.7 * FE1
+NF = 0.4 * NT + 0.4 * NL + 0.1 * FE3 + 0.1 * FE4
+```
+
+**Condición especial**: Si NT < 5 O NL < 5, entonces NF = min(calculada, 4)
+
+### Convocatoria Extraordinaria
+
+Igual que ordinaria (mantiene controles de seguimiento).
+
+### Convocatoria Especial
+
+Teoría solo con examen (sin controles), resto igual.
 
 Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40967).

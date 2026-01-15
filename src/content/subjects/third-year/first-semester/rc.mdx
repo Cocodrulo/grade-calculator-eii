@@ -5,67 +5,120 @@ year: 3
 semester: 1
 credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40977"
-tags: []
+tags: ["networks"]
 gradeCalculation:
-  components:
-    - name: "Examen (E)"
-      percentage: 60
-      minimum: 5
-    - name: "Trabajos (T)"
-      percentage: 30
-      minimum: 0
-    - name: "Participación (P)"
-      percentage: 10
-      minimum: 0
-  passingGrade: 5
-  description: "Examen (60%, min 5), Trabajos (30%), Part. (10%). Si Examen < 5, suspenso."
+  ordinaria:
+    available: true
+    components:
+      - name: "Parte Teórica (NT)"
+        code: "NT"
+        percentage: 50
+        minimum: 5
+        description: "Nota de examen parte teórica"
+      - name: "Parte Prácticas (NP)"
+        code: "NP"
+        percentage: 30
+        minimum: 5
+        description: "Nota de examen parte práctica"
+      - name: "Trabajo Personal (PTP)"
+        code: "PTP"
+        percentage: 20
+        minimum: 0
+        description: "Pruebas de trabajo personal"
+    passingGrade: 5
+    requirements:
+      - "NT >= 5.0 y NP >= 5.0"
+      - "Si alguna < 5 y NF > 5, entonces NF = 4"
+    formula: "NF = 0.5*NT + 0.3*NP + 0.2*PTP"
+    description: "Evaluación continua ordinaria"
+    specialConditions:
+      - condition: "Si NT < 5 O NP < 5"
+        formula: "Si NF calculada > 5, entonces NF = 4"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Parte Teórica (NT)"
+        code: "NT"
+        percentage: 70
+        minimum: 5
+      - name: "Parte Prácticas (NP)"
+        code: "NP"
+        percentage: 30
+        minimum: 5
+    passingGrade: 5
+    requirements:
+      - "NT >= 5.0 y NP >= 5.0"
+    formula: "NF = 0.7*NT + 0.3*NP"
+    specialConditions:
+      - condition: "Si NT < 5 O NP < 5"
+        formula: "NF = 4"
+  especial:
+    available: true
+    components:
+      - name: "Parte Teórica (NT)"
+        code: "NT"
+        percentage: 70
+        minimum: 5
+      - name: "Parte Prácticas (NP)"
+        code: "NP"
+        percentage: 30
+        minimum: 5
+    passingGrade: 5
+    formula: "NF = 0.7*NT + 0.3*NP"
+    specialConditions:
+      - condition: "Si NT < 5 O NP < 5"
+        formula: "NF = 4"
 ---
 
 # Redes de Computadores
 
-Información de la asignatura Redes de Computadores.
-
 ## Contenidos
 
-### Tema 1: Introducción a las Redes de Computadores
+### Tema 1: Introducción a Redes
 
-- Conceptos básicos y arquitectura de protocolos
-- Modelos de referencia OSI y TCP/IP
+- Arquitectura de redes
+- Modelo OSI y TCP/IP
+- Dispositivos de red
 
-### Tema 2: Nivel de Aplicación
+### Tema 2: Nivel de Enlace
 
-- Protocolos de aplicación (HTTP, DNS, SMTP)
-- Programación de sockets
+- Control de acceso al medio
+- Ethernet y switching
+- VLANs
 
-### Tema 3: Nivel de Transporte
+### Tema 3: Nivel de Red
 
-- Servicios de transporte
-- Protocolos UDP y TCP
-- Control de congestión
+- Direccionamiento IP
+- Routing y protocolos
+- ICMP
 
-### Tema 4: Nivel de Red
+### Tema 4: Nivel de Transporte
 
-- Direccionamiento IP y encaminamiento
-- Algoritmos de enrutamiento
-
-### Tema 5: Nivel de Enlace
-
-- Control de errores y flujo
-- Protocolos de acceso al medio (MAC)
-- Redes de área local (Ethernet, WiFi)
+- TCP y UDP
+- Control de flujo y congestión
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Convocatoria Ordinaria
 
-- **Examen (E) (60%)**: Prueba escrita de teoría y problemas. Requisito: Mínimo 5.0.
-- **Trabajos (T) (30%)**: Entrega de prácticas y trabajos de curso. Requisito: Entrega obligatoria.
-- **Participación (P) (10%)**: Asistencia y participación activa en clase.
+- **Parte Teórica (NT) - 50%**: Examen de teoría, mínimo 5.0
+- **Parte Práctica (NP) - 30%**: Examen de prácticas, mínimo 5.0
+- **Trabajo Personal (PTP) - 20%**: Evaluación continua
 
-### Calificación Final
+**Requisitos**: NT >= 5 Y NP >= 5
+**Condición especial**: Si no se cumple, NF = 4 (aunque la media sea > 5)
 
-`NF = 0.6 * E + 0.3 * T + 0.1 * P`
-Es obligatorio obtener E >= 5.0 para hacer media.
-Si E < 5.0, la nota final será la del examen.
+**Fórmula**: `NF = 0.5*NT + 0.3*NP + 0.2*PTP`
+
+### Convocatoria Extraordinaria
+
+- **Parte Teórica (70%)**: Mínimo 5.0
+- **Parte Práctica (30%)**: Mínimo 5.0
+
+**Fórmula**: `NF = 0.7*NT + 0.3*NP`
+
+### Convocatoria Especial
+
+Igual que extraordinaria.
 
 Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40977).

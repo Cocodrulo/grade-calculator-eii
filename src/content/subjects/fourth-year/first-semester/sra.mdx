@@ -1,61 +1,81 @@
 ---
-name: "Sistemas Roboticos Autónomos"
-code: "40988"
+name: "Sistemas Robóticos Autónomos"
+code: "40992"
 year: 4
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40988"
-tags: []
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40992"
+tags: ["robotics", "ai"]
 gradeCalculation:
-  components:
-    - name: "Evaluación Continua"
-      percentage: 40
-      minimum: 5
-    - name: "Examen Final"
-      percentage: 60
-      minimum: 5
-  passingGrade: 5
-  description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  ordinaria:
+    available: true
+    components:
+      - name: "Exámenes (FE1)"
+        percentage: 50
+        minimum: 0
+      - name: "Prácticas (FE2)"
+        percentage: 20
+        minimum: 0
+      - name: "Trabajo (FE3)"
+        percentage: 25
+        minimum: 0
+        description: "Entrega obligatoria"
+      - name: "Participación (FE4)"
+        percentage: 5
+        minimum: 0
+    passingGrade: 5
+    requirements:
+      - "Entrega del trabajo de curso obligatoria"
+      - "Si no se entrega, nota máxima 4.0"
+    formula: "NF = 0.5*FE1 + 0.2*FE2 + 0.25*FE3 + 0.05*FE4"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Exámenes"
+        percentage: 50
+      - name: "Prácticas"
+        percentage: 20
+      - name: "Trabajo"
+        percentage: 25
+      - name: "Participación"
+        percentage: 5
+    passingGrade: 5
+    requirements:
+      - "Entrega del trabajo obligatoria"
+  especial:
+    available: true
+    components:
+      - name: "Exámenes"
+        percentage: 50
+      - name: "Prácticas"
+        percentage: 20
+      - name: "Trabajo"
+        percentage: 25
+      - name: "Participación"
+        percentage: 5
+    passingGrade: 5
 ---
 
-# Sistemas Roboticos Autónomos
-
-Información de la asignatura Sistemas Roboticos Autónomos.
+# Sistemas Robóticos Autónomos
 
 ## Contenidos
 
-### Tema 1: Introducción a la Robótica Móvil
-
-- Arquitecturas hardware y software
+- Robótica móvil
 - Sensores y actuadores
-- Autonomía
-
-### Tema 2: Locomoción y Percepción
-
-- Cinemática diferencial
-- Sistemas de percepción (LIDAR, Cámaras)
-
-### Tema 3: Navegación y Planificación
-
-- Localización y mapeado (SLAM)
-- Planificación de trayectorias y evitación de obstáculos
+- SLAM
+- Planificación de trayectorias
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Todas las Convocatorias
 
-- **FE1 (50%)**: Exámenes y pruebas teóricas (Ta01).
-- **FE2 (20%)**: Prácticas y tareas de laboratorio (Ta02).
-- **FE3 (25%)**: Trabajos y proyectos (Ta03).
-- **FE4 (5%)**: Estudio y participación (Ta04).
+- **Exámenes (50%)**
+- **Prácticas (20%)**
+- **Trabajo (25%)**: Entrega obligatoria
+- **Participación (5%)**
 
-### Requisitos
+**Requisito CRÍTICO**: Entrega del trabajo obligatoria. Si no se entrega, nota máxima 4.0
 
-- La entrega del trabajo de curso es obligatoria.
-- En caso de no entrega, la calificación máxima será 4.0.
+**Fórmula**: `NF = 0.5*FE1 + 0.2*FE2 + 0.25*FE3 + 0.05*FE4`
 
-### Calificación Final
-
-`NF = 0.50 * FE1 + 0.20 * FE2 + 0.25 * FE3 + 0.05 * FE4`
-
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40981).
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40992).
