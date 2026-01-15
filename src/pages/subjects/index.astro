@@ -202,17 +202,44 @@ const uniqueTags = Array.from(allTags).sort();
 
 <script>
   document.addEventListener('astro:page-load', () => {
+    // Cast elements to their correct types
     const searchInput = document.getElementById('search') as HTMLInputElement;
     const filterYear = document.getElementById('filterYear') as HTMLSelectElement;
     const filterSemester = document.getElementById('filterSemester') as HTMLSelectElement;
     const filterTag = document.getElementById('filterTag') as HTMLSelectElement;
+    const sortBy = document.getElementById('sortBy') as HTMLSelectElement;
     const clearButton = document.getElementById('clearFilters') as HTMLButtonElement;
     const resultCount = document.getElementById('resultCount') as HTMLSpanElement;
     const totalCount = document.getElementById('totalCount') as HTMLSpanElement;
     const noResults = document.getElementById('noResults') as HTMLDivElement;
     const subjectsContainer = document.getElementById('subjectsContainer') as HTMLDivElement;
     
-    if (!searchInput || !filterYear || !filterSemester || !filterTag) return;
+    if (!searchInput || !filterYear || !filterSemester || !filterTag || !sortBy) return;
+
+    // Collapsible functionality
+    const yearButtons = document.querySelectorAll('button[id^="year-btn-"]');
+    yearButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const button = e.currentTarget as HTMLButtonElement;
+        const yearGroup = button.closest('.subject-year-group');
+        const grid = yearGroup?.querySelector('.subjects-grid') as HTMLElement;
+        const icon = button.querySelector('svg');
+        
+        if (grid && icon) {
+          const isExpanded = button.getAttribute('aria-expanded') === 'true';
+          
+          if (isExpanded) {
+            grid.style.display = 'none';
+            icon.style.transform = 'rotate(-90deg)';
+            button.setAttribute('aria-expanded', 'false');
+          } else {
+            grid.style.display = 'grid';
+            icon.style.transform = 'rotate(0deg)';
+            button.setAttribute('aria-expanded', 'true');
+          }
+        }
+      });
+    });
 
     // Read filters from URL parameters
     function initializeFilters() {
@@ -227,12 +254,45 @@ const uniqueTags = Array.from(allTags).sort();
       if (code) searchInput.value = code;
     }
 
+    function sortSubjects() {
+      const sortValue = sortBy.value;
+      const yearGroups = document.querySelectorAll('.subject-year-group');
+
+      yearGroups.forEach(group => {
+        const grid = group.querySelector('.subjects-grid');
+        if (!grid) return;
+
+        const cards = Array.from(grid.children) as HTMLDivElement[];
+        
+        cards.sort((a, b) => {
+          const aName = a.getAttribute('data-name') || '';
+          const bName = b.getAttribute('data-name') || '';
+          const aCredits = parseFloat(a.getAttribute('data-credits') || '0');
+          const bCredits = parseFloat(b.getAttribute('data-credits') || '0');
+
+          switch (sortValue) {
+            case 'name-desc':
+              return bName.localeCompare(aName);
+            case 'credits-desc':
+              return bCredits - aCredits;
+            case 'credits-asc':
+              return aCredits - bCredits;
+            case 'name-asc':
+            default:
+              return aName.localeCompare(bName);
+          }
+        });
+
+        cards.forEach(card => grid.appendChild(card));
+      });
+    }
+
     function filterSubjects() {
       const searchTerm = searchInput.value.toLowerCase();
       const yearFilter = filterYear.value;
       const semesterFilter = filterSemester.value;
       const tagFilter = filterTag.value;  
-
+      
       const subjectCards = document.querySelectorAll('.subject-card') as NodeListOf<HTMLDivElement>;
       const yearGroups = document.querySelectorAll('.subject-year-group') as NodeListOf<HTMLDivElement>;
       let visibleCount = 0;
@@ -262,8 +322,20 @@ const uniqueTags = Array.from(allTags).sort();
       // Hide/show year groups
       yearGroups.forEach((group) => {
         const visibleCards = group.querySelectorAll('.subject-card:not([style*="display: none"])');
+        const grid = group.querySelector('.subjects-grid') as HTMLElement;
+        const button = group.querySelector('button[id^="year-btn-"]');
+        const icon = group.querySelector('svg');
+        
         if (visibleCards.length > 0) {
           group.style.display = '';
+          
+          // Auto-expand on filter/search if results are found within this group
+          // Only auto-expand if the user has actively filtered or searched
+          if (searchTerm || yearFilter || semesterFilter || tagFilter) {
+             if (grid) grid.style.display = 'grid';
+             if (icon) icon.style.transform = 'rotate(0deg)';
+             if (button) button.setAttribute('aria-expanded', 'true');
+          }
         } else {
           group.style.display = 'none';
         }
@@ -288,17 +360,22 @@ const uniqueTags = Array.from(allTags).sort();
       filterYear.value = '';
       filterSemester.value = '';
       filterTag.value = '';
+      sortBy.value = 'name-asc';
       filterSubjects();
+      sortSubjects();
     }
 
     searchInput.addEventListener('input', filterSubjects);
     filterYear.addEventListener('change', filterSubjects);
     filterSemester.addEventListener('change', filterSubjects);
     filterTag.addEventListener('change', filterSubjects);
+    sortBy.addEventListener('change', sortSubjects);
     clearButton.addEventListener('click', clearFilters);
 
     // Initialize filters from URL and apply them
     initializeFilters();
     filterSubjects();
+    // Initial sort is needed
+    sortSubjects();
   });
 </script>
