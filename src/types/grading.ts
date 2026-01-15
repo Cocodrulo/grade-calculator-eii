@@ -21,13 +21,17 @@ export type ConvocatoriaType = "ordinaria" | "extraordinaria" | "especial";
  * Sub-component of an evaluation component
  * Used for components that are made up of multiple parts
  * e.g., "Práctica" with multiple lab assignments
+ * Now supports recursive nesting - subComponents can have their own subComponents
  */
 export interface SubComponent {
   name: string;
   weight?: number; // For weighted mean (0-1), sum should be 1
   percentage?: number; // For percentage-based sub-components
   minimum?: number; // Minimum grade required (0-10)
+  optional?: boolean; // If true, this component is not required to be filled
   ifFailed?: string; // Formula to apply if any subcomponent fails, e.g. "min(4, grade)"
+  meanType?: MeanType; // How to combine nested sub-components
+  subComponents?: SubComponent[]; // Recursive: subComponents can have their own subComponents
   description?: string;
 }
 
@@ -40,6 +44,7 @@ export interface EvaluationComponent {
   code?: string; // Short code like "FE1", "T", "P"
   percentage: number; // Weight in final grade (0-100)
   minimum?: number; // Minimum grade required to pass (0-10)
+  optional?: boolean; // If true, this component is not required to be filled
   ifFailed?: string; // Formula to apply if any subcomponent fails, e.g. "min(4, grade)"
   meanType?: MeanType; // How to combine sub-components
   subComponents?: SubComponent[];

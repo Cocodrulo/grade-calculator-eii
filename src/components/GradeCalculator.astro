@@ -1,5 +1,6 @@
 ---
-import type { EvaluationComponent } from "../types/grading";
+import type { EvaluationComponent, SubComponent } from "../types/grading";
+import SubComponentInput from "./SubComponentInput.astro";
 
 interface Props {
   components: EvaluationComponent[];
@@ -10,6 +11,14 @@ interface Props {
 
 const { components, passingGrade, description, convocatoriaName } = Astro.props;
 const uniqueId = Math.random().toString(36).substring(7);
+
+// Helper function to recursively generate unique input paths for nested subcomponents
+function generateInputPath(compIndex: number, path: number[]): string {
+  if (path.length === 0) {
+    return `component-${compIndex}`;
+  }
+  return `component-${compIndex}-sub-${path.join("-")}`;
+}
 ---
 
 <div class="bg-white rounded-lg card-shadow-lg p-6 mb-6">
@@ -29,10 +38,15 @@ const uniqueId = Math.random().toString(36).substring(7);
         <div class="border border-border rounded-lg p-4">
           <div class="font-semibold text-lg text-primary mb-3">
             {component.name} ({component.percentage}%)
-            {component.minimum && (
+            {component.minimum !== undefined && component.minimum > 0 && (
               <span class="text-text-muted text-sm font-normal">
                 {" "}
                 - Mínimo: {component.minimum}
+              </span>
+            )}
+            {component.optional && (
+              <span class="text-text-muted text-sm font-normal ml-1">
+                (Opcional)
               </span>
             )}
             {component.ifFailed && (
@@ -45,36 +59,12 @@ const uniqueId = Math.random().toString(36).substring(7);
           {component.subComponents && component.subComponents.length > 0 ? (
             <div class="space-y-3">
               {component.subComponents.map((subComp, subIndex) => (
-                <div>
-                  <label class="block text-sm font-medium text-text-light mb-2">
-                    {subComp.name}
-                    {subComp.weight && (
-                      <span class="text-text-muted text-xs">
-                        {" "}
-                        - Peso: {(subComp.weight * 100).toFixed(0)}%
-                      </span>
-                    )}
-                    {subComp.minimum && (
-                      <span class="text-text-muted text-xs">
-                        {" "}
-                        - Mínimo: {subComp.minimum}
-                      </span>
-                    )}
-                  </label>
-                  <input
-                    type="number"
-                    name={`component-${compIndex}-sub-${subIndex}`}
-                    min="0"
-                    max="10"
-                    step="0.1"
-                    placeholder="Introduce tu nota (0-10)"
-                    class="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
-                    data-component-index={compIndex}
-                    data-sub-index={subIndex}
-                    data-weight={subComp.weight || 0}
-                    data-minimum={subComp.minimum || 0}
-                  />
-                </div>
+                <SubComponentInput
+                  subComp={subComp}
+                  compIndex={compIndex}
+                  path={[subIndex]}
+                  level={0}
+                />
               ))}
             </div>
           ) : (
@@ -84,14 +74,15 @@ const uniqueId = Math.random().toString(36).substring(7);
               </label>
               <input
                 type="number"
-                name={`component-${compIndex}`}
+                name={generateInputPath(compIndex, [])}
                 min="0"
                 max="10"
                 step="0.1"
                 placeholder="Introduce tu nota (0-10)"
                 class="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
-                data-component-index={compIndex}
+                data-path={JSON.stringify([compIndex])}
                 data-minimum={component.minimum || 0}
+                data-optional={component.optional || false}
               />
             </div>
           )}
@@ -123,6 +114,7 @@ const uniqueId = Math.random().toString(36).substring(7);
       percentage: c.percentage,
       minimum: c.minimum,
       ifFailed: c.ifFailed,
+      optional: c.optional,
       meanType: c.meanType,
       subComponents: c.subComponents,
     })),
@@ -189,6 +181,84 @@ const uniqueId = Math.random().toString(36).substring(7);
       }
     }
 
+    // Recursively calculate grade for a subcomponent (which may have nested subcomponents)
+    function calculateSubComponentGrade(subComp, compIndex, path, inputs) {
+      if (!subComp.subComponents || subComp.subComponents.length === 0) {
+        // Leaf node - get input value
+        const pathStr = JSON.stringify([compIndex, ...path]);
+        const input = Array.from(inputs).find(
+          (inp) => inp.dataset.path === pathStr,
+        );
+
+        if (!input) return null;
+
+        const value = parseFloat(input.value);
+        if (isNaN(value) || value === "") {
+          if (subComp.optional) {
+            return { value: 0, failed: false };
+          }
+          return null;
+        }
+
+        return {
+          value,
+          failed: subComp.minimum !== undefined && value < subComp.minimum,
+        };
+      }
+
+      // Has nested subcomponents - recurse
+      // Process nested subcomponents
+      const subValues = [];
+      const subWeights = [];
+      let anySubFailed = false;
+
+      // Reset arrays to be safe and use a robust loop
+      subValues.length = 0;
+      subWeights.length = 0;
+      anySubFailed = false; // Reset
+
+      for (
+        let nestedIdx = 0;
+        nestedIdx < subComp.subComponents.length;
+        nestedIdx++
+      ) {
+        const nestedSub = subComp.subComponents[nestedIdx];
+        const result = calculateSubComponentGrade(
+          nestedSub,
+          compIndex,
+          [...path, nestedIdx],
+          inputs,
+        );
+
+        if (result === null) return null; // A required sub-part is missing
+
+        subValues.push(result.value);
+        if (nestedSub.weight) {
+          subWeights.push(nestedSub.weight);
+        }
+        if (result.failed) {
+          anySubFailed = true;
+        }
+      }
+
+      // Calculate mean of nested subcomponents
+      let grade = calculateMean(
+        subValues,
+        subWeights.length === subValues.length ? subWeights : null,
+        subComp.meanType,
+      );
+
+      // Apply ifFailed formula if any nested subcomponent failed
+      if (anySubFailed && subComp.ifFailed) {
+        grade = evaluateFormula(subComp.ifFailed, grade);
+      }
+
+      // Check if this subcomponent itself fails its minimum
+      const failed = subComp.minimum !== undefined && grade < subComp.minimum;
+
+      return { value: grade, failed };
+    }
+
     function calculateGrade() {
       const inputs = form.querySelectorAll('input[type="number"]');
       let totalGrade = 0;
@@ -200,45 +270,75 @@ const uniqueId = Math.random().toString(36).substring(7);
       // Process each component
       components.forEach((component, compIndex) => {
         if (component.subComponents && component.subComponents.length > 0) {
-          // Component with subcomponents
+          // Component with subcomponents - use recursive calculation
           const subValues = [];
           const subWeights = [];
           let anySubFailed = false;
+          let missingRequiredSub = false;
 
-          component.subComponents.forEach((subComp, subIndex) => {
-            const input = form.querySelector(
-              `input[name="component-${compIndex}-sub-${subIndex}"]`,
+          for (
+            let subIndex = 0;
+            subIndex < component.subComponents.length;
+            subIndex++
+          ) {
+            const subComp = component.subComponents[subIndex];
+            const result = calculateSubComponentGrade(
+              subComp,
+              compIndex,
+              [subIndex],
+              inputs,
             );
-            if (!input) return;
 
-            const value = parseFloat(input.value);
-            if (isNaN(value) || value === "") {
-              hasAllGrades = false;
-              return;
+            if (result === null) {
+              missingRequiredSub = true;
+              break;
             }
 
-            subValues.push(value);
+            subValues.push(result.value);
             if (subComp.weight) {
               subWeights.push(subComp.weight);
             }
 
-            // Check if this subcomponent failed its minimum
-            if (subComp.minimum && value < subComp.minimum) {
+            // Check if this subcomponent failed its minimum OR if nested subcomponents failed
+            if (result.failed) {
               anySubFailed = true;
             }
-          });
+            // Additionally check if the subcomponent's calculated value is below its minimum
+            if (
+              subComp.minimum !== undefined &&
+              result.value < subComp.minimum
+            ) {
+              anySubFailed = true;
+            }
+          }
 
-          if (!hasAllGrades) return;
+          if (missingRequiredSub) {
+            if (component.optional) {
+              // Treat as 0, don't fail calculation
+              // We continue to render details as 0
+              // But we need to ensure we don't try to calculate mean with partial data if we broke early?
+              // If we broke early, subValues is incomplete.
+              // We'll set subValues to produce 0.
+              // Actually, if missing, we just skip calculation and set componentGrade = 0.
+            } else {
+              hasAllGrades = false;
+              return;
+            }
+          }
 
-          // Calculate mean of subcomponents
-          let componentGrade = calculateMean(
-            subValues,
-            subWeights.length === subValues.length ? subWeights : null,
-            component.meanType,
-          );
+          // Calculate mean of top-level subcomponents
+          let componentGrade = 0;
+
+          if (!missingRequiredSub) {
+            componentGrade = calculateMean(
+              subValues,
+              subWeights.length === subValues.length ? subWeights : null,
+              component.meanType,
+            );
+          }
 
           // Apply ifFailed formula if any subcomponent failed
-          if (anySubFailed && component.ifFailed) {
+          if (anySubFailed && component.ifFailed && !missingRequiredSub) {
             const originalGrade = componentGrade;
             componentGrade = evaluateFormula(
               component.ifFailed,
@@ -260,45 +360,78 @@ const uniqueId = Math.random().toString(36).substring(7);
           }
 
           // Check if component meets its minimum (after ifFailed)
-          if (component.minimum && componentGrade < component.minimum) {
-            meetsMinimums = false;
-            failedComponents.push({
-              name: component.name,
-              minimum: component.minimum,
-              value: componentGrade,
-            });
+          // Only check if we actually calculated it (not missing required sub)
+          // OR if it's optional and we defaulted to 0?
+          // If optional and missing, we have 0. Minimum check?
+          // Same logic as simple component: if empty (missingRequiredSub) and optional, we ignore minimum failure.
+          if (!missingRequiredSub || !component.optional) {
+            if (
+              component.minimum !== undefined &&
+              componentGrade < component.minimum
+            ) {
+              meetsMinimums = false;
+              failedComponents.push({
+                name: component.name,
+                minimum: component.minimum,
+                value: componentGrade,
+              });
+            }
           }
 
           totalGrade += (componentGrade * component.percentage) / 100;
         } else {
           // Simple component without subcomponents
-          const input = form.querySelector(
-            `input[name="component-${compIndex}"]`,
+          const pathStr = JSON.stringify([compIndex]);
+          const input = Array.from(inputs).find(
+            (inp) => inp.dataset.path === pathStr,
           );
+
           if (!input) return;
 
           const value = parseFloat(input.value);
+          let finalValue = value;
+
           if (isNaN(value) || value === "") {
-            hasAllGrades = false;
-            return;
+            if (component.optional) {
+              finalValue = 0;
+            } else {
+              hasAllGrades = false;
+              return;
+            }
           }
 
           componentDetails.push({
             name: component.name,
-            finalGrade: value,
+            finalGrade: finalValue,
             ifFailedApplied: false,
           });
 
-          if (component.minimum && value < component.minimum) {
-            meetsMinimums = false;
-            failedComponents.push({
-              name: component.name,
-              minimum: component.minimum,
-              value: value,
-            });
+          if (
+            component.minimum !== undefined &&
+            finalValue < component.minimum
+          ) {
+            // Only fail minimum if provided or if it matters?
+            // If optional is not provided (0), usually we don't say "you failed minimum".
+            // Unless minimum is 0?
+            // If I have an optional exam, min 4. If I don't take it (0), do I fail the subject? No.
+            // So if optional and not provided (value is effectively 0 came from missing input), we shouldn't fail.
+            // logic: if user typed 0 explicitly, that's different from empty.
+            // But here we set finalValue = 0 if empty.
+            // We can check input.value === "" to separate "empty" from "0".
+            const isEmpty = input.value === "";
+            if (!isEmpty || !component.optional) {
+              if (finalValue < component.minimum) {
+                meetsMinimums = false;
+                failedComponents.push({
+                  name: component.name,
+                  minimum: component.minimum,
+                  value: finalValue,
+                });
+              }
+            }
           }
 
-          totalGrade += (value * component.percentage) / 100;
+          totalGrade += (finalValue * component.percentage) / 100;
         }
       });
 

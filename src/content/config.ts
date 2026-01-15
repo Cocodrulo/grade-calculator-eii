@@ -1,6 +1,23 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
+// Define a recursive schema for sub-components using z.lazy()
+const subComponentSchema: any = z.lazy(() =>
+  z.object({
+    name: z.string(),
+    weight: z.number().min(0).max(1).optional(),
+    percentage: z.number().min(0).max(100).optional(),
+    minimum: z.number().min(0).max(10).optional(),
+    optional: z.boolean().optional(),
+    ifFailed: z.string().optional(),
+    meanType: z
+      .enum(["arithmetic", "geometric", "weighted", "minimum", "maximum"])
+      .optional(),
+    subComponents: z.array(subComponentSchema).optional(),
+    description: z.string().optional(),
+  }),
+);
+
 const subjectsCollection = defineCollection({
   loader: glob({ pattern: "**/*.mdx", base: "./src/content/subjects" }),
   schema: z.object({
@@ -22,6 +39,7 @@ const subjectsCollection = defineCollection({
             code: z.string().optional(),
             percentage: z.number().min(0).max(100),
             minimum: z.number().min(0).max(10).optional(),
+            optional: z.boolean().optional(),
             ifFailed: z.string().optional(),
             meanType: z
               .enum([
@@ -32,18 +50,7 @@ const subjectsCollection = defineCollection({
                 "maximum",
               ])
               .optional(),
-            subComponents: z
-              .array(
-                z.object({
-                  name: z.string(),
-                  weight: z.number().min(0).max(1).optional(),
-                  percentage: z.number().min(0).max(100).optional(),
-                  minimum: z.number().min(0).max(10).optional(),
-                  ifFailed: z.string().optional(),
-                  description: z.string().optional(),
-                }),
-              )
-              .optional(),
+            subComponents: z.array(subComponentSchema).optional(),
             description: z.string().optional(),
           }),
         ),
@@ -69,6 +76,7 @@ const subjectsCollection = defineCollection({
             code: z.string().optional(),
             percentage: z.number().min(0).max(100),
             minimum: z.number().min(0).max(10).optional(),
+            optional: z.boolean().optional(),
             ifFailed: z.string().optional(),
             meanType: z
               .enum([
@@ -79,18 +87,7 @@ const subjectsCollection = defineCollection({
                 "maximum",
               ])
               .optional(),
-            subComponents: z
-              .array(
-                z.object({
-                  name: z.string(),
-                  weight: z.number().min(0).max(1).optional(),
-                  percentage: z.number().min(0).max(100).optional(),
-                  minimum: z.number().min(0).max(10).optional(),
-                  ifFailed: z.string().optional(),
-                  description: z.string().optional(),
-                }),
-              )
-              .optional(),
+            subComponents: z.array(subComponentSchema).optional(),
             description: z.string().optional(),
           }),
         ),
@@ -116,6 +113,7 @@ const subjectsCollection = defineCollection({
             code: z.string().optional(),
             percentage: z.number().min(0).max(100),
             minimum: z.number().min(0).max(10).optional(),
+            optional: z.boolean().optional(),
             ifFailed: z.string().optional(),
             meanType: z
               .enum([
@@ -133,6 +131,7 @@ const subjectsCollection = defineCollection({
                   weight: z.number().min(0).max(1).optional(),
                   percentage: z.number().min(0).max(100).optional(),
                   minimum: z.number().min(0).max(10).optional(),
+                  optional: z.boolean().optional(),
                   ifFailed: z.string().optional(),
                   description: z.string().optional(),
                 }),

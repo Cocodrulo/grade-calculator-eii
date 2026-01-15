@@ -1,0 +1,102 @@
+---
+import type { SubComponent } from "../types/grading";
+
+interface Props {
+  subComp: SubComponent;
+  compIndex: number;
+  path: number[];
+  level?: number;
+}
+
+const { subComp, compIndex, path, level = 0 } = Astro.props;
+
+// Helper function to generate unique input paths
+function generateInputPath(compIndex: number, path: number[]): string {
+  if (path.length === 0) {
+    return `component-${compIndex}`;
+  }
+  return `component-${compIndex}-sub-${path.join("-")}`;
+}
+
+const hasNestedSubs = subComp.subComponents && subComp.subComponents.length > 0;
+const inputName = generateInputPath(compIndex, path);
+const indent = level * 16;
+const marginLeft = indent > 0 ? Math.min(indent, 16) : 0;
+const inlineStyle = indent > 16 ? `margin-left: ${indent}px` : "";
+---
+
+<div class={`ml-${marginLeft}`} style={inlineStyle}>
+  {
+    !hasNestedSubs ? (
+      <div class="mb-3">
+        <label class="block text-sm font-medium text-text-light mb-2">
+          {subComp.name}
+          {subComp.weight && (
+            <span class="text-text-muted text-xs">
+              {" "}
+              - Peso: {(subComp.weight * 100).toFixed(0)}%
+            </span>
+          )}
+          {subComp.minimum !== undefined && subComp.minimum > 0 && (
+            <span class="text-text-muted text-xs">
+              {" "}
+              - Mínimo: {subComp.minimum}
+            </span>
+          )}
+          {subComp.optional && (
+            <span class="text-text-muted text-xs ml-1">(Opcional)</span>
+          )}
+        </label>
+        <input
+          type="number"
+          name={inputName}
+          min="0"
+          max="10"
+          step="0.1"
+          placeholder="Introduce tu nota (0-10)"
+          class="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+          data-path={JSON.stringify([compIndex, ...path])}
+          data-weight={subComp.weight || 0}
+          data-minimum={subComp.minimum || 0}
+          data-optional={subComp.optional || false}
+        />
+      </div>
+    ) : (
+      <div class="mb-4 border-l-2 border-secondary pl-4">
+        <div class="font-medium text-text mb-2">
+          {subComp.name}
+          {subComp.weight && (
+            <span class="text-text-muted text-xs">
+              {" "}
+              - Peso: {(subComp.weight * 100).toFixed(0)}%
+            </span>
+          )}
+          {subComp.minimum !== undefined && subComp.minimum > 0 && (
+            <span class="text-text-muted text-xs">
+              {" "}
+              - Mínimo: {subComp.minimum}
+            </span>
+          )}
+          {subComp.optional && (
+            <span class="text-text-muted text-xs ml-1">(Opcional)</span>
+          )}
+          {subComp.ifFailed && (
+            <span class="text-blue-600 text-xs font-normal block mt-1">
+              ℹ️ Si falla: {subComp.ifFailed}
+            </span>
+          )}
+        </div>
+        <div class="space-y-2">
+          {subComp.subComponents!.map((nestedSub, nestedIdx) => (
+            <Astro.self
+              subComp={nestedSub}
+              compIndex={compIndex}
+              path={[...path, nestedIdx]}
+              level={level + 1}
+            />
+          ))}
+        </div>
+      </div>
+    )
+  }
+</div>
