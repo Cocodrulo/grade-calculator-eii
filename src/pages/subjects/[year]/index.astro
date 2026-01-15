@@ -1,0 +1,24 @@
+---
+export async function getStaticPaths() {
+  const years = ['first-year', 'second-year', 'third-year', 'fourth-year'];
+  
+  const paths = [];
+  for (const year of years) {
+    paths.push({ params: { year } });
+  }
+  return paths;
+}
+
+const { year } = Astro.params;
+
+const yearMap: Record<string, string> = {
+  'first-year': '1',
+  'second-year': '2',
+  'third-year': '3',
+  'fourth-year': '4'
+};
+
+const targetYear = yearMap[year];
+
+return Astro.redirect(`/subjects?year=${targetYear}`, 301);
+---
