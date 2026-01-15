@@ -1,0 +1,33 @@
+---
+export async function getStaticPaths() {
+  const years = ['first-year', 'second-year', 'third-year', 'fourth-year'];
+  const semesters = ['first-semester', 'second-semester'];
+  
+  const paths = [];
+  for (const year of years) {
+    for (const semester of semesters) {
+      paths.push({ params: { year, semester } });
+    }
+  }
+  return paths;
+}
+
+const { year, semester } = Astro.params;
+
+const yearMap: Record<string, string> = {
+  'first-year': '1',
+  'second-year': '2',
+  'third-year': '3',
+  'fourth-year': '4'
+};
+
+const semesterMap: Record<string, string> = {
+  'first-semester': '1',
+  'second-semester': '2'
+};
+
+const targetYear = yearMap[year];
+const targetSemester = semesterMap[semester];
+
+return Astro.redirect(`/subjects?year=${targetYear}&semester=${targetSemester}`, 301);
+---

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Calculator Body -->
+  <rect x="64" y="32" width="384" height="448" rx="64" fill="#3E2723" />
+  
+  <!-- Screen Area -->
+  <rect x="112" y="80" width="288" height="120" rx="24" fill="#EFEBE9" />
+  <!-- Screen Text -->
+  <text x="360" y="165" font-family="monospace" font-weight="bold" font-size="96" fill="#3E2723" text-anchor="end">4.0</text>
+  
+  <!-- Buttons Row 1 -->
+  <circle cx="152" cy="270" r="40" fill="#D7CCC8" />
+  <circle cx="256" cy="270" r="40" fill="#D7CCC8" />
+  <circle cx="360" cy="270" r="40" fill="#FFA726" />
+  
+  <!-- Buttons Row 2 -->
+  <circle cx="152" cy="380" r="40" fill="#D7CCC8" />
+  <circle cx="256" cy="380" r="40" fill="#D7CCC8" />
+  <circle cx="360" cy="380" r="40" fill="#FFA726" />
+</svg>

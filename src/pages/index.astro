@@ -1,0 +1,95 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SubjectCard from '@/components/SubjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const allSubjects = await getCollection('subjects');
+const featuredSubjects = allSubjects.slice(0, 3);
+---
+
+<BaseLayout title="Calculadora de Notas - Grado en Ingeniería Informática (ULPGC)">
+  <div class="bg-linear-to-br from-primary-light via-secondary to-primary-dark text-text-inverse py-20">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-5xl font-bold mb-6">
+          Calculadora de Notas
+        </h1>
+        <p class="text-xl mb-4 text-cream-100">
+          Grado en Ingeniería Informática - ULPGC
+        </p>
+        <p class="text-lg text-cream-200 max-w-2xl mx-auto">
+          Calcula fácilmente la nota final de tus asignaturas según los criterios de evaluación específicos de cada una.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mx-auto px-4 py-12">
+    <div class="max-w-6xl mx-auto">
+      <!-- Características -->
+      <div class="grid md:grid-cols-3 gap-8 mb-16">
+        <div class="bg-white rounded-lg card-shadow p-6 text-center">
+          <div class="text-4xl mb-4">📊</div>
+          <h3 class="text-xl font-semibold text-primary mb-2">Cálculo Preciso</h3>
+          <p class="text-text-light">
+            Cada asignatura tiene su propio sistema de evaluación con ponderaciones específicas
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-lg card-shadow p-6 text-center">
+          <div class="text-4xl mb-4">✅</div>
+          <h3 class="text-xl font-semibold text-primary mb-2">Requisitos Mínimos</h3>
+          <p class="text-text-light">
+            Verifica automáticamente si cumples con las notas mínimas requeridas
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-lg card-shadow p-6 text-center">
+          <div class="text-4xl mb-4">📚</div>
+          <h3 class="text-xl font-semibold text-primary mb-2">Información Completa</h3>
+          <p class="text-text-light">
+            Accede a la información de cada asignatura y sus guías docentes
+          </p>
+        </div>
+      </div>
+
+      <!-- Asignaturas destacadas -->
+      <div class="mb-12">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-3xl font-bold text-primary">Asignaturas</h2>
+          <a 
+            href="/subjects" 
+            class="text-secondary hover:text-secondary-dark font-medium flex items-center gap-2"
+          >
+            Ver todas →
+          </a>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+          {featuredSubjects.map((subject) => (
+            <SubjectCard
+              name={subject.data.name}
+              code={subject.data.code}
+              credits={subject.data.credits}
+              year={subject.data.year}
+              semester={subject.data.semester}
+              id={subject.id}
+              teachingGuide={subject.data.teachingGuide}
+            />
+          ))}
+        </div>
+      </div>
+
+      <!--  usar -->
+      <div class="bg-background-alt rounded-lg p-8 border-l-4 border-secondary">
+        <h2 class="text-2xl font-bold text-primary mb-4">¿Cómo usar la calculadora?</h2>
+        <ol class="list-decimal list-inside space-y-3 text-text-light">
+          <li class="font-medium">Navega a la página de la asignatura que quieres calcular</li>
+          <li class="font-medium">Introduce tus notas en cada componente de evaluación</li>
+          <li class="font-medium">La calculadora mostrará automáticamente tu nota final</li>
+          <li class="font-medium">Verifica si cumples con los requisitos mínimos para aprobar</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
