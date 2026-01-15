@@ -1,21 +1,24 @@
 ---
 name: "Redes de Computadores"
-code: "XXXXX"
+code: "40977"
 year: 3
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40452"
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40977"
 tags: []
 gradeCalculation:
-    components:
-        - name: "Evaluación Continua"
-          percentage: 40
-          minimum: 5
-        - name: "Examen Final"
-          percentage: 60
-          minimum: 5
-    passingGrade: 5
-    description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  components:
+    - name: "Examen (E)"
+      percentage: 60
+      minimum: 5
+    - name: "Trabajos (T)"
+      percentage: 30
+      minimum: 0
+    - name: "Participación (P)"
+      percentage: 10
+      minimum: 0
+  passingGrade: 5
+  description: "Examen (60%, min 5), Trabajos (30%), Part. (10%). Si Examen < 5, suspenso."
 ---
 
 # Redes de Computadores
@@ -24,8 +27,45 @@ Información de la asignatura Redes de Computadores.
 
 ## Contenidos
 
-(Pendiente de rellenar con información del proyecto docente)
+### Tema 1: Introducción a las Redes de Computadores
+
+- Conceptos básicos y arquitectura de protocolos
+- Modelos de referencia OSI y TCP/IP
+
+### Tema 2: Nivel de Aplicación
+
+- Protocolos de aplicación (HTTP, DNS, SMTP)
+- Programación de sockets
+
+### Tema 3: Nivel de Transporte
+
+- Servicios de transporte
+- Protocolos UDP y TCP
+- Control de congestión
+
+### Tema 4: Nivel de Red
+
+- Direccionamiento IP y encaminamiento
+- Algoritmos de enrutamiento
+
+### Tema 5: Nivel de Enlace
+
+- Control de errores y flujo
+- Protocolos de acceso al medio (MAC)
+- Redes de área local (Ethernet, WiFi)
 
 ## Evaluación
 
-Consulta la guía docente oficial para más detalles.
+### Sistema de Evaluación
+
+- **Examen (E) (60%)**: Prueba escrita de teoría y problemas. Requisito: Mínimo 5.0.
+- **Trabajos (T) (30%)**: Entrega de prácticas y trabajos de curso. Requisito: Entrega obligatoria.
+- **Participación (P) (10%)**: Asistencia y participación activa en clase.
+
+### Calificación Final
+
+`NF = 0.6 * E + 0.3 * T + 0.1 * P`
+Es obligatorio obtener E >= 5.0 para hacer media.
+Si E < 5.0, la nota final será la del examen.
+
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40977).

@@ -1,21 +1,27 @@
 ---
 name: "Periféricos e Interfaces"
-code: "XXXXX"
+code: "40965"
 year: 2
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40452"
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40965"
 tags: ["hardware"]
 gradeCalculation:
-    components:
-        - name: "Evaluación Continua"
-          percentage: 40
-          minimum: 5
-        - name: "Examen Final"
-          percentage: 60
-          minimum: 5
-    passingGrade: 5
-    description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  components:
+    - name: "Ejercicios Autoevaluación"
+      percentage: 10
+      minimum: 0
+    - name: "Examen Teórico"
+      percentage: 40
+      minimum: 4
+    - name: "Examen Práctico"
+      percentage: 30
+      minimum: 5
+    - name: "Trabajos Prácticos"
+      percentage: 20
+      minimum: 5
+  passingGrade: 5
+  description: "Sistema complejo: 10% EA, 40% ET (min 4), 30% EP (min 5), 20% TP (min 5)."
 ---
 
 # Periféricos e Interfaces
@@ -24,8 +30,47 @@ Información de la asignatura Periféricos e Interfaces.
 
 ## Contenidos
 
-(Pendiente de rellenar con información del proyecto docente)
+### Tema 1: Arquitectura del sistema de E/S
+
+- Componentes básicos
+- Interfaz de dispositivos
+- Operaciones de E/S
+
+### Tema 2: Mecanismos de Sincronización
+
+- Sincronización por consulta de estado
+- Sincronización por interrupciones
+
+### Tema 3: Métodos de Transferencia
+
+- Transferencias por programa
+- DMA (Acceso Directo a Memoria)
+- Procesadores de E/S
+
+### Tema 4: Subsistema de E/S y SO
+
+- Controladores de dispositivos
+- Gestión de interrupciones
+- Buffering y caching
 
 ## Evaluación
 
-Consulta la guía docente oficial para más detalles.
+### Sistema de Evaluación
+
+- **Ejercicios Autoevaluación (10%)**: Cuestionarios semanales.
+- **Examen Teórico (40%)**: Prueba escrita de contenidos teóricos. Mínimo 4.0.
+- **Examen Práctico (30%)**: Prueba presencial de contenidos prácticos. Mínimo 5.0.
+- **Trabajos Prácticos (20%)**: Entregas de laboratorio. Mínimo 5.0.
+
+### Requisitos
+
+- Nota mínima de 4.0 en Examen Teórico (ET).
+- Nota mínima de 5.0 en Examen Práctico (EP).
+- Nota mínima de 5.0 en Trabajos Prácticos (TP).
+- Nota Final >= 5.0.
+
+### Calificación Final
+
+`NF = 0.10*EA + 0.40*ET + 0.30*EP + 0.20*TP`
+
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40964).

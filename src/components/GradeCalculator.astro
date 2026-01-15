@@ -17,39 +17,50 @@ const uniqueId = Math.random().toString(36).substring(7);
 
 <div class="bg-white rounded-lg card-shadow-lg p-6 mb-6">
   <h3 class="text-2xl font-semibold text-primary mb-4">Calcular Nota Final</h3>
-  
-  {description && (
-    <div class="bg-background-alt border-l-4 border-secondary p-4 mb-6">
-      <p class="text-sm text-text-light">{description}</p>
-    </div>
-  )}
+
+  {
+    description && (
+      <div class="bg-background-alt border-l-4 border-secondary p-4 mb-6">
+        <p class="text-sm text-text-light">{description}</p>
+      </div>
+    )
+  }
 
   <form id={`calculator-${uniqueId}`} class="space-y-4">
-    {components.map((component, index) => (
-      <div>
-        <label class="block text-sm font-medium text-text-light mb-2">
-          {component.name} ({component.percentage}%)
-          {component.minimum && <span class="text-text-muted text-xs"> - Mínimo: {component.minimum}</span>}
-        </label>
-        <input
-          type="number"
-          name={`component-${index}`}
-          min="0"
-          max="10"
-          step="0.1"
-          placeholder="Introduce tu nota (0-10)"
-          class="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
-          data-percentage={component.percentage}
-          data-min={component.minimum || 0}
-        />
-      </div>
-    ))}
+    {
+      components.map((component, index) => (
+        <div>
+          <label class="block text-sm font-medium text-text-light mb-2">
+            {component.name} ({component.percentage}%)
+            {component.minimum && (
+              <span class="text-text-muted text-xs">
+                {" "}
+                - Mínimo: {component.minimum}
+              </span>
+            )}
+          </label>
+          <input
+            type="number"
+            name={`component-${index}`}
+            min="0"
+            max="10"
+            step="0.1"
+            placeholder="Introduce tu nota (0-10)"
+            class="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+            data-percentage={component.percentage}
+            data-min={component.minimum || 0}
+          />
+        </div>
+      ))
+    }
 
     <div class="mt-6 pt-6 border-t border-border">
       <div class="bg-background-alt rounded-lg p-4">
         <div class="flex justify-between items-center mb-2">
           <span class="text-lg font-semibold text-primary">Nota Final:</span>
-          <span id={`result-${uniqueId}`} class="text-3xl font-bold text-text">-</span>
+          <span id={`result-${uniqueId}`} class="text-3xl font-bold text-text"
+            >-</span
+          >
         </div>
         <div id={`status-${uniqueId}`} class="text-center mt-2"></div>
       </div>
@@ -57,76 +68,78 @@ const uniqueId = Math.random().toString(36).substring(7);
   </form>
 </div>
 
-<script define:vars={{ uniqueId, passingGrade }}>
-document.addEventListener('astro:page-load', () => {
-  const form = document.getElementById(`calculator-${uniqueId}`);
-  const result = document.getElementById(`result-${uniqueId}`);
-  const status = document.getElementById(`status-${uniqueId}`);
-  
-  if (!form || !result || !status) return;
-  
-  function calculateGrade() {
-    const inputs = form.querySelectorAll('input[type="number"]');
-    let totalGrade = 0;
-    let hasAllGrades = true;
-    let meetsMinimums = true;
-    let failedComponents = [];
-    
-    inputs.forEach((input) => {
-      const value = parseFloat(input.value);
-      const percentage = parseFloat(input.dataset.percentage);
-      const minimum = parseFloat(input.dataset.min);
-      
-      if (isNaN(value) || value === '') {
-        hasAllGrades = false;
-      } else {
-        totalGrade += (value * percentage) / 100;
-        
-        if (minimum && value < minimum) {
-          meetsMinimums = false;
-          failedComponents.push({
-            name: input.previousElementSibling.textContent.split('(')[0].trim(),
-            minimum: minimum,
-            value: value
-          });
+<script define:vars={{ uniqueId, passingGrade }} is:inline>
+  document.addEventListener("astro:page-load", () => {
+    const form = document.getElementById(`calculator-${uniqueId}`);
+    const result = document.getElementById(`result-${uniqueId}`);
+    const status = document.getElementById(`status-${uniqueId}`);
+
+    if (!form || !result || !status) return;
+
+    function calculateGrade() {
+      const inputs = form.querySelectorAll('input[type="number"]');
+      let totalGrade = 0;
+      let hasAllGrades = true;
+      let meetsMinimums = true;
+      let failedComponents = [];
+
+      inputs.forEach((input) => {
+        const value = parseFloat(input.value);
+        const percentage = parseFloat(input.dataset.percentage);
+        const minimum = parseFloat(input.dataset.min);
+
+        if (isNaN(value) || value === "") {
+          hasAllGrades = false;
+        } else {
+          totalGrade += (value * percentage) / 100;
+
+          if (minimum && value < minimum) {
+            meetsMinimums = false;
+            failedComponents.push({
+              name: input.previousElementSibling.textContent
+                .split("(")[0]
+                .trim(),
+              minimum: minimum,
+              value: value,
+            });
+          }
         }
+      });
+
+      if (!hasAllGrades) {
+        result.textContent = "-";
+        status.innerHTML = "";
+        return;
       }
-    });
-    
-    if (!hasAllGrades) {
-      result.textContent = '-';
-      status.innerHTML = '';
-      return;
-    }
-    
-    result.textContent = totalGrade.toFixed(2);
-    
-    let statusHTML = '';
-    const passed = totalGrade >= passingGrade && meetsMinimums;
-    
-    if (passed) {
-      statusHTML = `<div class="bg-green-100 text-green-800 px-4 py-2 rounded-lg font-semibold">
+
+      result.textContent = totalGrade.toFixed(2);
+
+      let statusHTML = "";
+      const passed = totalGrade >= passingGrade && meetsMinimums;
+
+      if (passed) {
+        statusHTML = `<div class="bg-green-100 text-green-800 px-4 py-2 rounded-lg font-semibold">
         ✅ APROBADO
       </div>`;
-    } else {
-      statusHTML = `<div class="bg-red-100 text-red-800 px-4 py-2 rounded-lg">
+      } else {
+        statusHTML = `<div class="bg-red-100 text-red-800 px-4 py-2 rounded-lg">
         <div class="font-semibold">❌ SUSPENSO</div>`;
-      
-      if (!meetsMinimums) {
-        statusHTML += `<div class="text-sm mt-2">No alcanzas la nota mínima en:</div>`;
-        failedComponents.forEach(comp => {
-          statusHTML += `<div class="text-xs mt-1">• ${comp.name}: ${comp.value} (mínimo: ${comp.minimum})</div>`;
-        });
-      } else if (totalGrade < passingGrade) {
-        statusHTML += `<div class="text-sm mt-1">Nota mínima requerida: ${passingGrade}</div>`;
+
+        if (!meetsMinimums) {
+          statusHTML += `<div class="text-sm mt-2">No alcanzas la nota mínima en:</div>`;
+          failedComponents.forEach((comp) => {
+            statusHTML += `<div class="text-xs mt-1">• ${comp.name}: ${comp.value} (mínimo: ${comp.minimum})</div>`;
+          });
+        } else if (totalGrade < passingGrade) {
+          statusHTML += `<div class="text-sm mt-1">Nota mínima requerida: ${passingGrade}</div>`;
+        }
+
+        statusHTML += `</div>`;
       }
-      
-      statusHTML += `</div>`;
+
+      status.innerHTML = statusHTML;
     }
-    
-    status.innerHTML = statusHTML;
-  }
-  
-  form.addEventListener('input', calculateGrade);
-});
+
+    form.addEventListener("input", calculateGrade);
+  });
 </script>

@@ -1,21 +1,24 @@
 ---
 name: "Métodos Estadísticos"
-code: "XXXXX"
+code: "40961"
 year: 2
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40452"
-tags: ["math","software"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40961"
+tags: ["math", "software"]
 gradeCalculation:
-    components:
-        - name: "Evaluación Continua"
-          percentage: 40
-          minimum: 5
-        - name: "Examen Final"
-          percentage: 60
-          minimum: 5
-    passingGrade: 5
-    description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+  components:
+    - name: "Examen Parcial 1"
+      percentage: 40
+      minimum: 0
+    - name: "Examen Parcial 2"
+      percentage: 40
+      minimum: 0
+    - name: "Proyecto"
+      percentage: 20
+      minimum: 5
+  passingGrade: 5
+  description: "Dos exámenes parciales (40% cada uno) y un Proyecto en R (20%). Mínimo de 5.0 en el Proyecto."
 ---
 
 # Métodos Estadísticos
@@ -24,8 +27,51 @@ Información de la asignatura Métodos Estadísticos.
 
 ## Contenidos
 
-(Pendiente de rellenar con información del proyecto docente)
+### Tema 1: Estadística Descriptiva
+
+- Tipos de variables y escalas de medida
+- Distribuciones de frecuencias
+- Medidas características de una distribución unidimensional
+- Estadística descriptiva bidimensional
+
+### Tema 2: Probabilidad
+
+- Espacio muestral y sucesos
+- Axiomática de Kolmogorov
+- Probabilidad condicionada e independencia
+- Teorema de Bayes
+
+### Tema 3: Variables Aleatorias
+
+- Variables aleatorias discretas y continuas
+- Funciones de masa y densidad
+- Esperanza y varianza
+- Distribuciones notables (Binomial, Poisson, Normal, etc.)
+
+### Tema 4: Inferencia Estadística
+
+- Muestreo y distribuciones muestrales
+- Estimación puntual y por intervalos
+- Contraste de hipótesis paramétricos
+
+### Tema 5: Modelos de Regresión
+
+- Regresión lineal simple
+- Correlación
+- Análisis de la varianza (ANOVA)
 
 ## Evaluación
 
-Consulta la guía docente oficial para más detalles.
+### Sistema de Evaluación
+
+- **Examen Parcial 1 (40%)**: Prueba escrita sobre la primera parte de la asignatura.
+- **Examen Parcial 2 (40%)**: Prueba escrita sobre la segunda parte de la asignatura.
+- **Proyecto de Curso (20%)**: Trabajo práctico realizado en R. Se puntúa de 0 a 10.
+- **Requisito**: Es necesario obtener una nota mínima de 5 sobre 10 en el Proyecto (PR) para aprobar.
+
+### Calificación Final
+
+La nota final (NF) se calcula como: `NF = 0.4 * E1 + 0.4 * E2 + 0.2 * PR`.
+Si PR < 5, la nota final será el mínimo entre la calculada y 4.0.
+
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40964).

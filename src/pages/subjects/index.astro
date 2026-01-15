@@ -1,34 +1,43 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import SubjectCard from '../../components/SubjectCard.astro';
-import { getCollection } from 'astro:content';
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SubjectCard from "@/components/SubjectCard.astro";
+import { getCollection } from "astro:content";
 
-const allSubjects = await getCollection('subjects');
+const allSubjects = await getCollection("subjects");
 
-// Agrupar asignaturas por curso
-const subjectsByYear = allSubjects.reduce((acc, subject) => {
-  const year = subject.data.year;
-  if (!acc[year]) {
-    acc[year] = [];
-  }
-  acc[year].push(subject);
-  return acc;
-}, {} as Record<number, typeof allSubjects>);
+// Agrupar asignaturas por curso y luego por semestre
+const subjectsByYearAndSemester = allSubjects.reduce(
+  (acc, subject) => {
+    const year = subject.data.year;
+    const semester = subject.data.semester as 1 | 2;
 
-// Ordenar asignaturas dentro de cada curso por semestre
-Object.keys(subjectsByYear).forEach(year => {
-  subjectsByYear[Number(year)].sort((a, b) => a.data.semester - b.data.semester);
-});
+    if (!acc[year]) {
+      acc[year] = { 1: [], 2: [], 3: [] };
+    }
+
+    if (acc[year][semester]) {
+      acc[year][semester].push(subject);
+    }
+
+    return acc;
+  },
+  {} as Record<
+    number,
+    { 1: typeof allSubjects; 2: typeof allSubjects; 3: typeof allSubjects }
+  >,
+);
 
 // Obtener todos los tags únicos
 const allTags = new Set<string>();
-allSubjects.forEach(subject => {
-  subject.data.tags.forEach(tag => allTags.add(tag));
+allSubjects.forEach((subject) => {
+  subject.data.tags.forEach((tag) => allTags.add(tag));
 });
 const uniqueTags = Array.from(allTags).sort();
 ---
 
-<BaseLayout title="Asignaturas | Calculadora de Notas - Grado en Ingeniería Informática (ULPGC)">
+<BaseLayout
+  title="Asignaturas | Calculadora de Notas - Grado en Ingeniería Informática (ULPGC)"
+>
   <div class="bg-background-dark text-text-inverse py-4">
     <div class="container mx-auto px-4">
       <h1 class="text-4xl font-bold mb-4">Asignaturas</h1>
@@ -43,7 +52,10 @@ const uniqueTags = Array.from(allTags).sort();
       <!-- Search and Filters -->
       <div class="mb-8 bg-white rounded-lg card-shadow p-6">
         <div class="mb-4">
-          <label for="search" class="block text-sm font-medium text-primary mb-2">
+          <label
+            for="search"
+            class="block text-sm font-medium text-primary mb-2"
+          >
             🔍 Buscar asignatura
           </label>
           <input
@@ -57,7 +69,10 @@ const uniqueTags = Array.from(allTags).sort();
         <div class="grid md:grid-cols-4 gap-4">
           <!-- Filter by Year -->
           <div>
-            <label for="filterYear" class="block text-sm font-medium text-primary mb-2">
+            <label
+              for="filterYear"
+              class="block text-sm font-medium text-primary mb-2"
+            >
               Curso
             </label>
             <select
@@ -74,7 +89,10 @@ const uniqueTags = Array.from(allTags).sort();
 
           <!-- Filter by Semester -->
           <div>
-            <label for="filterSemester" class="block text-sm font-medium text-primary mb-2">
+            <label
+              for="filterSemester"
+              class="block text-sm font-medium text-primary mb-2"
+            >
               Semestre
             </label>
             <select
@@ -84,12 +102,16 @@ const uniqueTags = Array.from(allTags).sort();
               <option value="">Todos los semestres</option>
               <option value="1">1º Semestre</option>
               <option value="2">2º Semestre</option>
+              <option value="3">Anual</option>
             </select>
           </div>
 
           <!-- Filter by Tag -->
           <div>
-            <label for="filterTag" class="block text-sm font-medium text-primary mb-2">
+            <label
+              for="filterTag"
+              class="block text-sm font-medium text-primary mb-2"
+            >
               Categoría
             </label>
             <select
@@ -97,15 +119,16 @@ const uniqueTags = Array.from(allTags).sort();
               class="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary"
             >
               <option value="">Todas las categorías</option>
-              {uniqueTags.map(tag => (
-                <option value={tag}>{tag}</option>
-              ))}
+              {uniqueTags.map((tag) => <option value={tag}>{tag}</option>)}
             </select>
           </div>
 
           <!-- Sort -->
           <div>
-            <label for="sortBy" class="block text-sm font-medium text-primary mb-2">
+            <label
+              for="sortBy"
+              class="block text-sm font-medium text-primary mb-2"
+            >
               Ordenar por
             </label>
             <select
@@ -131,69 +154,168 @@ const uniqueTags = Array.from(allTags).sort();
         </div>
       </div>
 
-      <div class="mb-8 bg-background-alt border-l-4 border-secondary p-6 rounded">
-        <p class="text-primary">
-          <strong>Total de asignaturas:</strong> <span id="totalCount">{allSubjects.length}</span>
-        </p>
-        <p class="text-text-light text-sm mt-2">
-          Selecciona una asignatura para ver su información completa y calcular tu nota.
-        </p>
+      <div
+        class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-background-alt border-l-4 border-secondary p-6 rounded"
+      >
+        <div>
+          <p class="text-primary">
+            <strong>Total de asignaturas:</strong>
+            <span id="totalCount">{allSubjects.length}</span>
+          </p>
+          <p class="text-text-light text-sm mt-2">
+            Selecciona una asignatura para ver su información completa y
+            calcular tu nota.
+          </p>
+        </div>
+        <div class="flex gap-2">
+          <button
+            id="expandAll"
+            class="px-4 py-2 bg-secondary text-white rounded hover:bg-secondary-dark transition-colors text-sm"
+          >
+            Expandir todo
+          </button>
+          <button
+            id="collapseAll"
+            class="px-4 py-2 bg-primary text-white rounded hover:bg-primary-dark transition-colors text-sm"
+          >
+            Colapsar todo
+          </button>
+        </div>
       </div>
 
       <!-- Subjects by Year -->
       <div id="subjectsContainer">
-        {Object.keys(subjectsByYear).sort().map((year) => (
-          <div class="subject-year-group mb-12" data-year={year}>
-            <button 
-              class="w-full flex justify-between items-center text-left group focus:outline-none mb-6 pb-2 border-b-2 border-border hover:border-secondary transition-colors"
-              aria-expanded="true"
-              id={`year-btn-${year}`}
-            >
-              <h2 class="text-3xl font-bold text-primary group-hover:text-secondary transition-colors">
-                {year}º Curso
-              </h2>
-              <svg 
-                class="w-6 h-6 text-text-light group-hover:text-secondary transform transition-all duration-300" 
-                fill="none" 
-                stroke="currentColor" 
-                viewBox="0 0 24 24"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 subjects-grid transition-all duration-300 origin-top">
-              {subjectsByYear[Number(year)].map((subject) => (
-                <div
-                  class="subject-card"
-                  data-name={subject.data.name.toLowerCase()}
-                  data-code={subject.data.code.toLowerCase()}
-                  data-year={subject.data.year}
-                  data-semester={subject.data.semester}
-                  data-tags={subject.data.tags.join(',')}
-                  data-credits={subject.data.credits}
-                >
-                  <SubjectCard
-                    name={subject.data.name}
-                    code={subject.data.code}
-                    credits={subject.data.credits}
-                    year={subject.data.year}
-                    semester={subject.data.semester}
-                    id={subject.id}
-                    teachingGuide={subject.data.teachingGuide}
-                  />
+        {
+          Object.keys(subjectsByYearAndSemester)
+            .sort()
+            .map((year) => {
+              const yearNum = Number(year);
+              const semesters = subjectsByYearAndSemester[yearNum];
+              return (
+                <div class="subject-year-group mb-12" data-year={year}>
+                  <div class="flex justify-between items-center mb-6 border-b-2 border-border pb-2">
+                    <button
+                      class="flex items-center text-left group focus:outline-none year-toggle-btn"
+                      aria-expanded="true"
+                      id={`year-btn-${year}`}
+                      data-target={`year-content-${year}`}
+                    >
+                      <h2 class="text-3xl font-bold text-primary group-hover:text-secondary transition-colors mr-3">
+                        {year}º Curso
+                      </h2>
+                      <svg
+                        class="w-6 h-6 text-text-light group-hover:text-secondary transform transition-all duration-300"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </svg>
+                    </button>
+                    <div class="flex gap-2">
+                      <button
+                        class="text-xs px-2 py-1 bg-gray-200 hover:bg-gray-300 rounded text-text-muted year-expand-btn"
+                        data-year={year}
+                      >
+                        Expandir semestres
+                      </button>
+                      <button
+                        class="text-xs px-2 py-1 bg-gray-200 hover:bg-gray-300 rounded text-text-muted year-collapse-btn"
+                        data-year={year}
+                      >
+                        Colapsar semestres
+                      </button>
+                    </div>
+                  </div>
+
+                  <div
+                    id={`year-content-${year}`}
+                    class="year-content transition-all duration-300 origin-top"
+                  >
+                    {[1, 2, 3].map((semester) => {
+                      const semesterSubjects = semesters[semester as 1 | 2 | 3];
+                      if (semesterSubjects.length === 0) return null;
+
+                      return (
+                        <div
+                          class="subject-semester-group mb-8 pl-4 border-l-2 border-gray-100"
+                          data-semester={semester}
+                        >
+                          <button
+                            class="w-full flex justify-between items-center text-left group focus:outline-none mb-4 semester-toggle-btn"
+                            aria-expanded="true"
+                            id={`sem-btn-${year}-${semester}`}
+                            data-target={`sem-grid-${year}-${semester}`}
+                          >
+                            <h3 class="text-xl font-semibold text-text-muted group-hover:text-primary transition-colors">
+                              {semester === 3
+                                ? "Anual"
+                                : `${semester}º Semestre`}
+                            </h3>
+                            <svg
+                              class="w-5 h-5 text-text-light group-hover:text-primary transform transition-all duration-300"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"
+                              />
+                            </svg>
+                          </button>
+
+                          <div
+                            id={`sem-grid-${year}-${semester}`}
+                            class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 subjects-grid transition-all duration-300 origin-top"
+                          >
+                            {semesterSubjects.map((subject) => (
+                              <div
+                                class="subject-card"
+                                data-name={subject.data.name.toLowerCase()}
+                                data-code={subject.data.code.toLowerCase()}
+                                data-year={subject.data.year}
+                                data-semester={subject.data.semester}
+                                data-tags={subject.data.tags.join(",")}
+                                data-credits={subject.data.credits}
+                              >
+                                <SubjectCard
+                                  name={subject.data.name}
+                                  code={subject.data.code}
+                                  credits={subject.data.credits}
+                                  year={subject.data.year}
+                                  semester={subject.data.semester}
+                                  id={subject.id}
+                                  teachingGuide={subject.data.teachingGuide}
+                                />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        ))}
+              );
+            })
+        }
       </div>
 
       <div id="noResults" class="hidden text-center py-12">
         <div class="text-6xl mb-4">🔍</div>
-        <h3 class="text-2xl font-bold text-primary mb-2">No se encontraron asignaturas</h3>
+        <h3 class="text-2xl font-bold text-primary mb-2">
+          No se encontraron asignaturas
+        </h3>
         <p class="text-text-light">
-          Intenta ajustar los filtros o la búsqueda para encontrar lo que buscas.
+          Intenta ajustar los filtros o la búsqueda para encontrar lo que
+          buscas.
         </p>
       </div>
     </div>
@@ -201,42 +323,147 @@ const uniqueTags = Array.from(allTags).sort();
 </BaseLayout>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
-    // Cast elements to their correct types
-    const searchInput = document.getElementById('search') as HTMLInputElement;
-    const filterYear = document.getElementById('filterYear') as HTMLSelectElement;
-    const filterSemester = document.getElementById('filterSemester') as HTMLSelectElement;
-    const filterTag = document.getElementById('filterTag') as HTMLSelectElement;
-    const sortBy = document.getElementById('sortBy') as HTMLSelectElement;
-    const clearButton = document.getElementById('clearFilters') as HTMLButtonElement;
-    const resultCount = document.getElementById('resultCount') as HTMLSpanElement;
-    const totalCount = document.getElementById('totalCount') as HTMLSpanElement;
-    const noResults = document.getElementById('noResults') as HTMLDivElement;
-    const subjectsContainer = document.getElementById('subjectsContainer') as HTMLDivElement;
-    
-    if (!searchInput || !filterYear || !filterSemester || !filterTag || !sortBy) return;
+  document.addEventListener("astro:page-load", () => {
+    // Input Elements
+    const searchInput = document.getElementById("search") as HTMLInputElement;
+    const filterYear = document.getElementById(
+      "filterYear",
+    ) as HTMLSelectElement;
+    const filterSemester = document.getElementById(
+      "filterSemester",
+    ) as HTMLSelectElement;
+    const filterTag = document.getElementById("filterTag") as HTMLSelectElement;
+    const sortBy = document.getElementById("sortBy") as HTMLSelectElement;
+    const clearButton = document.getElementById(
+      "clearFilters",
+    ) as HTMLButtonElement;
 
-    // Collapsible functionality
-    const yearButtons = document.querySelectorAll('button[id^="year-btn-"]');
-    yearButtons.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const button = e.currentTarget as HTMLButtonElement;
-        const yearGroup = button.closest('.subject-year-group');
-        const grid = yearGroup?.querySelector('.subjects-grid') as HTMLElement;
-        const icon = button.querySelector('svg');
-        
-        if (grid && icon) {
-          const isExpanded = button.getAttribute('aria-expanded') === 'true';
-          
-          if (isExpanded) {
-            grid.style.display = 'none';
-            icon.style.transform = 'rotate(-90deg)';
-            button.setAttribute('aria-expanded', 'false');
-          } else {
-            grid.style.display = 'grid';
-            icon.style.transform = 'rotate(0deg)';
-            button.setAttribute('aria-expanded', 'true');
-          }
+    // Status Elements
+    const resultCount = document.getElementById(
+      "resultCount",
+    ) as HTMLSpanElement;
+    const totalCount = document.getElementById("totalCount") as HTMLSpanElement;
+    const noResults = document.getElementById("noResults") as HTMLDivElement;
+    const subjectsContainer = document.getElementById(
+      "subjectsContainer",
+    ) as HTMLDivElement;
+
+    // Control Buttons
+    const expandAllBtn = document.getElementById(
+      "expandAll",
+    ) as HTMLButtonElement;
+    const collapseAllBtn = document.getElementById(
+      "collapseAll",
+    ) as HTMLButtonElement;
+
+    if (!searchInput) return;
+
+    // Helper to toggle a generic section
+    function toggleSection(
+      button: HTMLElement,
+      content: HTMLElement,
+      expand: boolean | null = null,
+    ) {
+      const icon = button.querySelector("svg");
+      const currentState = button.getAttribute("aria-expanded") === "true";
+      const newState = expand === null ? !currentState : expand;
+
+      if (newState) {
+        content.style.display = "";
+        if (icon) icon.style.transform = "rotate(0deg)";
+        button.setAttribute("aria-expanded", "true");
+      } else {
+        content.style.display = "none";
+        if (icon) icon.style.transform = "rotate(-90deg)";
+        button.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    // Toggle logic for Year headers
+    document.querySelectorAll(".year-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const button = e.currentTarget as HTMLElement;
+        const targetId = button.getAttribute("data-target");
+        const content = document.getElementById(targetId!);
+        if (content) toggleSection(button, content);
+      });
+    });
+
+    // Toggle logic for Semester headers
+    document.querySelectorAll(".semester-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const button = e.currentTarget as HTMLElement;
+        const targetId = button.getAttribute("data-target");
+        const content = document.getElementById(targetId!);
+        if (content) toggleSection(button, content);
+      });
+    });
+
+    // Global Expand All
+    expandAllBtn?.addEventListener("click", () => {
+      document.querySelectorAll(".year-toggle-btn").forEach((btn) => {
+        const targetId = btn.getAttribute("data-target");
+        const content = document.getElementById(targetId!);
+        if (content) toggleSection(btn as HTMLElement, content, true);
+      });
+      document.querySelectorAll(".semester-toggle-btn").forEach((btn) => {
+        const targetId = btn.getAttribute("data-target");
+        const content = document.getElementById(targetId!);
+        if (content) toggleSection(btn as HTMLElement, content, true);
+      });
+    });
+
+    // Global Collapse All
+    collapseAllBtn?.addEventListener("click", () => {
+      // Keep years expanded, collapse semesters? Or collapse years too?
+      // Usually "Collapse All" collapses the inner details first.
+      // Let's collapse semesters AND years for a clean slate.
+
+      document.querySelectorAll(".semester-toggle-btn").forEach((btn) => {
+        const targetId = btn.getAttribute("data-target");
+        const content = document.getElementById(targetId!);
+        if (content) toggleSection(btn as HTMLElement, content, false);
+      });
+      document.querySelectorAll(".year-toggle-btn").forEach((btn) => {
+        const targetId = btn.getAttribute("data-target");
+        const content = document.getElementById(targetId!);
+        if (content) toggleSection(btn as HTMLElement, content, false);
+      });
+    });
+
+    // Per Year Expand/Collapse Semesters
+    document.querySelectorAll(".year-expand-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const year = (e.currentTarget as HTMLElement).getAttribute("data-year");
+        const yearGroup = document.querySelector(
+          `.subject-year-group[data-year="${year}"]`,
+        );
+        if (yearGroup) {
+          yearGroup
+            .querySelectorAll(".semester-toggle-btn")
+            .forEach((semBtn) => {
+              const targetId = semBtn.getAttribute("data-target");
+              const content = document.getElementById(targetId!);
+              if (content) toggleSection(semBtn as HTMLElement, content, true);
+            });
+        }
+      });
+    });
+
+    document.querySelectorAll(".year-collapse-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const year = (e.currentTarget as HTMLElement).getAttribute("data-year");
+        const yearGroup = document.querySelector(
+          `.subject-year-group[data-year="${year}"]`,
+        );
+        if (yearGroup) {
+          yearGroup
+            .querySelectorAll(".semester-toggle-btn")
+            .forEach((semBtn) => {
+              const targetId = semBtn.getAttribute("data-target");
+              const content = document.getElementById(targetId!);
+              if (content) toggleSection(semBtn as HTMLElement, content, false);
+            });
         }
       });
     });
@@ -244,10 +471,10 @@ const uniqueTags = Array.from(allTags).sort();
     // Read filters from URL parameters
     function initializeFilters() {
       const urlParams = new URLSearchParams(window.location.search);
-      const urlYear = urlParams.get('year');
-      const urlSemester = urlParams.get('semester');
-      const code = urlParams.get('code');
-      
+      const urlYear = urlParams.get("year");
+      const urlSemester = urlParams.get("semester");
+      const code = urlParams.get("code");
+
       // URL parameters take priority
       if (urlYear) filterYear.value = urlYear;
       if (urlSemester) filterSemester.value = urlSemester;
@@ -256,34 +483,31 @@ const uniqueTags = Array.from(allTags).sort();
 
     function sortSubjects() {
       const sortValue = sortBy.value;
-      const yearGroups = document.querySelectorAll('.subject-year-group');
 
-      yearGroups.forEach(group => {
-        const grid = group.querySelector('.subjects-grid');
-        if (!grid) return;
-
+      // We need to sort within each semester grid
+      document.querySelectorAll(".subjects-grid").forEach((grid) => {
         const cards = Array.from(grid.children) as HTMLDivElement[];
-        
+
         cards.sort((a, b) => {
-          const aName = a.getAttribute('data-name') || '';
-          const bName = b.getAttribute('data-name') || '';
-          const aCredits = parseFloat(a.getAttribute('data-credits') || '0');
-          const bCredits = parseFloat(b.getAttribute('data-credits') || '0');
+          const aName = a.getAttribute("data-name") || "";
+          const bName = b.getAttribute("data-name") || "";
+          const aCredits = parseFloat(a.getAttribute("data-credits") || "0");
+          const bCredits = parseFloat(b.getAttribute("data-credits") || "0");
 
           switch (sortValue) {
-            case 'name-desc':
+            case "name-desc":
               return bName.localeCompare(aName);
-            case 'credits-desc':
+            case "credits-desc":
               return bCredits - aCredits;
-            case 'credits-asc':
+            case "credits-asc":
               return aCredits - bCredits;
-            case 'name-asc':
+            case "name-asc":
             default:
               return aName.localeCompare(bName);
           }
         });
 
-        cards.forEach(card => grid.appendChild(card));
+        cards.forEach((card) => grid.appendChild(card));
       });
     }
 
@@ -291,86 +515,123 @@ const uniqueTags = Array.from(allTags).sort();
       const searchTerm = searchInput.value.toLowerCase();
       const yearFilter = filterYear.value;
       const semesterFilter = filterSemester.value;
-      const tagFilter = filterTag.value;  
-      
-      const subjectCards = document.querySelectorAll('.subject-card') as NodeListOf<HTMLDivElement>;
-      const yearGroups = document.querySelectorAll('.subject-year-group') as NodeListOf<HTMLDivElement>;
+      const tagFilter = filterTag.value;
+
+      const subjectCards = document.querySelectorAll(
+        ".subject-card",
+      ) as NodeListOf<HTMLDivElement>;
       let visibleCount = 0;
 
+      // Filter individual cards
       subjectCards.forEach((card) => {
-        const name = card.getAttribute('data-name') || '';
-        const code = card.getAttribute('data-code') || '';
-        const year = card.getAttribute('data-year') || '';
-        const semester = card.getAttribute('data-semester') || '';
-        const tags = card.getAttribute('data-tags') || '';
+        const name = card.getAttribute("data-name") || "";
+        const code = card.getAttribute("data-code") || "";
+        const year = card.getAttribute("data-year") || "";
+        const semester = card.getAttribute("data-semester") || "";
+        const tags = card.getAttribute("data-tags") || "";
 
-        const matchesSearch = name.includes(searchTerm) || code.includes(searchTerm);
+        const matchesSearch =
+          name.includes(searchTerm) || code.includes(searchTerm);
         const matchesYear = !yearFilter || year === yearFilter;
         const matchesSemester = !semesterFilter || semester === semesterFilter;
         const matchesTag = !tagFilter || tags.includes(tagFilter);
 
-        const isVisible = matchesSearch && matchesYear && matchesSemester && matchesTag;
+        const isVisible =
+          matchesSearch && matchesYear && matchesSemester && matchesTag;
 
         if (isVisible) {
-          card.style.display = '';
+          card.style.display = "";
           visibleCount++;
         } else {
-          card.style.display = 'none';
+          card.style.display = "none";
         }
       });
 
-      // Hide/show year groups
-      yearGroups.forEach((group) => {
-        const visibleCards = group.querySelectorAll('.subject-card:not([style*="display: none"])');
-        const grid = group.querySelector('.subjects-grid') as HTMLElement;
-        const button = group.querySelector('button[id^="year-btn-"]');
-        const icon = group.querySelector('svg');
-        
-        if (visibleCards.length > 0) {
-          group.style.display = '';
-          
-          // Auto-expand on filter/search if results are found within this group
-          // Only auto-expand if the user has actively filtered or searched
+      // Handle visibility of containers (Semester -> Year)
+      (
+        document.querySelectorAll(
+          ".subject-year-group",
+        ) as NodeListOf<HTMLDivElement>
+      ).forEach((yearGroup) => {
+        let yearHasVisibleCards = false;
+
+        (
+          yearGroup.querySelectorAll(
+            ".subject-semester-group",
+          ) as NodeListOf<HTMLDivElement>
+        ).forEach((semGroup) => {
+          const visibleInSem = semGroup.querySelectorAll(
+            '.subject-card:not([style*="display: none"])',
+          );
+          const semGrid = semGroup.querySelector(
+            ".subjects-grid",
+          ) as HTMLElement;
+          const semBtn = semGroup.querySelector(
+            ".semester-toggle-btn",
+          ) as HTMLElement;
+
+          if (visibleInSem.length > 0) {
+            semGroup.style.display = "";
+            yearHasVisibleCards = true;
+
+            // Auto expand if search/filter is active
+            if (searchTerm || yearFilter || semesterFilter || tagFilter) {
+              toggleSection(semBtn, semGrid, true);
+            }
+          } else {
+            semGroup.style.display = "none";
+          }
+        });
+
+        const yearContent = yearGroup.querySelector(
+          ".year-content",
+        ) as HTMLDivElement;
+        const yearBtn = yearGroup.querySelector(
+          ".year-toggle-btn",
+        ) as HTMLButtonElement;
+
+        if (yearHasVisibleCards) {
+          yearGroup.style.display = "";
+          // Auto expand if search/filter is active
           if (searchTerm || yearFilter || semesterFilter || tagFilter) {
-             if (grid) grid.style.display = 'grid';
-             if (icon) icon.style.transform = 'rotate(0deg)';
-             if (button) button.setAttribute('aria-expanded', 'true');
+            toggleSection(yearBtn, yearContent, true);
           }
         } else {
-          group.style.display = 'none';
+          yearGroup.style.display = "none";
         }
       });
 
       // Show/hide no results message
       if (visibleCount === 0) {
-        noResults.classList.remove('hidden');
-        subjectsContainer.style.display = 'none';
+        noResults.classList.remove("hidden");
+        subjectsContainer.style.display = "none";
       } else {
-        noResults.classList.add('hidden');
-        subjectsContainer.style.display = '';
+        noResults.classList.add("hidden");
+        subjectsContainer.style.display = "";
       }
 
       // Update counters
       if (totalCount) totalCount.textContent = visibleCount.toString();
-      if (resultCount) resultCount.textContent = `Mostrando ${visibleCount} asignatura${visibleCount !== 1 ? 's' : ''}`;
+      if (resultCount)
+        resultCount.textContent = `Mostrando ${visibleCount} asignatura${visibleCount !== 1 ? "s" : ""}`;
     }
 
     function clearFilters() {
-      searchInput.value = '';
-      filterYear.value = '';
-      filterSemester.value = '';
-      filterTag.value = '';
-      sortBy.value = 'name-asc';
+      searchInput.value = "";
+      filterYear.value = "";
+      filterSemester.value = "";
+      filterTag.value = "";
+      sortBy.value = "name-asc";
       filterSubjects();
       sortSubjects();
     }
 
-    searchInput.addEventListener('input', filterSubjects);
-    filterYear.addEventListener('change', filterSubjects);
-    filterSemester.addEventListener('change', filterSubjects);
-    filterTag.addEventListener('change', filterSubjects);
-    sortBy.addEventListener('change', sortSubjects);
-    clearButton.addEventListener('click', clearFilters);
+    searchInput.addEventListener("input", filterSubjects);
+    filterYear.addEventListener("change", filterSubjects);
+    filterSemester.addEventListener("change", filterSubjects);
+    filterTag.addEventListener("change", filterSubjects);
+    sortBy.addEventListener("change", sortSubjects);
+    clearButton.addEventListener("click", clearFilters);
 
     // Initialize filters from URL and apply them
     initializeFilters();
