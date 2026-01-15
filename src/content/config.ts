@@ -11,19 +11,143 @@ const subjectsCollection = defineCollection({
     credits: z.number(),
     teachingGuide: z.string().url().optional(),
     tags: z.array(z.string()).default([]),
-    // Sistema de cálculo flexible para cada asignatura
+    // Multi-convocatoria grade calculation system
     gradeCalculation: z.object({
-      // Componentes de la nota con sus ponderaciones
-      components: z.array(
-        z.object({
-          name: z.string(),
-          percentage: z.number().min(0).max(100),
-          minimum: z.number().min(0).max(10).optional(), // Nota mínima requerida
-        }),
-      ),
-      // Requisitos adicionales
-      passingGrade: z.number().min(0).max(10).default(5),
-      description: z.string().optional(),
+      // Convocatoria Ordinaria
+      ordinaria: z.object({
+        available: z.boolean().default(true),
+        components: z.array(
+          z.object({
+            name: z.string(),
+            code: z.string().optional(),
+            percentage: z.number().min(0).max(100),
+            minimum: z.number().min(0).max(10).optional(),
+            meanType: z
+              .enum([
+                "arithmetic",
+                "geometric",
+                "weighted",
+                "minimum",
+                "maximum",
+              ])
+              .optional(),
+            subComponents: z
+              .array(
+                z.object({
+                  name: z.string(),
+                  weight: z.number().min(0).max(1).optional(),
+                  percentage: z.number().min(0).max(100).optional(),
+                  minimum: z.number().min(0).max(10).optional(),
+                  description: z.string().optional(),
+                }),
+              )
+              .optional(),
+            description: z.string().optional(),
+          }),
+        ),
+        passingGrade: z.number().min(0).max(10).default(5),
+        formula: z.string().optional(),
+        requirements: z.array(z.string()).optional(),
+        description: z.string().optional(),
+        specialConditions: z
+          .array(
+            z.object({
+              condition: z.string(),
+              formula: z.string(),
+            }),
+          )
+          .optional(),
+      }),
+      // Convocatoria Extraordinaria
+      extraordinaria: z.object({
+        available: z.boolean().default(true),
+        components: z.array(
+          z.object({
+            name: z.string(),
+            code: z.string().optional(),
+            percentage: z.number().min(0).max(100),
+            minimum: z.number().min(0).max(10).optional(),
+            meanType: z
+              .enum([
+                "arithmetic",
+                "geometric",
+                "weighted",
+                "minimum",
+                "maximum",
+              ])
+              .optional(),
+            subComponents: z
+              .array(
+                z.object({
+                  name: z.string(),
+                  weight: z.number().min(0).max(1).optional(),
+                  percentage: z.number().min(0).max(100).optional(),
+                  minimum: z.number().min(0).max(10).optional(),
+                  description: z.string().optional(),
+                }),
+              )
+              .optional(),
+            description: z.string().optional(),
+          }),
+        ),
+        passingGrade: z.number().min(0).max(10).default(5),
+        formula: z.string().optional(),
+        requirements: z.array(z.string()).optional(),
+        description: z.string().optional(),
+        specialConditions: z
+          .array(
+            z.object({
+              condition: z.string(),
+              formula: z.string(),
+            }),
+          )
+          .optional(),
+      }),
+      // Convocatoria Especial
+      especial: z.object({
+        available: z.boolean().default(true),
+        components: z.array(
+          z.object({
+            name: z.string(),
+            code: z.string().optional(),
+            percentage: z.number().min(0).max(100),
+            minimum: z.number().min(0).max(10).optional(),
+            meanType: z
+              .enum([
+                "arithmetic",
+                "geometric",
+                "weighted",
+                "minimum",
+                "maximum",
+              ])
+              .optional(),
+            subComponents: z
+              .array(
+                z.object({
+                  name: z.string(),
+                  weight: z.number().min(0).max(1).optional(),
+                  percentage: z.number().min(0).max(100).optional(),
+                  minimum: z.number().min(0).max(10).optional(),
+                  description: z.string().optional(),
+                }),
+              )
+              .optional(),
+            description: z.string().optional(),
+          }),
+        ),
+        passingGrade: z.number().min(0).max(10).default(5),
+        formula: z.string().optional(),
+        requirements: z.array(z.string()).optional(),
+        description: z.string().optional(),
+        specialConditions: z
+          .array(
+            z.object({
+              condition: z.string(),
+              formula: z.string(),
+            }),
+          )
+          .optional(),
+      }),
     }),
   }),
 });

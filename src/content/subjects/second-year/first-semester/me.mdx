@@ -1,24 +1,55 @@
 ---
 name: "Métodos Estadísticos"
-code: "40961"
+code: "40966"
 year: 2
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40961"
-tags: ["math", "software"]
+teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40966"
+tags: ["mathematics"]
 gradeCalculation:
-  components:
-    - name: "Examen Parcial 1"
-      percentage: 40
-      minimum: 0
-    - name: "Examen Parcial 2"
-      percentage: 40
-      minimum: 0
-    - name: "Proyecto"
-      percentage: 20
-      minimum: 5
-  passingGrade: 5
-  description: "Dos exámenes parciales (40% cada uno) y un Proyecto en R (20%). Mínimo de 5.0 en el Proyecto."
+  ordinaria:
+    available: true
+    components:
+      - name: "Examen Parcial 1"
+        code: "EP1"
+        percentage: 40
+        minimum: 0
+        description: "Primer examen parcial de teoría y problemas"
+      - name: "Examen Parcial 2"
+        code: "EP2"
+        percentage: 40
+        minimum: 0
+        description: "Segundo examen parcial de teoría y problemas"
+      - name: "Proyecto"
+        code: "PROY"
+        percentage: 20
+        minimum: 0
+        description: "Proyecto de aplicación práctica"
+    passingGrade: 5
+    formula: "NF = 0.4 * EP1 + 0.4 * EP2 + 0.2 * PROY"
+    description: "Evaluación continua con dos parciales y un proyecto"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Examen Final"
+        code: "EF"
+        percentage: 100
+        minimum: 5
+        description: "Examen final teórico-práctico"
+    passingGrade: 5
+    formula: "NF = EF"
+    description: "Examen único final"
+  especial:
+    available: true
+    components:
+      - name: "Examen Final"
+        code: "EF"
+        percentage: 100
+        minimum: 5
+        description: "Examen final teórico-práctico"
+    passingGrade: 5
+    formula: "NF = EF"
+    description: "Examen único final"
 ---
 
 # Métodos Estadísticos
@@ -27,51 +58,44 @@ Información de la asignatura Métodos Estadísticos.
 
 ## Contenidos
 
-### Tema 1: Estadística Descriptiva
+### Módulo 1: Estadística Descriptiva
 
-- Tipos de variables y escalas de medida
-- Distribuciones de frecuencias
-- Medidas características de una distribución unidimensional
-- Estadística descriptiva bidimensional
+- Organización y representación de datos
+- Medidas de centralización y dispersión
+- Análisis bidimensional
 
-### Tema 2: Probabilidad
+### Módulo 2: Cálculo de Probabilidades
 
-- Espacio muestral y sucesos
-- Axiomática de Kolmogorov
-- Probabilidad condicionada e independencia
-- Teorema de Bayes
-
-### Tema 3: Variables Aleatorias
-
+- Modelo probabilístico y espacio muestral
 - Variables aleatorias discretas y continuas
-- Funciones de masa y densidad
-- Esperanza y varianza
-- Distribuciones notables (Binomial, Poisson, Normal, etc.)
+- Principales distribuciones
 
-### Tema 4: Inferencia Estadística
+### Módulo 3: Muestreo e Inferencia
 
-- Muestreo y distribuciones muestrales
-- Estimación puntual y por intervalos
-- Contraste de hipótesis paramétricos
-
-### Tema 5: Modelos de Regresión
-
-- Regresión lineal simple
-- Correlación
-- Análisis de la varianza (ANOVA)
+- Técnicas de muestreo
+- Estimación puntual e intervalos de confianza
+- Contrastes de hipótesis
 
 ## Evaluación
 
-### Sistema de Evaluación
+### Convocatoria Ordinaria
 
-- **Examen Parcial 1 (40%)**: Prueba escrita sobre la primera parte de la asignatura.
-- **Examen Parcial 2 (40%)**: Prueba escrita sobre la segunda parte de la asignatura.
-- **Proyecto de Curso (20%)**: Trabajo práctico realizado en R. Se puntúa de 0 a 10.
-- **Requisito**: Es necesario obtener una nota mínima de 5 sobre 10 en el Proyecto (PR) para aprobar.
+- **Examen Parcial 1 (40%)**: Primer parcial de teoría y problemas
+- **Examen Parcial 2 (40%)**: Segundo parcial de teoría y problemas
+- **Proyecto (20%)**: Proyecto de aplicación práctica
 
-### Calificación Final
+**Fórmula**: `NF = 0.4 * EP1 + 0.4 * EP2 + 0.2 * PROY`
 
-La nota final (NF) se calcula como: `NF = 0.4 * E1 + 0.4 * E2 + 0.2 * PR`.
-Si PR < 5, la nota final será el mínimo entre la calculada y 4.0.
+### Convocatoria Extraordinaria
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40964).
+- **Examen Final (100%)**: Examen único teórico-práctico
+
+**Fórmula**: `NF = EF`
+
+### Convocatoria Especial
+
+- **Examen Final (100%)**: Examen único teórico-práctico
+
+**Fórmula**: `NF = EF`
+
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40966).

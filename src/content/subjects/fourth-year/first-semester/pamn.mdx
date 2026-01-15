@@ -1,5 +1,5 @@
 ---
-name: "Programación Avanzada y Métodos Numéricos"
+name: "Programación de Aplicaciones Móviles Nativas"
 code: "40983"
 year: 4
 semester: 1
@@ -7,52 +7,138 @@ credits: 6
 teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40983"
 tags: ["programming"]
 gradeCalculation:
+  ordinaria:
+    available: true
     components:
-        - name: "Evaluación Continua"
-          percentage: 40
-          minimum: 5
-        - name: "Examen Final"
-          percentage: 60
-          minimum: 5
+      - name: "Ejercicios Presenciales (EC)"
+        code: "SE1_EC"
+        percentage: 50
+        minimum: 5
+        description: "Cuestionarios y tareas en clase (solo evaluación continua)"
+      - name: "Trabajo Práctico (EC)"
+        code: "SE2_EC"
+        percentage: 50
+        minimum: 5
+        description: "Proyecto de aplicación móvil (evaluación continua)"
+      - name: "Examen (ENC)"
+        code: "SE1_ENC"
+        percentage: 70
+        minimum: 5
+        description: "Prueba teórica/práctica (evaluación no continua)"
+      - name: "Trabajo Final (ENC)"
+        code: "SE2_ENC"
+        percentage: 30
+        minimum: 5
+        description: "Documentación y defensa del proyecto (evaluación no continua)"
     passingGrade: 5
-    description: "Sistema de evaluación por defecto. Consultar proyecto docente."
+    requirements:
+      - "Evaluación Continua (EC) requiere asistencia >= 50%"
+      - "Elegir entre EC o ENC al inicio del semestre"
+    description: "Dos modalidades: Continua (50/50) o No Continua (70/30)"
+    specialConditions:
+      - condition: "Si alguna parte < 5"
+        formula: "NF = min(4, calculada)"
+  extraordinaria:
+    available: true
+    components:
+      - name: "Examen"
+        code: "SE1"
+        percentage: 70
+        minimum: 5
+        description: "Prueba teórica/práctica"
+      - name: "Trabajo Final"
+        code: "SE2"
+        percentage: 30
+        minimum: 5
+        description: "Documentación y defensa del proyecto"
+    passingGrade: 5
+    formula: "NF = 0.7 * SE1 + 0.3 * SE2"
+    description: "Sistema no continuo (70% Examen, 30% Trabajo)"
+    specialConditions:
+      - condition: "Si alguna parte < 5"
+        formula: "NF = min(4, calculada)"
+  especial:
+    available: true
+    components:
+      - name: "Examen"
+        code: "SE1"
+        percentage: 70
+        minimum: 5
+        description: "Prueba teórica/práctica"
+      - name: "Trabajo Final"
+        code: "SE2"
+        percentage: 30
+        minimum: 5
+        description: "Documentación y defensa del proyecto"
+    passingGrade: 5
+    formula: "NF = 0.7 * SE1 + 0.3 * SE2"
+    description: "Sistema no continuo (70% Examen, 30% Trabajo)"
+    specialConditions:
+      - condition: "Si alguna parte < 5"
+        formula: "NF = min(4, calculada)"
 ---
 
-# Programación Avanzada y Métodos Numéricos
+# Programación de Aplicaciones Móviles Nativas
 
-Información de la asignatura Programación Avanzada y Métodos Numéricos.
+Información de la asignatura Programación de Aplicaciones Móviles Nativas.
 
 ## Contenidos
 
-### Tema 1: Desarrollo de Apps Nativas
-- Ciclo de vida y arquitectura
-- Diseño de interfaces (UI/UX)
-- Accesibilidad
+### Bloque 1: Ingeniería de desarrollo de aplicaciones móviles nativas
 
-### Tema 2: Sistemas y Persistencia
-- Android SDK / iOS Swift
-- Bases de datos móviles (SQLite, Realm)
-- Sensores y localización
+- Ciclo de vida y arquitectura de aplicaciones móviles nativas
+- Diseño de interfaces y arquitectura de software en aplicaciones móviles nativas
+- Accesibilidad y normativa
 
-### Tema 3: Gestión y Despliegue
-- Gestión de errores y logging
-- Publicación en tiendas (Play Store, App Store)
+### Bloque 2: Desarrollo de aplicaciones móviles nativas
+
+- Sistemas operativos para dispositivos móviles
+- Lenguajes de programación y frameworks de desarrollo
+- Bases de datos para aplicaciones móviles nativas
+- Patrones de diseño software y calidad del software
+
+### Bloque 3: Programación y despliegue de aplicaciones móviles nativas
+
+- Sensores de los dispositivos e integración de datos
+- Gestión de errores y logging en aplicaciones móviles nativas
+- Despliegue de aplicaciones
 
 ## Evaluación
 
-### Sistema de Evaluación
-- **Evaluación Continua (EC)** (Ordinaria):
-  - **Ejercicios Presenciales (SE1) (50%)**: Cuestionarios y tareas en clase.
-  - **Trabajo Práctico (SE2) (50%)**: Proyecto de aplicación móvil.
-  - Requisito: Asistencia >= 50%. Aprobar ambas partes (>= 5.0).
-- **Evaluación No Continua (ENC)** (Extraordinaria):
-  - **Examen (SE1) (70%)**: Prueba teórica/práctica.
-  - **Trabajo Final (SE2) (30%)**: Documentación y defensa del proyecto.
-  - Requisito: Aprobar ambas partes (>= 5.0).
+### Convocatoria Ordinaria
 
-### Calificación Final
-`NF_EC = 0.5 * SE1 + 0.5 * SE2`
-`NF_ENC = 0.7 * SE1 + 0.3 * SE2`
-Si no se supera alguna parte, la nota final será el mínimo entre la calculada y 4.0.
+**Modalidad Evaluación Continua (EC)**:
+
+- **Ejercicios Presenciales (SE1) (50%)**: Cuestionarios y tareas en clase
+- **Trabajo Práctico (SE2) (50%)**: Proyecto de aplicación móvil
+- Requisito: Asistencia >= 50%, aprobar ambas partes (>= 5.0)
+
+**Fórmula EC**: `NF = 0.5 * SE1 + 0.5 * SE2`
+
+**Modalidad Evaluación No Continua (ENC)**:
+
+- **Examen (SE1) (70%)**: Prueba teórica/práctica
+- **Trabajo Final (SE2) (30%)**: Documentación y defensa del proyecto
+- Requisito: Aprobar ambas partes (>= 5.0)
+
+**Fórmula ENC**: `NF = 0.7 * SE1 + 0.3 * SE2`
+
+**Condición especial**: Si no se supera alguna parte, la nota final será el mínimo entre la calculada y 4.0.
+
+### Convocatoria Extraordinaria
+
+- **Examen (70%)**: Prueba teórica/práctica
+- **Trabajo Final (30%)**: Documentación y defensa del proyecto
+- Requisito: Aprobar ambas partes (>= 5.0)
+
+**Fórmula**: `NF = 0.7 * SE1 + 0.3 * SE2`
+
+### Convocatoria Especial
+
+- **Examen (70%)**: Prueba teórica/práctica
+- **Trabajo Final (30%)**: Documentación y defensa del proyecto
+- Requisito: Aprobar ambas partes (>= 5.0)
+
+**Fórmula**: `NF = 0.7 * SE1 + 0.3 * SE2`
 
 Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40983).
