@@ -4,22 +4,33 @@ code: "40952"
 year: 1
 semester: 1
 credits: 6
-teachingGuide: "https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40952"
-tags: ["hardware"]
+teachingGuide: "https://www2.ulpgc.es/aplicaciones/proyectosdocentes/pdf.php?id_proyecto=74620&NUEVA=1"
+tags: ["computadores", "hardware", "camino de datos", "arquitectura", "memoria"]
 gradeCalculation:
     ordinaria:
         available: true
         components:
             - name: "Teoría"
-              percentage: 50
+              percentage: 40
               minimum: 5
-            - name: "Práctica"
-              percentage: 50
+              subcomponents:
+                - name: "Examen Teórico"
+                  percentage: 70
+                - name: "Controles de Seguimiento"
+                  percentage: 30
+            - name: "Examen Práctico"
+              percentage: 40
               minimum: 5
+            - name: "Autoevaluación Práctica"
+              percentage: 10
+              minimum: 0
+            - name: "Autoevaluación Teórica"
+              percentage: 10
+              minimum: 0
         passingGrade: 5
         requirements:
-            - "Teoría >= 5 y Práctica >= 5"
-        formula: "NF = 0.5*T + 0.5*P"
+            - "Teoría >= 5 y Examen Práctico >= 5"
+        formula: "NF = 0.7*Examen Teórico + 0.3*Controles de Seguimiento"
         specialConditions:
             - condition: "Si T < 5 O P < 5"
               formula: "NF = min(calculada, 4)"
@@ -27,25 +38,44 @@ gradeCalculation:
         available: true
         components:
             - name: "Teoría"
-              percentage: 50
+              percentage: 40
               minimum: 5
-            - name: "Práctica"
-              percentage: 50
+              subcomponents:
+                - name: "Examen Teórico"
+                  percentage: 70
+                - name: "Controles de Seguimiento"
+                  percentage: 30
+            - name: "Examen Práctico"
+              percentage: 40
               minimum: 5
+            - name: "Autoevaluación Práctica"
+              percentage: 10
+              minimum: 0
+            - name: "Autoevaluación Teórica"
+              percentage: 10
+              minimum: 0
         passingGrade: 5
-        formula: "NF = 0.5*T + 0.5*P"
+        requirements:
+            - "Teoría >= 5 y Examen Práctico >= 5"
+        formula: "NF = 0.7*Examen Teórico + 0.3*Controles de Seguimiento"
         specialConditions:
             - condition: "Si T < 5 O P < 5"
-              formula: "NF = min(calculada, 4)"
+              formula: "NF = min(calculada, 4)"          
     especial:
         available: true
         components:
-            - name: "Teoría"
-              percentage: 50
+            - name: "Examen Teórico"
+              percentage: 40
               minimum: 5
-            - name: "Práctica"
-              percentage: 50
+            - name: "Examen Práctico"
+              percentage: 40
               minimum: 5
+            - name: "Autoevaluación Práctica"
+              percentage: 10
+              minimum: 0
+            - name: "Autoevaluación Teórica"
+              percentage: 10
+              minimum: 0
         passingGrade: 5
         formula: "NF = 0.5*T + 0.5*P"
         specialConditions:
@@ -63,14 +93,17 @@ gradeCalculation:
 
 ## Evaluación
 
-### Todas las Convocatorias
+### Convocatoria Ordinaria
 
-- **Teoría (50%)**: Mínimo 5.0
-- **Práctica (50%)**: Mínimo 5.0
+- **Teoría (40%)**: Mínimo 5.0
+- **Práctica (40%)**: Mínimo 5.0
+- **Autoevaluación Práctica (10%)**
+- **Autoevaluación Teórica (10%)**
 
 **Requisitos**: T >= 5 Y P >= 5
 **Condición especial**: Si no se cumplen, NF = min(calculada, 4)
 
-**Fórmula**: `NF = 0.5*T + 0.5*P`
+**Fórmula**: `T = 0.7*Examen Teórico + 0.3*Controles de Seguimiento`
+**Fórmula**: `NF = 0.4*T + 0.4*P + 0.1*Autoevaluación Práctica + 0.1*Autoevaluación Teórica`
 
-Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/index.php?pagina=plan_estudio&ver=guia&codasi=40952).
+Para más información consulta la [guía docente oficial](https://www2.ulpgc.es/aplicaciones/proyectosdocentes/pdf.php?id_proyecto=74620&NUEVA=1).
