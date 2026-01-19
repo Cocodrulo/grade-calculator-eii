@@ -13,11 +13,11 @@ gradeCalculation:
             - name: "Teoría"
               percentage: 40
               minimum: 5
-              subcomponents:
-                - name: "Examen Teórico"
-                  percentage: 70
-                - name: "Controles de Seguimiento"
-                  percentage: 30
+              subComponents:
+                  - name: "Examen Teórico"
+                    percentage: 70
+                  - name: "Controles de Seguimiento"
+                    percentage: 30
             - name: "Examen Práctico"
               percentage: 40
               minimum: 5
@@ -40,11 +40,11 @@ gradeCalculation:
             - name: "Teoría"
               percentage: 40
               minimum: 5
-              subcomponents:
-                - name: "Examen Teórico"
-                  percentage: 70
-                - name: "Controles de Seguimiento"
-                  percentage: 30
+              subComponents:
+                  - name: "Examen Teórico"
+                    percentage: 70
+                  - name: "Controles de Seguimiento"
+                    percentage: 30
             - name: "Examen Práctico"
               percentage: 40
               minimum: 5
@@ -60,7 +60,7 @@ gradeCalculation:
         formula: "NF = 0.7*Examen Teórico + 0.3*Controles de Seguimiento"
         specialConditions:
             - condition: "Si T < 5 O P < 5"
-              formula: "NF = min(calculada, 4)"          
+              formula: "NF = min(calculada, 4)"
     especial:
         available: true
         components:
